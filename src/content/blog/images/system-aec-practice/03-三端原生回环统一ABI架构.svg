@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 740" width="1360" height="740">
+  <defs>
+    <style>
+      .sans { font-family: "Inter", "Google Sans", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Google Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#3C4043" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#D93025"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#E37400"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#007B83"/>
+    </marker>
+    <pattern id="diag-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#D93025" stroke-width="1" stroke-opacity="0.16"/>
+    </pattern>
+    <pattern id="diag-green" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1E8E3E" stroke-width="1" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="1359" height="739" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+  <text x="36" y="34" fill="#1A73E8" font-size="11" font-weight="700" letter-spacing="1.1" class="mono">FIG 03 · CROSS-PLATFORM NATIVE LOOPBACK</text>
+  <line x1="1150.8" y1="30" x2="1172.8" y2="30" stroke="#E37400" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="1161.8" cy="30" r="2.4" fill="#E37400"/>
+  <text x="1178.8" y="34" fill="#5F6368" font-size="11" class="sans">异常降级路径 (Fallback)</text>
+  <line x1="1009.8" y1="30" x2="1031.8" y2="30" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="1020.8" cy="30" r="2.4" fill="#1E8E3E"/>
+  <text x="1037.8" y="34" fill="#5F6368" font-size="11" class="sans">实时 PCM 数据流</text>
+  <text x="36" y="60" fill="#202124" font-size="19.5" font-weight="600" class="sans">libs/system_loopback 分层架构：统一 C ABI 与三端原生采集引擎</text>
+  <text x="36" y="82" fill="#5F6368" font-size="12.5" class="sans">零第三方驱动依赖，通过单生产者单消费者（Lock-free SPSC）无锁环形缓冲区隔离 OS 实时音频线程与 Python 运行时</text>
+  <line x1="36" y1="98" x2="1324" y2="98" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="36" y="116" width="1288" height="128" rx="6" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="136" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">PYTHON RUNTIME · SRC/AUDIO_PROCESSING/</text>
+  <text x="1310" y="136" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">采集线程单侧串行消费 · 与输出回调零共享锁</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="154" width="356" height="68" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M63.5,155 L63.5,221" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="70" y="176.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(74,180.0)" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><line x1="1.5" y1="6" x2="14.5" y2="6"/><circle cx="4" cy="4.2" r="0.6" fill="#1A73E8"/></g>
+  <text x="104" y="184.0" fill="#202124" font-size="13" font-weight="600" class="sans">SystemLoopbackStream (ctypes)</text>
+  <text x="104" y="201.0" fill="#5F6368" font-size="11" class="mono">非阻塞读取 · 单次上限 200ms 防堆积</text>
+  <g filter="url(#card-shadow)">
+    <rect x="474" y="154" width="360" height="68" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M477.5,155 L477.5,221" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="484" y="176.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(488,180.0)" fill="none" stroke="#1A73E8" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="7" x2="2" y2="9"/><line x1="5" y1="4.5" x2="5" y2="11.5"/><line x1="8" y1="2" x2="8" y2="14"/><line x1="11" y1="5" x2="11" y2="11"/><line x1="14" y1="6.8" x2="14" y2="9.2"/></g>
+  <text x="518" y="184.0" fill="#202124" font-size="13" font-weight="600" class="sans">SoXR 流式重采样器</text>
+  <text x="518" y="201.0" fill="#5F6368" font-size="11" class="mono">48kHz / 44.1kHz → 16kHz mono float32</text>
+  <g filter="url(#card-shadow)">
+    <rect x="892" y="154" width="408" height="68" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M895.5,155 L895.5,221" stroke="#E37400" stroke-width="3.5"/>
+  </g>
+  <rect x="902" y="176.0" width="24" height="24" rx="4" fill="#FEF7E0"/>
+  <g transform="translate(906,180.0)" fill="none" stroke="#E37400" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><polyline points="5.2,8.2 7.2,10.2 11,6"/></g>
+  <text x="936" y="184.0" fill="#202124" font-size="13" font-weight="600" class="sans">SystemLoopbackFarEndSource</text>
+  <text x="936" y="201.0" fill="#5F6368" font-size="11" class="sans">捕获 DEVICE_LOST / 权限错误 → 回退 SelfFarEndSource</text>
+  <path d="M416.0,188.0 L474.0,188.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="416.0" cy="188.0" r="2.5" fill="#1E8E3E"/>
+  <path d="M834.0,188.0 L892.0,188.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="834.0" cy="188.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="36" y="310" width="1288" height="136" rx="6" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+  <text x="50" y="330" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">UNIFIED C ABI &amp; LOCK-FREE SPSC RING BUFFER · SYSTEM_LOOPBACK.H</text>
+  <text x="1310" y="330" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">C11 stdatomic / C++17 std::atomic 双模头文件</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="344" width="584" height="82" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M63.5,345 L63.5,425" stroke="#007B83" stroke-width="3.5"/>
+  </g>
+  <rect x="70" y="373.0" width="24" height="24" rx="4" fill="#E4F7FB"/>
+  <g transform="translate(74,377.0)" fill="none" stroke="#007B83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,2 14.5,5.5 8,9 1.5,5.5"/><polyline points="1.5,8.8 8,12.3 14.5,8.8"/><polyline points="1.5,11.8 8,15.2 14.5,11.8"/></g>
+  <text x="104" y="381.0" fill="#202124" font-size="13" font-weight="600" class="sans">6-Function Minimal C ABI</text>
+  <text x="104" y="398.0" fill="#5F6368" font-size="11" class="mono">slb_create · slb_start · slb_read_f32 · slb_last_error · slb_stop · slb_destroy</text>
+  <g filter="url(#card-shadow)">
+    <rect x="688" y="344" width="612" height="82" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M691.5,345 L691.5,425" stroke="#1E8E3E" stroke-width="3.5"/>
+  </g>
+  <rect x="698" y="373.0" width="24" height="24" rx="4" fill="#E6F4EA"/>
+  <g transform="translate(702,377.0)" fill="none" stroke="#1E8E3E" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.4"/><line x1="8" y1="2.2" x2="8" y2="5.6"/><line x1="12.1" y1="12.1" x2="9.7" y2="9.7"/></g>
+  <text x="732" y="381.0" fill="#202124" font-size="13" font-weight="600" class="sans">slb_ring_t · Lock-Free SPSC Ring Buffer (32,768 × float32)</text>
+  <text x="732" y="398.0" fill="#5F6368" font-size="11" class="mono">acquire/release 内存序 · slb_ring_read_latest() 自动跳过超限陈旧帧</text>
+  <path d="M994.0,344.0 L994.0,292.0 Q994.0,286.0 988.0,286.0 L244.0,286.0 Q238.0,286.0 238.0,280.0 L238.0,222.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="994.0" cy="344.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="443.8" y="276.0" width="232.3" height="20" rx="4" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="0.9"/>
+  <text x="560.0" y="289.8" text-anchor="middle" fill="#137333" font-size="10.5" font-weight="500" class="mono">ctypes float32* · zero-lock drain</text>
+  <path d="M644.0,366.0 L660.0,366.0 Q666.0,366.0 666.0,360.0 L666.0,268.0 Q666.0,262.0 672.0,262.0 L1090.0,262.0 Q1096.0,262.0 1096.0,256.0 L1096.0,222.0" fill="none" stroke="#E37400" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-amber)"/>
+  <circle cx="644.0" cy="366.0" r="2.5" fill="#E37400"/>
+  <rect x="744.6" y="252.0" width="270.7" height="20" rx="4" fill="#FEF7E0" stroke="#E37400" stroke-width="0.9"/>
+  <text x="880.0" y="265.8" text-anchor="middle" fill="#B06000" font-size="10.5" font-weight="500" class="mono">slb_status_t &lt; 0 → mode = self_fallback</text>
+  <rect x="36" y="486" width="408" height="224" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="506" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">MACOS 14.2+ BACKEND</text>
+  <text x="50" y="522" fill="#5F6368" font-size="11" class="mono">macos_tap.m → libsystem_loopback.dylib</text>
+  <rect x="50" y="534" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="52" y1="535" x2="52" y2="575" stroke="#1A73E8" stroke-width="3"/>
+  <text x="62" y="551" fill="#202124" font-size="12" font-weight="600" class="sans">Core Audio Process Tap</text>
+  <text x="62" y="567" fill="#5F6368" font-size="11" class="sans">CATapDescription 全局单声道混音</text>
+  <rect x="50" y="582" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="52" y1="583" x2="52" y2="623" stroke="#1A73E8" stroke-width="3"/>
+  <text x="62" y="599" fill="#202124" font-size="12" font-weight="600" class="sans">Private Aggregate Device</text>
+  <text x="62" y="615" fill="#5F6368" font-size="11" class="sans">TapAutoStart=NO · DriftComp=NO</text>
+  <rect x="50" y="630" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="52" y1="631" x2="52" y2="671" stroke="#1A73E8" stroke-width="3"/>
+  <text x="62" y="647" fill="#202124" font-size="12" font-weight="600" class="sans">Deployment Compatibility</text>
+  <text x="62" y="663" fill="#5F6368" font-size="11" class="sans">-mmacosx-version-min=11.0 弱链接</text>
+  <text x="50" y="696" fill="#1A73E8" font-size="11" font-weight="600" class="sans">无需安装 BlackHole · 不影响系统音量键</text>
+  <path d="M240.0,486.0 L240.0,470.0 Q240.0,464.0 246.0,464.0 L988.0,464.0 Q994.0,464.0 994.0,458.0 L994.0,426.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="240.0" cy="486.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="476" y="486" width="408" height="224" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="490" y="506" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">WINDOWS 10+ BACKEND</text>
+  <text x="490" y="522" fill="#5F6368" font-size="11" class="mono">windows_wasapi.cpp → system_loopback.dll</text>
+  <rect x="490" y="534" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="492" y1="535" x2="492" y2="575" stroke="#007B83" stroke-width="3"/>
+  <text x="502" y="551" fill="#202124" font-size="12" font-weight="600" class="sans">Isolated MTA Worker Thread</text>
+  <text x="502" y="567" fill="#5F6368" font-size="11" class="sans">规避 PySide6 GUI 主线程 STA 冲突</text>
+  <rect x="490" y="582" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="492" y1="583" x2="492" y2="623" stroke="#007B83" stroke-width="3"/>
+  <text x="502" y="599" fill="#202124" font-size="12" font-weight="600" class="sans">WASAPI Shared Loopback</text>
+  <text x="502" y="615" fill="#5F6368" font-size="11" class="sans">10ms 轮询 + 空闲期 10ms 静音保活</text>
+  <rect x="490" y="630" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="492" y1="631" x2="492" y2="671" stroke="#007B83" stroke-width="3"/>
+  <text x="502" y="647" fill="#202124" font-size="12" font-weight="600" class="sans">Hot-Plug Invalidation</text>
+  <text x="502" y="663" fill="#5F6368" font-size="11" class="sans">捕获 AUDCLNT_E_DEVICE_INVALIDATED</text>
+  <text x="490" y="696" fill="#007B83" font-size="11" font-weight="600" class="sans">仅链接 ole32 / avrt / uuid 系统库</text>
+  <path d="M680.0,486.0 L680.0,470.0 Q680.0,464.0 686.0,464.0 L988.0,464.0 Q994.0,464.0 994.0,458.0 L994.0,426.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="680.0" cy="486.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="916" y="486" width="408" height="224" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="930" y="506" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LINUX BACKEND</text>
+  <text x="930" y="522" fill="#5F6368" font-size="11" class="mono">linux_pulse.c → libsystem_loopback.so</text>
+  <rect x="930" y="534" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="932" y1="535" x2="932" y2="575" stroke="#1E8E3E" stroke-width="3"/>
+  <text x="942" y="551" fill="#202124" font-size="12" font-weight="600" class="sans">Runtime Dynamic Loading</text>
+  <text x="942" y="567" fill="#5F6368" font-size="11" class="sans">dlopen(libpulse.so.0) 零硬编译依赖</text>
+  <rect x="930" y="582" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="932" y1="583" x2="932" y2="623" stroke="#1E8E3E" stroke-width="3"/>
+  <text x="942" y="599" fill="#202124" font-size="12" font-weight="600" class="sans">Async Threaded Mainloop</text>
+  <text x="942" y="615" fill="#5F6368" font-size="11" class="sans">非阻塞录制 @DEFAULT_MONITOR@</text>
+  <rect x="930" y="630" width="380" height="42" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <line x1="932" y1="631" x2="932" y2="671" stroke="#1E8E3E" stroke-width="3"/>
+  <text x="942" y="647" fill="#202124" font-size="12" font-weight="600" class="sans">Server-Side Format Spec</text>
+  <text x="942" y="663" fill="#5F6368" font-size="11" class="sans">直接输出 16kHz mono float32 (10ms)</text>
+  <text x="930" y="696" fill="#1E8E3E" font-size="11" font-weight="600" class="sans">拦截 PortAudio 友好名 · 纯 ALSA 安全降级</text>
+  <path d="M1120.0,486.0 L1120.0,470.0 Q1120.0,464.0 1114.0,464.0 L1000.0,464.0 Q994.0,464.0 994.0,458.0 L994.0,426.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="1120.0" cy="486.0" r="2.5" fill="#1E8E3E"/>
+</svg>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 740" width="1360" height="740">
+  <defs>
+    <style>
+      .sans { font-family: "Inter", "Google Sans", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Google Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#3C4043" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#D93025"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#E37400"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#007B83"/>
+    </marker>
+    <pattern id="diag-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#D93025" stroke-width="1" stroke-opacity="0.16"/>
+    </pattern>
+    <pattern id="diag-green" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1E8E3E" stroke-width="1" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="1359" height="739" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+  <text x="36" y="34" fill="#1A73E8" font-size="11" font-weight="700" letter-spacing="1.1" class="mono">FIG 02 · LAYERED AUDIO &amp; MEDIA ARCHITECTURE</text>
+  <line x1="1155.2" y1="30" x2="1177.2" y2="30" stroke="#E37400" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="1166.2" cy="30" r="2.4" fill="#E37400"/>
+  <text x="1183.2" y="34" fill="#5F6368" font-size="11" class="sans">事件总线 (Audio Focus)</text>
+  <line x1="1010.8" y1="30" x2="1032.8" y2="30" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="1021.8" cy="30" r="2.4" fill="#1E8E3E"/>
+  <text x="1038.8" y="34" fill="#5F6368" font-size="11" class="sans">上行采集与参考流</text>
+  <line x1="849.6" y1="30" x2="871.6" y2="30" stroke="#1A73E8" stroke-width="2"/>
+  <circle cx="860.6" cy="30" r="2.4" fill="#1A73E8"/>
+  <text x="877.6" y="34" fill="#5F6368" font-size="11" class="sans">下行播放 PCM / RPC</text>
+  <text x="36" y="60" fill="#202124" font-size="19.5" font-weight="600" class="sans">py-xiaozhi v2.2.0 四层解耦音频子系统全景架构</text>
+  <text x="36" y="82" fill="#5F6368" font-size="12.5" class="sans">严格单向窄契约边界：音频引擎零业务语义、媒体层零音源耦合、远端参考源通过 FarEndSource 协议热插拔</text>
+  <line x1="36" y1="98" x2="1324" y2="98" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="36" y="116" width="1288" height="112" rx="6" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="136" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LAYER 3 · OUT-OF-PROCESS MCP PLUGINS (SRC/MCP/PLUGINS/)</text>
+  <text x="1310" y="136" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">第三方音源完全外置 · 进程级沙箱隔离</text>
+  <g filter="url(#card-shadow)">
+    <rect x="64" y="150" width="360" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M67.5,151 L67.5,211" stroke="#007B83" stroke-width="3.5"/>
+  </g>
+  <rect x="74" y="169.0" width="24" height="24" rx="4" fill="#E4F7FB"/>
+  <g transform="translate(78,173.0)" fill="none" stroke="#007B83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5,2.5 L5.5,6 M10.5,2.5 L10.5,6"/><rect x="3.5" y="6" width="9" height="4.5" rx="1.5"/><line x1="8" y1="10.5" x2="8" y2="14.5"/></g>
+  <text x="108" y="177.0" fill="#202124" font-size="13" font-weight="600" class="sans">外部音源插件 (ZIP / 目录)</text>
+  <text x="108" y="194.0" fill="#5F6368" font-size="11" class="sans">音乐 / 播客 / 电台解析 (Subprocess)</text>
+  <g filter="url(#card-shadow)">
+    <rect x="496" y="150" width="380" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M499.5,151 L499.5,211" stroke="#007B83" stroke-width="3.5"/>
+  </g>
+  <rect x="506" y="169.0" width="24" height="24" rx="4" fill="#E4F7FB"/>
+  <g transform="translate(510,173.0)" fill="none" stroke="#007B83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,2 14.5,5.5 8,9 1.5,5.5"/><polyline points="1.5,8.8 8,12.3 14.5,8.8"/><polyline points="1.5,11.8 8,15.2 14.5,11.8"/></g>
+  <text x="540" y="177.0" fill="#202124" font-size="13" font-weight="600" class="sans">MediaPlayerFacade</text>
+  <text x="540" y="194.0" fill="#5F6368" font-size="11" class="mono">权限门控 + JSON-RPC 双向桥接</text>
+  <g filter="url(#card-shadow)">
+    <rect x="948" y="150" width="348" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M951.5,151 L951.5,211" stroke="#007B83" stroke-width="3.5"/>
+  </g>
+  <rect x="958" y="169.0" width="24" height="24" rx="4" fill="#E4F7FB"/>
+  <g transform="translate(962,173.0)" fill="none" stroke="#007B83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><line x1="1.5" y1="6" x2="14.5" y2="6"/><circle cx="4" cy="4.2" r="0.6" fill="#007B83"/></g>
+  <text x="992" y="177.0" fill="#202124" font-size="13" font-weight="600" class="sans">MCP 媒体控制工具</text>
+  <text x="992" y="194.0" fill="#5F6368" font-size="11" class="mono">media.play / pause / resume / stop</text>
+  <path d="M424.0,181.0 L496.0,181.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="424.0" cy="181.0" r="2.5" fill="#1A73E8"/>
+  <path d="M948.0,181.0 L876.0,181.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="948.0" cy="181.0" r="2.5" fill="#1A73E8"/>
+  <rect x="36" y="256" width="1288" height="116" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="276" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LAYER 2 · SOURCE-AGNOSTIC MEDIA &amp; SESSION (SRC/MEDIA/)</text>
+  <text x="1310" y="276" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">自主管理 TTS 焦点闪避与暂停恢复</text>
+  <g filter="url(#card-shadow)">
+    <rect x="64" y="292" width="390" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M67.5,293 L67.5,353" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="74" y="311.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(78,315.0)" fill="none" stroke="#1A73E8" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="7" x2="2" y2="9"/><line x1="5" y1="4.5" x2="5" y2="11.5"/><line x1="8" y1="2" x2="8" y2="14"/><line x1="11" y1="5" x2="11" y2="11"/><line x1="14" y1="6.8" x2="14" y2="9.2"/></g>
+  <text x="108" y="319.0" fill="#202124" font-size="13" font-weight="600" class="sans">MediaPlayer (通用流媒体播放器)</text>
+  <text x="108" y="336.0" fill="#5F6368" font-size="11" class="sans">仅接收 URL/文件路径 · 感知 aec_active</text>
+  <g filter="url(#card-shadow)">
+    <rect x="510" y="292" width="366" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M513.5,293 L513.5,353" stroke="#E37400" stroke-width="3.5"/>
+  </g>
+  <rect x="520" y="311.0" width="24" height="24" rx="4" fill="#FEF7E0"/>
+  <g transform="translate(524,315.0)" fill="none" stroke="#E37400" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,2 14.5,5.5 8,9 1.5,5.5"/><polyline points="1.5,8.8 8,12.3 14.5,8.8"/><polyline points="1.5,11.8 8,15.2 14.5,11.8"/></g>
+  <text x="554" y="319.0" fill="#202124" font-size="13" font-weight="600" class="sans">EventBus 事件总线</text>
+  <text x="554" y="336.0" fill="#5F6368" font-size="11" class="mono">TTS_STATE / MEDIA_STATE / CONFIG</text>
+  <g filter="url(#card-shadow)">
+    <rect x="932" y="292" width="364" height="62" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M935.5,293 L935.5,353" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="942" y="311.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(946,315.0)" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><line x1="1.5" y1="6" x2="14.5" y2="6"/><circle cx="4" cy="4.2" r="0.6" fill="#1A73E8"/></g>
+  <text x="976" y="319.0" fill="#202124" font-size="13" font-weight="600" class="sans">ConversationSession</text>
+  <text x="976" y="336.0" fill="#5F6368" font-size="11" class="mono">WebSocket / MQTT 全双工语音会话</text>
+  <path d="M686.0,212.0 L686.0,234.0 Q686.0,240.0 680.0,240.0 L356.0,240.0 Q350.0,240.0 350.0,246.0 L350.0,292.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="686.0" cy="212.0" r="2.5" fill="#1A73E8"/>
+  <path d="M932.0,323.0 L876.0,323.0" fill="none" stroke="#E37400" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-amber)"/>
+  <circle cx="932.0" cy="323.0" r="2.5" fill="#E37400"/>
+  <path d="M510.0,323.0 L454.0,323.0" fill="none" stroke="#E37400" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-amber)"/>
+  <circle cx="510.0" cy="323.0" r="2.5" fill="#E37400"/>
+  <rect x="36" y="400" width="1288" height="142" rx="6" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1.1"/>
+  <text x="50" y="420" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LAYER 1 · REAL-TIME FULL-DUPLEX AUDIO ENGINE (SRC/AUDIO_CODECS/ &amp; AUDIO_PROCESSING/)</text>
+  <text x="1310" y="420" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">实时回调线程无锁化设计</text>
+  <g filter="url(#card-shadow)">
+    <rect x="64" y="438" width="228" height="60" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M67.5,439 L67.5,497" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="74" y="456.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(78,460.0)" fill="none" stroke="#1A73E8" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="7" x2="2" y2="9"/><line x1="5" y1="4.5" x2="5" y2="11.5"/><line x1="8" y1="2" x2="8" y2="14"/><line x1="11" y1="5" x2="11" y2="11"/><line x1="14" y1="6.8" x2="14" y2="9.2"/></g>
+  <text x="108" y="464.0" fill="#202124" font-size="13" font-weight="600" class="sans">AudioDecoder</text>
+  <text x="108" y="481.0" fill="#5F6368" font-size="11" class="mono">FFmpeg 流式解码</text>
+  <g filter="url(#card-shadow)">
+    <rect x="316" y="438" width="244" height="60" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M319.5,439 L319.5,497" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="326" y="456.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(330,460.0)" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,2 14.5,5.5 8,9 1.5,5.5"/><polyline points="1.5,8.8 8,12.3 14.5,8.8"/><polyline points="1.5,11.8 8,15.2 14.5,11.8"/></g>
+  <text x="360" y="464.0" fill="#202124" font-size="13" font-weight="600" class="sans">AudioMixer</text>
+  <text x="360" y="481.0" fill="#5F6368" font-size="11" class="sans">前景 TTS + 背景自动 Ducking</text>
+  <g filter="url(#card-shadow)">
+    <rect x="584" y="438" width="244" height="60" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M587.5,439 L587.5,497" stroke="#5F6368" stroke-width="3.5"/>
+  </g>
+  <rect x="594" y="456.0" width="24" height="24" rx="4" fill="#F1F3F4"/>
+  <g transform="translate(598,460.0)" fill="none" stroke="#5F6368" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="2,6 5.5,6 9.5,2.8 9.5,13.2 5.5,10 2,10"/><path d="M11.8,5.5 C13,6.8 13,9.2 11.8,10.5"/><path d="M13.6,3.8 C15.6,6.1 15.6,9.9 13.6,12.2"/></g>
+  <text x="628" y="464.0" fill="#202124" font-size="13" font-weight="600" class="sans">AudioStreamManager</text>
+  <text x="628" y="481.0" fill="#5F6368" font-size="11" class="sans">PortAudio 物理输入/输出流</text>
+  <g filter="url(#card-shadow)">
+    <rect x="852" y="438" width="232" height="60" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M855.5,439 L855.5,497" stroke="#1E8E3E" stroke-width="3.5"/>
+  </g>
+  <rect x="862" y="456.0" width="24" height="24" rx="4" fill="#E6F4EA"/>
+  <g transform="translate(866,460.0)" fill="none" stroke="#1E8E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/><rect x="6" y="6" width="4" height="4" rx="0.5"/><line x1="5.5" y1="1.2" x2="5.5" y2="3.5"/><line x1="10.5" y1="1.2" x2="10.5" y2="3.5"/><line x1="5.5" y1="12.5" x2="5.5" y2="14.8"/><line x1="10.5" y1="12.5" x2="10.5" y2="14.8"/><line x1="1.2" y1="5.5" x2="3.5" y2="5.5"/><line x1="1.2" y1="10.5" x2="3.5" y2="10.5"/><line x1="12.5" y1="5.5" x2="14.8" y2="5.5"/><line x1="12.5" y1="10.5" x2="14.8" y2="10.5"/></g>
+  <text x="896" y="464.0" fill="#202124" font-size="13" font-weight="600" class="sans">AecEngine (APM)</text>
+  <text x="896" y="481.0" fill="#5F6368" font-size="11" class="sans">因果 FIFO + 10ms 1:1 交织</text>
+  <g filter="url(#card-shadow)">
+    <rect x="1108" y="438" width="188" height="60" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M1111.5,439 L1111.5,497" stroke="#1E8E3E" stroke-width="3.5"/>
+  </g>
+  <rect x="1118" y="456.0" width="24" height="24" rx="4" fill="#E6F4EA"/>
+  <g transform="translate(1122,460.0)" fill="none" stroke="#1E8E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2,7.8 A4.8,4.8 0 0 0 12.8,7.8"/><line x1="8" y1="12.6" x2="8" y2="14.8"/><line x1="5.5" y1="14.8" x2="10.5" y2="14.8"/></g>
+  <text x="1152" y="464.0" fill="#202124" font-size="13" font-weight="600" class="sans">WakeWord / Opus</text>
+  <text x="1152" y="481.0" fill="#5F6368" font-size="11" class="sans">Sherpa-ONNX + 上行编码</text>
+  <path d="M259.0,354.0 L259.0,376.0 Q259.0,382.0 253.0,382.0 L184.0,382.0 Q178.0,382.0 178.0,388.0 L178.0,438.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="259.0" cy="354.0" r="2.5" fill="#1A73E8"/>
+  <path d="M1114.0,354.0 L1114.0,376.0 Q1114.0,382.0 1108.0,382.0 L444.0,382.0 Q438.0,382.0 438.0,388.0 L438.0,438.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="1114.0" cy="354.0" r="2.5" fill="#1A73E8"/>
+  <path d="M292.0,468.0 L316.0,468.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="292.0" cy="468.0" r="2.5" fill="#1A73E8"/>
+  <path d="M560.0,468.0 L584.0,468.0" fill="none" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="560.0" cy="468.0" r="2.5" fill="#1A73E8"/>
+  <path d="M828.0,468.0 L852.0,468.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="828.0" cy="468.0" r="2.5" fill="#1E8E3E"/>
+  <path d="M1084.0,468.0 L1108.0,468.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="1084.0" cy="468.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="36" y="596" width="1288" height="120" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="616" fill="#5F6368" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LAYER 0 · PLUGGABLE AEC REFERENCE PROTOCOL (FARENDSOURCE)</text>
+  <text x="1310" y="616" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">支持运行期免重启热切换与设备失效自动回退</text>
+  <g filter="url(#card-shadow)">
+    <rect x="64" y="632" width="370" height="64" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M67.5,633 L67.5,695" stroke="#1A73E8" stroke-width="3.5"/>
+  </g>
+  <rect x="74" y="652.0" width="24" height="24" rx="4" fill="#E8F0FE"/>
+  <g transform="translate(78,656.0)" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.4"/><line x1="8" y1="2.2" x2="8" y2="5.6"/><line x1="12.1" y1="12.1" x2="9.7" y2="9.7"/></g>
+  <text x="108" y="660.0" fill="#202124" font-size="13" font-weight="600" class="sans">SelfFarEndSource (self)</text>
+  <text x="108" y="677.0" fill="#5F6368" font-size="11" class="sans">无锁拷贝本进程输出回调最终混音 PCM</text>
+  <g filter="url(#card-shadow)">
+    <rect x="478" y="632" width="404" height="64" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M481.5,633 L481.5,695" stroke="#007B83" stroke-width="3.5"/>
+  </g>
+  <rect x="488" y="652.0" width="24" height="24" rx="4" fill="#E4F7FB"/>
+  <g transform="translate(492,656.0)" fill="none" stroke="#007B83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="8,2 14.5,5.5 8,9 1.5,5.5"/><polyline points="1.5,8.8 8,12.3 14.5,8.8"/><polyline points="1.5,11.8 8,15.2 14.5,11.8"/></g>
+  <text x="522" y="660.0" fill="#202124" font-size="13" font-weight="600" class="sans">libs/system_loopback 原生动态库</text>
+  <text x="522" y="677.0" fill="#5F6368" font-size="11" class="sans">macOS Process Tap / Win WASAPI / Linux Pulse</text>
+  <g filter="url(#card-shadow)">
+    <rect x="926" y="632" width="370" height="64" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <path d="M929.5,633 L929.5,695" stroke="#1E8E3E" stroke-width="3.5"/>
+  </g>
+  <rect x="936" y="652.0" width="24" height="24" rx="4" fill="#E6F4EA"/>
+  <g transform="translate(940,656.0)" fill="none" stroke="#1E8E3E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><polyline points="5.2,8.2 7.2,10.2 11,6"/></g>
+  <text x="970" y="660.0" fill="#202124" font-size="13" font-weight="600" class="sans">SystemLoopbackFarEndSource</text>
+  <text x="970" y="677.0" fill="#5F6368" font-size="11" class="sans">SoXR 16kHz 重采样 + 异常回退 SelfFarEndSource</text>
+  <path d="M706.0,498.0 L706.0,554.0 Q706.0,560.0 700.0,560.0 L418.0,560.0 Q412.0,560.0 412.0,566.0 L412.0,632.0" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-blue)"/>
+  <circle cx="706.0" cy="498.0" r="2.5" fill="#1A73E8"/>
+  <rect x="472.0" y="550.0" width="176.0" height="20" rx="4" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9"/>
+  <text x="560.0" y="563.8" text-anchor="middle" fill="#174EA6" font-size="10.5" font-weight="500" class="mono">feed_self_output(outdata)</text>
+  <path d="M882.0,664.0 L926.0,664.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="882.0" cy="664.0" r="2.5" fill="#1E8E3E"/>
+  <path d="M434.0,664.0 L450.0,664.0 Q456.0,664.0 456.0,658.0 L456.0,584.0 Q456.0,578.0 462.0,578.0 L934.0,578.0 Q940.0,578.0 940.0,572.0 L940.0,498.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="434.0" cy="664.0" r="2.5" fill="#1E8E3E"/>
+  <path d="M1018.0,632.0 L1018.0,498.0" fill="none" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="1018.0" cy="632.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="974.8" y="558.0" width="86.4" height="20" rx="4" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="0.9"/>
+  <text x="1018.0" y="571.8" text-anchor="middle" fill="#137333" font-size="10.5" font-weight="500" class="mono">drain_16k()</text>
+</svg>

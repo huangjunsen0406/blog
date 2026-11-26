@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 680" width="1360" height="680">
+  <defs>
+    <style>
+      .sans { font-family: "Inter", "Google Sans", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Google Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#3C4043" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#D93025"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#E37400"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#007B83"/>
+    </marker>
+    <pattern id="diag-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#D93025" stroke-width="1" stroke-opacity="0.16"/>
+    </pattern>
+    <pattern id="diag-green" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1E8E3E" stroke-width="1" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="1359" height="679" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+  <text x="36" y="34" fill="#1A73E8" font-size="11" font-weight="700" letter-spacing="1.1" class="mono">FIG 07 · LIFECYCLE &amp; GRACEFUL FALLBACK SEQUENCE</text>
+  <line x1="1118.8" y1="30" x2="1140.8" y2="30" stroke="#E37400" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="1129.8" cy="30" r="2.4" fill="#E37400"/>
+  <text x="1146.8" y="34" fill="#5F6368" font-size="11" class="sans">无感降级路径 (self_fallback)</text>
+  <line x1="986.2" y1="30" x2="1008.2" y2="30" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="997.2" cy="30" r="2.4" fill="#1E8E3E"/>
+  <text x="1014.2" y="34" fill="#5F6368" font-size="11" class="sans">正常系统回环流</text>
+  <line x1="841.8" y1="30" x2="863.8" y2="30" stroke="#1A73E8" stroke-width="2"/>
+  <circle cx="852.8" cy="30" r="2.4" fill="#1A73E8"/>
+  <text x="869.8" y="34" fill="#5F6368" font-size="11" class="sans">控制与热重载调用</text>
+  <text x="36" y="60" fill="#202124" font-size="19.5" font-weight="600" class="sans">系统级回环热重载、稳态因果交织与设备异常无感降级（self_fallback）时序</text>
+  <text x="36" y="82" fill="#5F6368" font-size="12.5" class="sans">保障桌面客户端核心不变量：权限拒绝、旧版 OS 或通话中途外设热拔插，绝不中断当前语音会话</text>
+  <line x1="36" y1="98" x2="1324" y2="98" stroke="#E8EAED" stroke-width="1"/>
+  <g filter="url(#card-shadow)">
+    <rect x="42.0" y="118" width="196" height="50" rx="5" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+    <line x1="43.0" y1="120" x2="237.0" y2="120" stroke="#1A73E8" stroke-width="3"/>
+  </g>
+  <text x="140" y="141" text-anchor="middle" fill="#202124" font-size="12.5" font-weight="600" class="mono">GUI / TUI 设置</text>
+  <text x="140" y="158" text-anchor="middle" fill="#5F6368" font-size="10.5" class="sans">AudioPlugin</text>
+  <line x1="140" y1="168" x2="140" y2="646" stroke="#BDC1C6" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <g filter="url(#card-shadow)">
+    <rect x="287.0" y="118" width="196" height="50" rx="5" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+    <line x1="288.0" y1="120" x2="482.0" y2="120" stroke="#1A73E8" stroke-width="3"/>
+  </g>
+  <text x="385" y="141" text-anchor="middle" fill="#202124" font-size="12.5" font-weight="600" class="mono">AudioCodec</text>
+  <text x="385" y="158" text-anchor="middle" fill="#5F6368" font-size="10.5" class="sans">引擎编排层</text>
+  <line x1="385" y1="168" x2="385" y2="646" stroke="#BDC1C6" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <g filter="url(#card-shadow)">
+    <rect x="557.0" y="118" width="196" height="50" rx="5" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+    <line x1="558.0" y1="120" x2="752.0" y2="120" stroke="#1A73E8" stroke-width="3"/>
+  </g>
+  <text x="655" y="141" text-anchor="middle" fill="#202124" font-size="12.5" font-weight="600" class="mono">SystemLoopbackSource</text>
+  <text x="655" y="158" text-anchor="middle" fill="#5F6368" font-size="10.5" class="sans">FarEndSource 适配器</text>
+  <line x1="655" y1="168" x2="655" y2="646" stroke="#BDC1C6" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <g filter="url(#card-shadow)">
+    <rect x="847.0" y="118" width="196" height="50" rx="5" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+    <line x1="848.0" y1="120" x2="1042.0" y2="120" stroke="#1A73E8" stroke-width="3"/>
+  </g>
+  <text x="945" y="141" text-anchor="middle" fill="#202124" font-size="12.5" font-weight="600" class="mono">libs/system_loopback</text>
+  <text x="945" y="158" text-anchor="middle" fill="#5F6368" font-size="10.5" class="sans">三端原生动态库</text>
+  <line x1="945" y1="168" x2="945" y2="646" stroke="#BDC1C6" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <g filter="url(#card-shadow)">
+    <rect x="1112.0" y="118" width="196" height="50" rx="5" fill="#FFFFFF" stroke="#BDC1C6" stroke-width="1.1"/>
+    <line x1="1113.0" y1="120" x2="1307.0" y2="120" stroke="#1A73E8" stroke-width="3"/>
+  </g>
+  <text x="1210" y="141" text-anchor="middle" fill="#202124" font-size="12.5" font-weight="600" class="mono">AecEngine (APM)</text>
+  <text x="1210" y="158" text-anchor="middle" fill="#5F6368" font-size="10.5" class="sans">采集回调线程</text>
+  <line x1="1210" y1="168" x2="1210" y2="646" stroke="#BDC1C6" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="140" y1="204" x2="385" y2="204" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="140" cy="204" r="2.3" fill="#1A73E8"/>
+  <rect x="126.5" y="182.0" width="272.0" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="262.5" y="195.8" text-anchor="middle" fill="#1A73E8" font-size="10.5" font-weight="500" class="mono">1. reload_devices(REFERENCE_MODE=system)</text>
+  <line x1="385" y1="238" x2="655" y2="238" stroke="#1A73E8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <circle cx="385" cy="238" r="2.3" fill="#1A73E8"/>
+  <rect x="403.2" y="216.0" width="233.6" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="520.0" y="229.8" text-anchor="middle" fill="#1A73E8" font-size="10.5" font-weight="500" class="mono">2. create_far_end_source(&#x27;system&#x27;)</text>
+  <line x1="655" y1="272" x2="945" y2="272" stroke="#007B83" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <circle cx="655" cy="272" r="2.3" fill="#007B83"/>
+  <rect x="699.2" y="250.0" width="201.6" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="800.0" y="263.8" text-anchor="middle" fill="#007B83" font-size="10.5" font-weight="500" class="mono">3. slb_create() + slb_start()</text>
+  <rect x="64" y="296" width="1232" height="154" rx="6" fill="#F8F9FA" stroke="#1E8E3E" stroke-width="1.1"/>
+  <text x="78" y="316" fill="#137333" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">LOOP · STEADY-STATE REAL-TIME CALLBACK (SLB_OK)</text>
+  <text x="1282" y="316" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">near_delay_ms = 80~100 ms · 10ms 1:1 Interleaving</text>
+  <line x1="945" y1="340" x2="655" y2="340" stroke="#1E8E3E" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-green)"/>
+  <circle cx="945" cy="340" r="2.3" fill="#1E8E3E"/>
+  <rect x="676.8" y="318.0" width="246.4" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="800.0" y="331.8" text-anchor="middle" fill="#1E8E3E" font-size="10.5" font-weight="500" class="mono">4. SLB_OK (48kHz / 16kHz ring ready)</text>
+  <line x1="1210" y1="378" x2="655" y2="378" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="1210" cy="378" r="2.3" fill="#1E8E3E"/>
+  <rect x="795.3" y="356.0" width="274.4" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="932.5" y="369.8" text-anchor="middle" fill="#1E8E3E" font-size="10.5" font-weight="500" class="mono">5. drain_16k() [首次回调自动裁剪 pre-roll]</text>
+  <line x1="655" y1="412" x2="945" y2="412" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="655" cy="412" r="2.3" fill="#1E8E3E"/>
+  <rect x="617.3" y="390.0" width="365.4" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="800.0" y="403.8" text-anchor="middle" fill="#1E8E3E" font-size="10.5" font-weight="500" class="mono">6. slb_read_f32() → SoXR 16kHz → ProcessReverseStream</text>
+  <rect x="64" y="468" width="1232" height="162" rx="6" fill="#F8F9FA" stroke="#E37400" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <text x="78" y="488" fill="#B06000" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">FALLBACK · PERMISSION DENIED / UNSUPPORTED OS / HOT-UNPLUG DEVICE LOST</text>
+  <text x="1282" y="488" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">Zero-downtime transition → mode = self_fallback</text>
+  <line x1="945" y1="514" x2="655" y2="514" stroke="#D93025" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-red)"/>
+  <circle cx="945" cy="514" r="2.3" fill="#D93025"/>
+  <rect x="638.4" y="492.0" width="323.2" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="800.0" y="505.8" text-anchor="middle" fill="#D93025" font-size="10.5" font-weight="500" class="mono">7. SLB_ERR_DEVICE_LOST / PERMISSION_DENIED (&lt; 0)</text>
+  <line x1="655" y1="550" x2="945" y2="550" stroke="#E37400" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <circle cx="655" cy="550" r="2.3" fill="#E37400"/>
+  <rect x="650.0" y="528.0" width="300.0" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="800.0" y="541.8" text-anchor="middle" fill="#E37400" font-size="10.5" font-weight="500" class="mono">8. slb_stop() + slb_destroy() 立即释放失效句柄</text>
+  <line x1="385" y1="592" x2="655" y2="592" stroke="#E37400" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-amber)"/>
+  <circle cx="385" cy="592" r="2.3" fill="#E37400"/>
+  <rect x="336.1" y="570.0" width="367.9" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="520.0" y="583.8" text-anchor="middle" fill="#E37400" font-size="10.5" font-weight="500" class="mono">9. feed_self_output(outdata) 转发至内置 SelfFarEndSource</text>
+  <line x1="655" y1="616" x2="1210" y2="616" stroke="#1E8E3E" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <circle cx="655" cy="616" r="2.3" fill="#1E8E3E"/>
+  <rect x="791.0" y="594.0" width="283.1" height="20" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="0.9"/>
+  <text x="932.5" y="607.8" text-anchor="middle" fill="#1E8E3E" font-size="10.5" font-weight="500" class="mono">10. 持续提供应用级参考样本，当前语音通话不断流</text>
+</svg>

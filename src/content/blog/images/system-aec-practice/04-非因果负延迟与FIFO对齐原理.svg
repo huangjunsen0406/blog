@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 668" width="1360" height="668">
+  <defs>
+    <style>
+      .sans { font-family: "Inter", "Google Sans", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Google Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#3C4043" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#D93025"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#E37400"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0.5 L7.5,3 L0,5.5 Z" fill="#007B83"/>
+    </marker>
+    <pattern id="diag-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#D93025" stroke-width="1" stroke-opacity="0.16"/>
+    </pattern>
+    <pattern id="diag-green" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1E8E3E" stroke-width="1" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="1359" height="667" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+  <text x="36" y="34" fill="#1A73E8" font-size="11" font-weight="700" letter-spacing="1.1" class="mono">FIG 04 · SIGNAL TIMING &amp; CAUSALITY ALIGNMENT</text>
+  <line x1="1134.6" y1="30" x2="1156.6" y2="30" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="1145.6" cy="30" r="2.4" fill="#1E8E3E"/>
+  <text x="1162.6" y="34" fill="#5F6368" font-size="11" class="sans">有效因果收敛裕量 (Δt &gt; 0)</text>
+  <line x1="911.4" y1="30" x2="933.4" y2="30" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="922.4" cy="30" r="2.4" fill="#1A73E8"/>
+  <text x="939.4" y="34" fill="#5F6368" font-size="11" class="sans">近端 FIFO 延迟平移 (+100 ms)</text>
+  <line x1="715.8" y1="30" x2="737.8" y2="30" stroke="#D93025" stroke-width="2"/>
+  <circle cx="726.8" cy="30" r="2.4" fill="#D93025"/>
+  <text x="743.8" y="34" fill="#5F6368" font-size="11" class="sans">非因果违背区间 (Δt &lt; 0)</text>
+  <text x="36" y="60" fill="#202124" font-size="19.5" font-weight="600" class="sans">系统回环「非因果负延迟（-63.2 ms）」成因与近端 FIFO 时序对齐分析</text>
+  <text x="36" y="82" fill="#5F6368" font-size="12.5" class="sans">基于 60 ms 协议帧真机互相关（Cross-Correlation）实测：线性 FIR 自适应滤波器要求远端参考严格早于近端回声到达（k ≥ 0）</text>
+  <line x1="36" y1="98" x2="1324" y2="98" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="36" y="116" width="1288" height="242" rx="6" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="136" fill="#A50E0E" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">CASE A · UNCOMPENSATED SYSTEM LOOPBACK (NON-CAUSAL)</text>
+  <text x="1310" y="136" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">near_delay_ms = 0 ms  |  Measured Pure AEC ERLE = 2.00 dB</text>
+  <rect x="380.0" y="154" width="379.2" height="156" fill="url(#diag-red)" stroke="#D93025" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="56" y="180" fill="#202124" font-size="12" font-weight="600" class="mono">DAC Hardware Out</text>
+  <text x="56" y="196" fill="#5F6368" font-size="11" class="sans">扬声器物理发声</text>
+  <line x1="230" y1="184" x2="910" y2="184" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="266.0" y="169" width="90" height="30" rx="4" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="311.0" y="188" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">Packet X 播出</text>
+  <text x="56" y="230" fill="#202124" font-size="12" font-weight="600" class="mono">Mic Input (Near)</text>
+  <text x="56" y="246" fill="#5F6368" font-size="11" class="sans">PortAudio 输入回调</text>
+  <line x1="230" y1="234" x2="910" y2="234" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="380.0" y="219" width="142" height="30" rx="4" fill="#FCE8E6" stroke="#D93025" stroke-width="1.3"/>
+  <text x="451.0" y="238" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">t = 0 ms · 已拾取回声 X</text>
+  <text x="56" y="280" fill="#202124" font-size="12" font-weight="600" class="mono">OS Loopback (Far)</text>
+  <text x="56" y="296" fill="#5F6368" font-size="11" class="sans">CoreAudio / WASAPI</text>
+  <line x1="230" y1="284" x2="910" y2="284" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="759.2" y="269" width="166" height="30" rx="4" fill="#FEF7E0" stroke="#E37400" stroke-width="1.3"/>
+  <text x="842.2" y="288" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">t = +63.2 ms · 参考 X 迟到</text>
+  <line x1="380.0" y1="150" x2="380.0" y2="318" stroke="#D93025" stroke-width="1.2"/>
+  <line x1="759.2" y1="150" x2="759.2" y2="318" stroke="#D93025" stroke-width="1.2"/>
+  <path d="M759.2,160.0 L380.0,160.0" fill="none" stroke="#D93025" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <circle cx="759.2" cy="160.0" r="2.5" fill="#D93025"/>
+  <rect x="473.4" y="150.0" width="192.5" height="20" rx="4" fill="#FFFFFF" stroke="#D93025" stroke-width="0.9"/>
+  <text x="569.6" y="163.8" text-anchor="middle" fill="#A50E0E" font-size="10.5" font-weight="500" class="mono">Δt = -63.2 ms (非因果负延迟)</text>
+  <rect x="936" y="166" width="364" height="134" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+  <line x1="938" y1="167" x2="938" y2="299" stroke="#D93025" stroke-width="3.5"/>
+  <text x="954" y="190" fill="#A50E0E" font-size="12.5" font-weight="600" class="sans">物理根因：OS 混音管线缓冲滞后</text>
+  <text x="954" y="214" fill="#5F6368" font-size="11.5" class="sans">因果 FIR 滤波器要求 y_echo[n] = Σ h[k]·x[n−k] (k ≥ 0)。</text>
+  <text x="954" y="236" fill="#5F6368" font-size="11.5" class="sans">当 ProcessStream(Near) 执行时，对应的参考样本 X</text>
+  <text x="954" y="258" fill="#5F6368" font-size="11.5" class="sans">仍在 OS 聚合设备管线中未到达，AEC3 延迟估计器</text>
+  <text x="954" y="280" fill="#A50E0E" font-size="11.5" font-weight="600" class="sans">彻底失锁，回声未经衰减直接穿透至唤醒词引擎。</text>
+  <rect x="36" y="378" width="1288" height="266" rx="6" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="50" y="398" fill="#137333" font-size="10.5" font-weight="700" letter-spacing="0.7" class="mono">CASE B · CAUSAL ALIGNMENT VIA NEAR-END FIFO BUFFER</text>
+  <text x="1310" y="398" text-anchor="end" fill="#80868B" font-size="10.5" class="mono">near_delay_ms = max(80, frame_duration + 40) = 100 ms  |  Measured Pure AEC ERLE = 18.5 ~ 23.57 dB</text>
+  <rect x="759.2" y="418" width="220.8" height="156" fill="url(#diag-green)" stroke="#1E8E3E" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="56" y="442" fill="#202124" font-size="12" font-weight="600" class="mono">Mic Raw Capture</text>
+  <text x="56" y="458" fill="#5F6368" font-size="11" class="sans">原始近端进入 FIFO</text>
+  <line x1="230" y1="446" x2="1280" y2="446" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="380.0" y="431" width="124" height="30" rx="4" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="442.0" y="450" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">入队 FIFO (0 ms)</text>
+  <text x="56" y="492" fill="#202124" font-size="12" font-weight="600" class="mono">OS Loopback (Far)</text>
+  <text x="56" y="508" fill="#5F6368" font-size="11" class="sans">ProcessReverseStream</text>
+  <line x1="230" y1="496" x2="1280" y2="496" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="759.2" y="481" width="152" height="30" rx="4" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.3"/>
+  <text x="835.2" y="500" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">Far 就绪 (+63.2 ms)</text>
+  <text x="56" y="542" fill="#202124" font-size="12" font-weight="600" class="mono">Delayed Near Out</text>
+  <text x="56" y="558" fill="#5F6368" font-size="11" class="sans">ProcessStream (APM)</text>
+  <line x1="230" y1="546" x2="1280" y2="546" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="980.0" y="531" width="162" height="30" rx="4" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.3"/>
+  <text x="1061.0" y="550" text-anchor="middle" fill="#202124" font-size="11" font-weight="500" class="mono">FIFO 弹出 (+100 ms)</text>
+  <path d="M504.0,446.0 L972.0,446.0 Q978.0,446.0 978.0,452.0 L978.0,531.0" fill="none" stroke="#1A73E8" stroke-width="1.5" stroke-dasharray="5,3.5" marker-end="url(#arr-blue)"/>
+  <circle cx="504.0" cy="446.0" r="2.5" fill="#1A73E8"/>
+  <rect x="534.8" y="436.0" width="182.4" height="20" rx="4" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9"/>
+  <text x="626.0" y="449.8" text-anchor="middle" fill="#174EA6" font-size="10.5" font-weight="500" class="mono">_near_delay_fifo (+100 ms)</text>
+  <line x1="759.2" y1="416" x2="759.2" y2="582" stroke="#1E8E3E" stroke-width="1.2"/>
+  <line x1="980.0" y1="416" x2="980.0" y2="582" stroke="#1E8E3E" stroke-width="1.2"/>
+  <path d="M759.2,574.0 L980.0,574.0" fill="none" stroke="#1E8E3E" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <circle cx="759.2" cy="574.0" r="2.5" fill="#1E8E3E"/>
+  <rect x="746.5" y="586.0" width="246.2" height="20" rx="4" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="0.9"/>
+  <text x="869.6" y="599.8" text-anchor="middle" fill="#137333" font-size="10.5" font-weight="500" class="sans">正因果裕量 +36.8 ms (命中 AEC3 搜索窗)</text>
+  <line x1="230" y1="622" x2="1280" y2="622" stroke="#80868B" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+  <line x1="260.0" y1="618" x2="260.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="260.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">-20 ms</text>
+  <line x1="380.0" y1="618" x2="380.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="380.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">0 ms</text>
+  <line x1="500.0" y1="618" x2="500.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="500.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">20 ms</text>
+  <line x1="620.0" y1="618" x2="620.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="620.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">40 ms</text>
+  <line x1="740.0" y1="618" x2="740.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="740.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">60 ms</text>
+  <line x1="860.0" y1="618" x2="860.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="860.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">80 ms</text>
+  <line x1="980.0" y1="618" x2="980.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="980.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">100 ms</text>
+  <line x1="1100.0" y1="618" x2="1100.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="1100.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">120 ms</text>
+  <line x1="1220.0" y1="618" x2="1220.0" y2="626" stroke="#80868B" stroke-width="1"/>
+  <text x="1220.0" y="637" text-anchor="middle" fill="#5F6368" font-size="10" class="mono">140 ms</text>
+</svg>
