@@ -10,8 +10,8 @@ categories: ["自动化"]
 body：{"token":"你的简单图床apitoken"}
 ```
 
-![image-20231116114250759](https://tuchuang.junsen.online//i/2023/11/16/iw82mw-1.png)
+![image-20231116114250759](./images/picgo-easyimage/iw82mw-1.png)
 
 然后去typora 设置图片上传配置选择picgoapp
 
-![image-20231116114902405](https://tuchuang.junsen.online//i/2023/11/16/j03nxl-1.png)
+![image-20231116114902405](./images/picgo-easyimage/j03nxl-1.png)

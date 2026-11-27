@@ -67,7 +67,7 @@ categories: ["前端笔记"]
 
 ## Nodejs整体架构
 
-![image-20240817220034250](https://tuchuang.junsen.online/i/2024/08/17/10e311p-2.png)
+![image-20240817220034250](./images/js-memory-gc/10e311p-2.png)
 
 ### **1. Node.js标准库（Node standard lib）**
 
@@ -97,7 +97,7 @@ categories: ["前端笔记"]
 
 ## V8 引擎的简单介绍
 
-![1723905317795](https://tuchuang.junsen.online/i/2024/08/17/10ysp1i-2.jpg)
+![1723905317795](./images/js-memory-gc/10ysp1i-2.png)
 
 ### 1. **Heap Memory Allocation**
 
@@ -125,7 +125,7 @@ categories: ["前端笔记"]
 
 ### V8 的处理过程
 
-![1723903849717](https://tuchuang.junsen.online/i/2024/08/17/10k3doc-2.jpg)
+![1723903849717](./images/js-memory-gc/10k3doc-2.png)
 
 #### **1. 代码解析（Parsing）**
 
@@ -397,7 +397,7 @@ objects = null;
 3. **效率问题：**
    - 标记清除算法在每次垃圾回收时需要遍历整个对象图并扫描整个堆内存，这对大规模应用程序的性能可能会造成一定的影响，尤其是在堆内存很大或者对象很多的情况下。
 
-![image-20240817235921347](https://tuchuang.junsen.online/i/2024/08/17/130mmeg-2.png)
+![image-20240817235921347](./images/js-memory-gc/130mmeg-2.png)
 
 **总结**
 
@@ -415,19 +415,19 @@ objects = null;
 
 - 与标记清除算法类似，垃圾回收器从根对象开始，遍历对象图，标记所有可达的对象为“活动”对象。这些对象将不会被回收。
 
-![image-20240818000640408](https://tuchuang.junsen.online/i/2024/08/18/3tp5i-2.png)
+![image-20240818000640408](./images/js-memory-gc/3tp5i-2.png)
 
 整理阶段（Compact Phase）：
 
 - 在标记阶段之后，垃圾回收器会将所有存活的对象（即标记为“活动”的对象）向内存的一端移动，使内存中的活动对象排列得更加紧凑，减少内存碎片。这一步骤还会更新引用地址以确保它们指向正确的位置。
 
-![image-20240818000654836](https://tuchuang.junsen.online/i/2024/08/18/3woi2-2.png)
+![image-20240818000654836](./images/js-memory-gc/3woi2-2.png)
 
 释放未使用的内存：
 
 - 在整理阶段完成后，所有非活动对象占用的内存被回收，形成一个连续的空闲区域，等待新的对象分配。这时内存中的布局显示出活动对象被集中到一端，未使用的内存空间则完全被释放。
 
-![image-20240818000708341](https://tuchuang.junsen.online/i/2024/08/18/48a1v-2.png)
+![image-20240818000708341](./images/js-memory-gc/48a1v-2.png)
 
 ### GC算法总结
 
@@ -516,13 +516,13 @@ HeapStatistics: {
 5. **Map Space（映射空间）：**
    - **深蓝色区域**：表示映射空间（Map Space），用于存储对象的映射结构，即对象的形状信息（如对象的属性和方法布局）。
 
-![1723914063435](https://tuchuang.junsen.online/i/2024/08/18/1o6fg0-2.jpg)
+![1723914063435](./images/js-memory-gc/1o6fg0-2.png)
 
 ### V8新生代与老生代分布图
 
 > 在 V8 引擎的内存结构中，新生代（Young Generation）主要用于存放生命周期较短的对象。新生代内存由两个称为 Semispace（半空间）的区域组成，内存最大值在 64 位系统和 32 位系统上分别为 32 MB 和 16 MB。为了高效地管理和回收这些短生命周期的对象，新生代的垃圾回收主要采用 **Scavenge** 算法。
 
-![image-20240818011143840](https://tuchuang.junsen.online/i/2024/08/18/1ucy7k-2.png)
+![image-20240818011143840](./images/js-memory-gc/1ucy7k-2.png)
 
 ### 新生代
 
@@ -543,7 +543,7 @@ HeapStatistics: {
 
 - 垃圾（即不再被引用的对象）不会被复制，因此自然会被回收。
 
-  ![1723915659111](https://tuchuang.junsen.online/i/2024/08/18/23vd66-2.jpg)
+  ![1723915659111](./images/js-memory-gc/23vd66-2.png)
 
 #### 4. **空间交换**
 
@@ -553,7 +553,7 @@ HeapStatistics: {
 
   - `To Space`（原来的`From Space`）则被清空，等待下一次垃圾回收的使用。
 
-    ![1723915682776](https://tuchuang.junsen.online/i/2024/08/18/249beu-2.jpg)
+    ![1723915682776](./images/js-memory-gc/249beu-2.png)
 
 #### 5. **对象晋升**
 
@@ -634,7 +634,7 @@ HeapStatistics: {
 
 > 在 V8 引擎中，虽然并行回收策略已经减少了部分 STW（Stop-The-World，全停顿）现象，但在处理老生代中的大对象时，仍然可能会出现较长的停顿时间。为了解决这一问题，V8 引擎引入了 **增量回收（Incremental Collection）** 策略。增量回收的核心思路是将一次 GC 标记过程分解为许多小步，每执行完一个小步后，应用逻辑得以继续执行一段时间。通过这种交替进行的方式，增量回收能够在完成一轮 GC 标记的同时，显著减少 STW 对程序性能的影响。
 
-![1723917018713](https://tuchuang.junsen.online/i/2024/08/18/2hfrv3-2.jpg)
+![1723917018713](./images/js-memory-gc/2hfrv3-2.png)
 
 #### 三色标记法
 

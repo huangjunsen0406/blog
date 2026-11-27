@@ -64,7 +64,7 @@ let p3 = new Promise((resolve, reject) => {
 console.log('p3', p3)
 ```
 
-![image-20240403155828077](https://tuchuang.junsen.online/i/2024/04/09/prv98a-2.png)
+![image-20240403155828077](./images/js-async-programming/prv98a-2.png)
 
 
 
@@ -145,7 +145,7 @@ const test2 = new MyPromise((resolve, reject) => {
 console.log(test2) // MyPromise { PromiseState: 'rejected', PromiseResult: 'fail' }
 ```
 
-![image-20240403162104687](https://tuchuang.junsen.online/i/2024/04/09/prxbiq-2.png)
+![image-20240403162104687](./images/js-async-programming/prxbiq-2.png)
 
 测试代码：状态不可变更
 
@@ -158,7 +158,7 @@ const test1 = new MyPromise((resolve, reject) => {
 console.log(test1) // MyPromise { PromiseState: 'fulfilled', PromiseResult: 'success' }
 ```
 
-![image-20240403162330753](https://tuchuang.junsen.online/i/2024/04/09/pry3jx-2.png)
+![image-20240403162330753](./images/js-async-programming/pry3jx-2.png)
 
 测试代码：捕获Promise回调内的异常
 
@@ -169,7 +169,7 @@ const test3 = new MyPromise((resolve, reject) => {
 console.log(test3) // MyPromise { PromiseState: 'rejected', PromiseResult: 'fail' }
 ```
 
-![image-20240403162451594](https://tuchuang.junsen.online/i/2024/04/09/ps84tj-2.png)
+![image-20240403162451594](./images/js-async-programming/ps84tj-2.png)
 
 ### 拆解then方法
 
@@ -193,7 +193,7 @@ const p3 = new Promise((resolve, reject) => {
   .then(res => console.log(res), err => console.log(err))
 ```
 
-![image-20240403162635677](https://tuchuang.junsen.online/i/2024/04/09/hfmiq6-2.png)
+![image-20240403162635677](./images/js-async-programming/hfmiq6-2.png)
 
 > 根据上述代码可以确定：
 >

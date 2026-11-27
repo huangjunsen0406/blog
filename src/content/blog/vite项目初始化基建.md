@@ -63,7 +63,7 @@ export default antfu({
 
   **选择第二个，To check syntax and find problems**
 
-![image-20240220075859922](https://tuchuang.junsen.online/i/2024/02/20/cjxore-2.png)
+![image-20240220075859922](./images/vite-project-init/cjxore-2.png)
 
 ##### 第二步 选择项目是什么类型的模块
 
@@ -73,35 +73,35 @@ export default antfu({
 - CommonJS（require/exports）
 - 没有这些
 
-![image-20240220080700457](https://tuchuang.junsen.online/i/2024/02/20/dcgx0e-2.png)
+![image-20240220080700457](./images/vite-project-init/dcgx0e-2.png)
 
 ##### 第三步 选择所使用的框架 根据你的项目选择即可
 
-![image-20240220080847042](https://tuchuang.junsen.online/i/2024/02/20/ddcik6-2.png)
+![image-20240220080847042](./images/vite-project-init/ddcik6-2.png)
 
 ##### 第四步 是否使用了ts,根据自己项目的选择
 
-![image-20240220080951098](https://tuchuang.junsen.online/i/2024/02/20/ddyrnf-2.png)
+![image-20240220080951098](./images/vite-project-init/ddyrnf-2.png)
 
 ##### 第五步 选择运行环境，一般选浏览器，也就是第一个browser
 
-![image-20240220081029606](https://tuchuang.junsen.online/i/2024/02/20/defi6y-2.png)
+![image-20240220081029606](./images/vite-project-init/defi6y-2.png)
 
 ##### 第六步 选择配置文件的类型，一般第一个即可
 
-![image-20240220081125789](https://tuchuang.junsen.online/i/2024/02/20/dezy1j-2.png)
+![image-20240220081125789](./images/vite-project-init/dezy1j-2.png)
 
 ##### 第七步 是否需要以下依赖，直接yes就行了，如果不用选no
 
-![image-20240220081248294](https://tuchuang.junsen.online/i/2024/02/20/dfqdaq-2.png)
+![image-20240220081248294](./images/vite-project-init/dfqdaq-2.png)
 
 ##### 第八步 选择安装依赖的方式，根据你项目所需的包管理选择
 
-![image-20240220081400408](https://tuchuang.junsen.online/i/2024/02/20/dgn0by-2.png)
+![image-20240220081400408](./images/vite-project-init/dgn0by-2.png)
 
 **执行完毕后的样子，根目录会多出 .eslintrc.cjs 的文件，在里面配置规则即可**
 
-![image-20240220081552312](https://tuchuang.junsen.online/i/2024/02/20/dhjk9n-2.png)
+![image-20240220081552312](./images/vite-project-init/dhjk9n-2.png)
 
 
 
@@ -361,7 +361,7 @@ interface ImportMeta {
 
 ```
 
-![image-20240221012925698](https://tuchuang.junsen.online/i/2024/02/21/24ycux-2.png)
+![image-20240221012925698](./images/vite-project-init/24ycux-2.png)
 
 
 
@@ -381,7 +381,7 @@ resolve: {
   },
 ```
 
-![image-20240221014556916](https://tuchuang.junsen.online/i/2024/02/21/2eo2iz-2.png)
+![image-20240221014556916](./images/vite-project-init/2eo2iz-2.png)
 
 
 

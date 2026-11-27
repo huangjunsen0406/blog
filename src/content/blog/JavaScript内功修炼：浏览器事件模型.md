@@ -173,7 +173,7 @@ btn.attachEvent('click',fn2)
 
 - **冒泡阶段（Bubble Phase）**：事件从事件目标向文档的根节点传播。
 
-  ![1723364402492](https://tuchuang.junsen.online/i/2024/08/11/qsje4q-2.jpg)
+  ![1723364402492](./images/js-browser-event/qsje4q-2.png)
 
 ### 自定义事件
 
