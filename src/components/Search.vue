@@ -321,12 +321,13 @@ kbd {
 }
 
 .search-results::-webkit-scrollbar-thumb {
-  background: rgb(var(--gray-light));
-  border-radius: 3px;
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: none;
 }
 
 .search-results::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--gray));
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 /* 移动端适配 */

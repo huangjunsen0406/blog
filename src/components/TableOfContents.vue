@@ -181,12 +181,13 @@ const scrollToHeading = (slug: string) => {
 }
 
 .toc-list::-webkit-scrollbar-thumb {
-  background: rgba(var(--gray-light), 0.5);
-  border-radius: 2px;
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: none;
 }
 
 .toc-list::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--gray));
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 @media (max-width: 1200px) {
