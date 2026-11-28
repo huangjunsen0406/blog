@@ -52,7 +52,7 @@ jobs:
 
           ssh $SSH_OPTS "$SERVER_USER@$SERVER_HOST" "mkdir -p $REMOTE_DIR"
 
-          rsync -az --delete \
+          rsync -azc --delete --stats \
             --exclude='.user.ini' \
             --exclude='.well-known' \
             --chmod=Du=rwx,Dg=rx,Do=rx,Fu=rw,Fg=r,Fo=r \

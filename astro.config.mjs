@@ -2,7 +2,7 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 
 import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
@@ -16,20 +16,6 @@ import mermaid from 'astro-mermaid';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://junsen.online',
-  experimental: {
-    fonts: [
-      {
-        name: 'LXGWZhenKai',
-        cssVariable: '--font-lxgw',
-        provider: 'local',
-        variants: [
-          {
-            src: ['./src/assets/fonts/LXGWZhenKai-Regular.ttf'],
-          }
-        ],
-      },
-    ],
-  },
   integrations: [
     mdx({
       remarkPlugins: [remarkMath, remarkGfm],

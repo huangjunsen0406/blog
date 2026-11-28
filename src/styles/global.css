@@ -4,15 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
-  font-family: "LXGWZhenKai";
-  src: url("../assets/fonts/LXGWZhenKai-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
 @theme inline {
-  --font-lxgw: "LXGWZhenKai";
+  --font-lxgw: "LXGWZhenKai", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

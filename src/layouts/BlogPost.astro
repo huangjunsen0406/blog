@@ -10,6 +10,7 @@ import TableOfContents from '../components/TableOfContents.vue';
 import ImageViewer from '../components/ImageViewer.vue';
 import MermaidZoomModal from '../components/MermaidZoomModal.vue';
 import Twikoo from '../components/Twikoo.astro';
+import 'katex/dist/katex.min.css';
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	headings?: MarkdownHeading[];
@@ -21,7 +22,6 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
 		<style>
 			html, body {
 				width: 100%;
