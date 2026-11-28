@@ -18,7 +18,6 @@
         </div>
 
         <div class="mermaid-viewer-canvas" ref="canvasRef">
-          <!-- The SVG will be injected here -->
           <div ref="contentRef" class="mermaid-content-wrapper" v-html="svgContent"></div>
         </div>
       </div>
@@ -36,86 +35,101 @@ const svgContent = ref('');
 const canvasRef = ref<HTMLElement | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
 let pz: PanzoomObject | null = null;
+let wheelHandler: ((e: WheelEvent) => void) | null = null;
 
-const close = () => {
-  visible.value = false;
+const cleanupPanZoom = () => {
+  if (canvasRef.value && wheelHandler) {
+    canvasRef.value.removeEventListener('wheel', wheelHandler);
+    wheelHandler = null;
+  }
   if (pz) {
     pz.destroy();
     pz = null;
   }
 };
 
+const close = () => {
+  visible.value = false;
+  cleanupPanZoom();
+};
+
 const initPanZoom = () => {
+  cleanupPanZoom();
   if (!contentRef.value || !canvasRef.value) return;
 
-  // Wait a brief moment to ensure SVG is fully rendered and has dimensions
-  setTimeout(() => {
-    if (!contentRef.value) return;
-    
+  requestAnimationFrame(() => {
+    if (!contentRef.value || !canvasRef.value) return;
+
     const svgEl = contentRef.value.querySelector('svg');
-    if (svgEl) {
-      // Force SVG to take its intrinsic size
-      svgEl.style.width = '100%';
-      svgEl.style.height = '100%';
-      
-      // Get intrinsic dimensions from viewBox or attributes
-      const viewBox = svgEl.getAttribute('viewBox');
-      let intrinsicWidth = svgEl.clientWidth;
-      let intrinsicHeight = svgEl.clientHeight;
-      
-      if (viewBox) {
-        const [, , w, h] = viewBox.split(' ').map(Number);
-        if (w && h) {
-          intrinsicWidth = w;
-          intrinsicHeight = h;
-          // Set explicit dimensions based on viewBox
-          contentRef.value.style.width = `${w}px`;
-          contentRef.value.style.height = `${h}px`;
-        }
-      }
+    if (!svgEl) return;
 
-      const windowWidth = window.innerWidth;
-      const windowHeight = window.innerHeight;
+    // Parse intrinsic SVG size from viewBox (fallback to bounding box)
+    let intrinsicWidth = 0;
+    let intrinsicHeight = 0;
 
-      let startScale = 1;
-      // If the diagram is larger than 90% of the screen, scale it down initially
-      if (intrinsicWidth > windowWidth * 0.9 || intrinsicHeight > windowHeight * 0.9) {
-        const scaleX = (windowWidth * 0.9) / intrinsicWidth;
-        const scaleY = (windowHeight * 0.9) / intrinsicHeight;
-        startScale = Math.min(scaleX, scaleY);
-      }
-
-      // Calculate position to center the diagram exactly
-      const startX = (windowWidth - intrinsicWidth) / 2;
-      const startY = (windowHeight - intrinsicHeight) / 2;
-      
-      pz = Panzoom(contentRef.value, {
-        maxScale: 5,
-        minScale: 0.1,
-        startX: startX,
-        startY: startY,
-        startScale: startScale,
-        canvas: true,
-        transformOrigin: { x: 0.5, y: 0.5 } // Ensure zooming happens from the center
-      });
-
-      if (canvasRef.value && pz) {
-        canvasRef.value.parentElement?.addEventListener('wheel', pz.zoomWithWheel);
+    const viewBox = svgEl.getAttribute('viewBox');
+    if (viewBox) {
+      const parts = viewBox.trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        intrinsicWidth = parts[2];
+        intrinsicHeight = parts[3];
       }
     }
-  }, 50);
+
+    if (!intrinsicWidth || !intrinsicHeight) {
+      const rect = svgEl.getBoundingClientRect();
+      intrinsicWidth = rect.width || 800;
+      intrinsicHeight = rect.height || 600;
+    }
+
+    // Remove Mermaid's max-width limit and size wrapper to intrinsic dimensions
+    svgEl.style.maxWidth = 'none';
+    svgEl.style.width = `${intrinsicWidth}px`;
+    svgEl.style.height = `${intrinsicHeight}px`;
+    svgEl.style.display = 'block';
+
+    contentRef.value.style.width = `${intrinsicWidth}px`;
+    contentRef.value.style.height = `${intrinsicHeight}px`;
+
+    const canvasRect = canvasRef.value.getBoundingClientRect();
+    const viewportW = canvasRect.width || window.innerWidth;
+    const viewportH = canvasRect.height || window.innerHeight;
+
+    // Compute scale to fit nicely inside viewport (both mobile and desktop)
+    const scaleX = (viewportW * 0.92) / intrinsicWidth;
+    const scaleY = (viewportH * 0.84) / intrinsicHeight;
+    const fitScale = Math.min(scaleX, scaleY, 1.5);
+
+    // Because .mermaid-viewer-canvas is flex-centered, (0, 0) keeps the diagram
+    // dead-center on every viewport size regardless of fitScale.
+    pz = Panzoom(contentRef.value, {
+      maxScale: Math.max(6, fitScale * 6),
+      minScale: Math.min(0.1, fitScale * 0.5),
+      startX: 0,
+      startY: 0,
+      startScale: fitScale,
+      canvas: true,
+      pinchAndPan: true,
+      origin: '50% 50%',
+    });
+
+    wheelHandler = (e: WheelEvent) => {
+      pz?.zoomWithWheel(e);
+    };
+    canvasRef.value.addEventListener('wheel', wheelHandler, { passive: false });
+  });
 };
 
 const zoomIn = () => {
-  if (pz) pz.zoomIn();
+  pz?.zoomIn();
 };
 
 const zoomOut = () => {
-  if (pz) pz.zoomOut();
+  pz?.zoomOut();
 };
 
 const reset = () => {
-  if (pz) pz.reset();
+  pz?.reset();
 };
 
 // Keyboard navigation
@@ -135,7 +149,6 @@ const handleDocumentClick = (e: MouseEvent) => {
   visible.value = true;
 };
 
-// Initialize
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown);
   document.addEventListener('click', handleDocumentClick);
@@ -144,12 +157,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
   document.removeEventListener('click', handleDocumentClick);
-  if (canvasRef.value && pz) {
-    canvasRef.value.parentElement?.removeEventListener('wheel', pz.zoomWithWheel);
-  }
-  if (pz) {
-    pz.destroy();
-  }
+  cleanupPanZoom();
 });
 
 watch(visible, async (val) => {
@@ -170,8 +178,9 @@ watch(visible, async (val) => {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #f8f9fa; /* Light canvas background */
+  background-color: #f8f9fa;
   z-index: 9999;
+  touch-action: none;
 }
 
 /* Dark mode support: Mermaid renders in dark theme automatically via data-theme="dark" */
@@ -202,7 +211,7 @@ watch(visible, async (val) => {
 .toolbar-btn {
   background: none;
   border: none;
-  color: #4b5563; /* Dark gray */
+  color: #4b5563;
   cursor: pointer;
   padding: 8px;
   border-radius: 4px;
@@ -247,7 +256,11 @@ watch(visible, async (val) => {
   top: 0;
   left: 0;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: grab;
+  touch-action: none;
 }
 
 .mermaid-viewer-canvas:active {
@@ -255,15 +268,16 @@ watch(visible, async (val) => {
 }
 
 .mermaid-content-wrapper {
-  display: inline-block;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform-origin: center center;
-  /* Removed the card-like background, padding, and shadow to make it feel like an infinite canvas */
+  touch-action: none;
 }
 
 .mermaid-content-wrapper :deep(svg) {
-  /* Ensure the SVG doesn't have max-width restricting its scaling */
   max-width: none !important;
-  height: auto;
 }
 
 /* Global transitions */
