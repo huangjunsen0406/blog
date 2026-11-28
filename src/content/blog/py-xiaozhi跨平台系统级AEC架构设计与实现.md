@@ -2,7 +2,7 @@
 title: "py-xiaozhi 跨平台系统级 AEC 架构设计与实现"
 description: "介绍 py-xiaozhi v2.2.0 音频子系统的四层解耦架构，以及基于 macOS Core Audio Process Tap、Windows WASAPI Loopback 和 Linux PulseAudio/PipeWire Monitor 实现跨平台系统级回声消除（AEC）的完整方案，涵盖无锁 SPSC 环缓、非因果负延迟补偿、10ms 子帧交织与真机 ERLE 测试。"
 pubDate: "2026-11-26"
-tags: ["py-xiaozhi", "AEC", "WebRTC", "Core Audio", "WASAPI", "PulseAudio", "音频架构"]
+tags: ["py-xiaozhi", "AEC", "WebRTC", "Core Audio", "WASAPI", "PulseAudio", "工程架构"]
 categories: ["工程架构", "音频处理"]
 ---
 

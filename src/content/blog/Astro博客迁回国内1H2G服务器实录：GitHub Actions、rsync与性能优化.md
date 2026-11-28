@@ -3,7 +3,7 @@ title: "把 Astro 博客迁回国内 1H2G 服务器的折腾记录"
 description: "从早期的国内宝塔 Webhook 拉取，到搬去 Vercel 却频频遇到不开梯子打不开，再到迁回国内 1H2G（GitHub Actions + rsync 增量推宝塔）。讲清楚 Vercel 与 Cloudflare 代理在国内的去程/回程线路坑，并顺手复盘这次迁移遇到的 403、20MB 重复字体和 KaTeX 外链问题。"
 pubDate: "2026-11-28"
 tags: ["Astro", "宝塔", "GitHub Actions", "rsync", "Nginx", "Vercel", "Cloudflare"]
-categories: ["自动化", "工程架构"]
+categories: ["自动化"]
 ---
 
 这个博客的托管方式前后绕了一大圈：最早放在国内服务器，中途搬去了 Vercel，今天又重新迁回了国内的 **1H2G** 宝塔轻量云。

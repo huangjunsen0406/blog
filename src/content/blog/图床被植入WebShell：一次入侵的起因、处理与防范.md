@@ -2,8 +2,8 @@
 title: '图床被植入 WebShell：一次入侵的起因、处理与防范'
 description: '图床跑着旧版 EasyImage，默认密钥、文件读取缺陷、可执行的上传目录叠在一起，被上传了三个 WebShell。完整记录攻击链、样本功能、发现与处置过程，以及事后加固清单。'
 pubDate: '2026-11-03T09:14:00+08:00'
-tags: ['安全', 'EasyImage', 'WebShell', '应急响应', '恶意样本']
-categories: ['安全']
+tags: ["安全", "EasyImage", "WebShell", "应急响应", "恶意软件"]
+categories: ["安全"]
 ---
 
 之前写过用 PicGo 配合 EasyImage 搭图床。当时只关心上传方便、图片能打开，没想过这套组合的安全边界在哪里。

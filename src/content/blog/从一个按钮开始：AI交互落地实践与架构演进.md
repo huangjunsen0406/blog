@@ -2,8 +2,8 @@
 title: "从一个按钮开始：AI 交互落地实践与架构演进"
 description: "从云睿配网智能问答的单通道 <route> 协议说起，结合 Demo 1（Spring Boot 协议适配网关）与 Demo 2（NestJS + AI SDK 7 类型化消息与订单状态机），梳理 AI 交互中意图表达、流式传输、受控渲染与业务状态的边界。"
 pubDate: "2026-11-15"
-tags: ["AI 交互", "Generative UI", "Dify", "Vue", "SSE", "Spring Boot", "NestJS", "AI SDK", "AG-UI", "A2UI", "MCP Apps"]
-categories: ["前端架构", "AI 工程实践"]
+tags: ["AI", "AI 交互", "Generative UI", "Dify", "Vue", "SSE", "Spring Boot", "NestJS", "AI SDK", "AG-UI", "A2UI", "MCP Apps"]
+categories: ["AI", "工程架构"]
 ---
 
 前阵子用小荷 AI 医生时，对话流里漏出了一段没被前端解析掉的原始文本：

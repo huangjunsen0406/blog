@@ -2,8 +2,8 @@
 title: 'vue3-ts-vite集成electron记录'
 description: '前端笔记'
 pubDate: '2023-11-26 22:33:00'
-tags: ["前端笔记"]
-categories: ["前端笔记"]
+tags: ["前端", "Vue", "Electron", "Vite"]
+categories: ["前端"]
 ---
 
 ## 安装electron、electron-builder

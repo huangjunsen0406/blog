@@ -2,8 +2,8 @@
 title: 'JavaScript内功修炼：浏览器事件模型'
 description: '前端笔记'
 pubDate: '2024-08-11 17:37:00'
-tags: ["前端笔记"]
-categories: ["前端笔记"]
+tags: ["前端", "JavaScript"]
+categories: ["前端"]
 ---
 
 ## Dom

@@ -2,598 +2,398 @@
 title: 'JavaScript内功修炼：探索原型机制与各类继承模式'
 description: '前端笔记'
 pubDate: '2024-04-01 22:48:00'
-tags: ["前端笔记"]
-categories: ["前端笔记"]
+tags: ["前端", "JavaScript"]
+categories: ["前端"]
 ---
 
-## 对象的多种创建方式
+写 JS 久了，经常会碰到对象复用、继承链和 `this` 指向绕晕的情况。ES6 的 `class` 把语法包得很像 Java，但扒开外衣，底层跑的还是原型链和函数上下文那套机制。这篇把对象创建、参数传递、几种继承演进路线，以及 `new`/`call`/`apply`/`bind` 的手写实现集中梳理一遍。
 
-### 字面量创建
+## 一、创建对象的常见方式
 
-- 字面量创建时可以直接设定属性（key）和值（value），多个属性通过逗号隔开。
-
-#### 优点：
-
-1. **简洁明了**：使用对象字面量创建对象时，语法简洁明了，易于理解和编写。
-2. **无需额外定义构造函数**：不需要额外定义构造函数，直接通过对象字面量就可以创建对象，省去了定义构造函数的步骤。
-3. **灵活性**：可以直接在对象字面量中定义对象的属性和方法，具有较高的灵活性。
-
-#### 缺点：
-
-1. **不利于复用**：对象字面量创建的对象无法直接复用，每次都需要重新定义，无法实现代码的重用。
-2. **不利于封装**：对象字面量创建的对象无法实现属性和方法的封装，所有属性和方法都是公开的，可能会导致数据的安全性问题。
-3. **无法实现继承**：对象字面量创建的对象无法实现真正的继承，无法共享父类的属性和方法，可能会导致代码的冗余。
-4. **无法扩展**：对象字面量创建的对象无法动态添加新的属性和方法，一旦创建完成，就无法再进行修改。
-
-示例代码：
+平时创建对象不外乎这几种写法，各有各的适用场景，没必要硬背长篇大论，看清区别就行：
 
 ```javascript
-var junsen = {name: 'junsen', age: 23};
-```
+// 1. 对象字面量：最常用，适合一次性或配置型对象
+const junsen = { name: 'junsen', age: 23 };
 
-### 构造函数
+// 2. Object 构造函数：和字面量等价，写法啰嗦，现在基本不用
+const obj = new Object();
+obj.name = 'junsen';
 
-- 通过构造函数的形式去生成，例如 Person 构造函数，函数可以接收需要传递给对象的参数，对象的 key 在构造器内部定义。
+// 3. 工厂函数：封装批量创建逻辑，但看不出对象具体类型（instanceof 都是 Object）
+function createPerson(name) {
+  const o = {};
+  o.name = name;
+  o.getName = function () {
+    console.log(this.name);
+  };
+  return o;
+}
+const p1 = createPerson('Junsen');
 
-#### 优点：
-
-1. **可重用性**：可以通过构造函数创建多个具有相同属性和方法的对象，提高代码的重用性。
-2. **封装性**：可以将对象的属性和方法封装在构造函数内部，外部无法直接访问和修改，从而保证数据的安全性。
-3. **可扩展性**：可以在构造函数中添加新的属性和方法，实现对象的扩展和功能的增强。
-4. **易于理解和维护**：构造函数提供了一种清晰的方式来创建对象，使代码易于理解和维护。
-
-#### 缺点：
-
-1. **每个对象都会创建新的方法**：使用构造函数创建对象时，每个对象都会拥有一个独立的方法副本，可能会占用较多的内存空间。
-2. **不能共享方法**：由于每个对象都拥有独立的方法副本，无法实现方法的共享，可能会导致代码冗余。
-3. **无法实现继承**：构造函数无法实现真正的继承，每个对象都是独立的实例，无法共享父类的属性和方法。
-
-示例代码：
-
-```javascript
+// 4. 构造函数：能用 instanceof 区分类型；方法挂在 prototype 上可跨实例共享
 function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+Person.prototype.sayHi = function () {
+  console.log(`Hi, ${this.name}`);
+};
+const p2 = new Person('Junsen', 23);
+
+// 5. Object.create()：直接指定原型，传 null 可得到不带 Object.prototype 的纯净字典对象
+const dict = Object.create(null);
+dict.key1 = 'value1';
+
+// 6. ES6 class：构造函数 + 原型链的语法糖，语义更清晰，原生支持 extends 与 static
+class User {
+  constructor(name, age) {
     this.name = name;
     this.age = age;
+  }
 }
-var person1 = new Person('Junsen', 23);
+const u1 = new User('Junsen', 23);
 ```
 
-### Object 构造函数
+简单对照一下：
 
-- 使用 Object 构造函数创建对象的优缺点如下：
+| 方式 | 适用场景 | 主要局限 |
+| --- | --- | --- |
+| 对象字面量 | 单个数据对象、配置项 | 批量创建同类对象时重复代码多 |
+| 工厂函数 | 封装创建过程、隐藏内部构造细节 | 无法用 `instanceof` 识别类型，方法默认不共享 |
+| 构造函数 + 原型 | ES5 时代批量创建实例、复用方法 | 写法分散，继承样板代码较繁琐 |
+| `Object.create()` | 基于已有对象直接继承，或造纯净 Map 字典 | 需要手动挂自身属性 |
+| `class`（ES6） | 现代项目里的类与继承 | 本质仍是原型语法糖，底层行为受原型规则约束 |
 
-#### 优点：
+> 如果把方法直接写在构造函数里的 `this.fn = function () {}`，每 `new` 一个实例都会重新创建一份函数对象；挂到 `Person.prototype` 上才能被所有实例共用。
 
-1. **灵活性**：Object 构造函数允许动态创建对象，并在后续的代码中添加或修改属性和方法。
-2. **适用于动态属性名**：可以在创建对象时使用动态的属性名，从而实现更灵活的对象结构。
-3. **适用于从其他对象继承属性**：可以通过传入其他对象作为参数来继承该对象的属性，实现属性的复用。
+## 二、函数参数传递：按值传递与共享传递
 
-#### 缺点：
+ECMAScript 里函数参数本质上都是**按值传递**，只不过传递引用类型时，拷贝的「值」是对象在堆内存中的地址引用（习惯上叫**共享传递**）。
 
-1. **性能相对较低**：与对象字面量相比，使用 Object 构造函数创建对象的性能较低，因为需要执行额外的构造函数调用。
-2. **不直观**：相比于对象字面量，使用 Object 构造函数创建对象可能会显得不够直观和易读，降低了代码的可读性。
-3. **无法添加原型方法**：使用 Object 构造函数创建的对象无法直接添加原型方法，需要通过其他方式实现方法的共享，可能会导致代码的冗余。
-
-示例代码：
+基本类型存在栈里，传参时直接拷贝一份值，函数里怎么改形参都不影响外面：
 
 ```javascript
-var obj = new Object();
-obj.key1 = value1;
-obj.key2 = value2;
-```
-
-### 工厂函数
-
-- 使用工厂函数创建对象的优缺点如下：
-
-#### 优点：
-
-1. **灵活性**：工厂函数允许根据不同的参数创建不同的对象实例，从而实现对象的灵活性。
-2. **封装性**：工厂函数可以封装对象的创建过程，隐藏对象的内部实现细节，提高代码的封装性。
-3. **代码重用**：可以在工厂函数中实现对象的公共逻辑，从而提高代码的重用性。
-4. **简化对象创建过程**：工厂函数可以简化对象的创建过程，使代码更加清晰和易读。
-
-#### 缺点：
-
-1. **无法实现真正的继承**：工厂函数无法实现真正的继承，每个对象都是独立的实例，无法共享父类的属性和方法。
-2. **无法使用 instanceof 运算符**：由于每个对象都是通过工厂函数创建的，无法使用 instanceof 运算符来判断对象的类型，可能会导致类型判断的困难。
-3. **无法使用原型链**：工厂函数无法使用原型链来实现方法的共享，可能会导致方法的冗余和内存的浪费。
-
-示例代码：
-
-```JavaScript
-function createPerson(name) {
-    var o = new Object();
-    o.name = name;
-    o.getName = function () {
-        console.log(this.name);
-    };
-
-    return
-
- o;
-}
-
-var person1 = createPerson('Junsen');
-```
-
-### Object.create()
-
-- 使用 `Object.create()` 方法创建对象的优缺点如下：
-
-#### 优点：
-
-1. **原型链继承**：`Object.create()` 方法可以通过指定原型对象来创建新对象，实现原型链继承，使得新对象可以共享原型对象的属性和方法。
-2. **灵活性**：可以通过 `Object.create()` 方法创建具有不同原型的对象，从而实现更灵活的对象结构。
-3. **简洁性**：相比于传统的构造函数和原型链继承方式，使用 `Object.create()` 方法创建对象更加简洁明了，代码量更少。
-4. **可继承内置对象**：可以使用 `Object.create()` 方法创建继承自内置对象的对象，如 `Array`、`Date` 等。
-
-#### 缺点：
-
-1. **兼容性**：`Object.create()` 方法是 ES5 中的新特性，不兼容旧版的浏览器，需要使用 polyfill 或者转译成 ES5 兼容的代码。
-2. **需要手动设置原型对象**：使用 `Object.create()` 方法创建对象时，需要手动设置原型对象，可能会增加一些额外的代码复杂度。
-3. **不能直接添加属性和方法**：使用 `Object.create()` 方法创建的对象是没有自身属性和方法的，需要通过原型对象来添加属性和方法，可能会增加一些额外的代码复杂度。
-
-示例代码：
-
-```javascript
-var obj = Object.create(null);
-obj.key1 = value1;
-obj.key2 = value2;
-```
-
-### class 关键字（ES6）
-
-- 使用 `class` 关键字（ES6）创建对象的优缺点如下：
-
-#### 优点：
-
-1. **语法简洁**：使用 `class` 关键字可以更清晰地定义对象的结构和行为，代码量更少，可读性更高。
-2. **易于理解**：`class` 关键字提供了一种面向对象的语法结构，使得代码更加易于理解和维护。
-3. **支持继承**：`class` 关键字支持通过 `extends` 关键字实现类的继承，可以更方便地实现对象之间的关系。
-4. **自动添加构造函数**：如果在类中没有定义构造函数，则会自动添加一个默认的构造函数，简化了对象的创建过程。
-5. **支持静态方法和静态属性**：`class` 关键字支持在类中定义静态方法和静态属性，使得类的功能更加丰富和灵活。
-
-#### 缺点：
-
-1. **兼容性**：`class` 关键字是 ES6 中的新特性，不兼容旧版的浏览器，需要使用 polyfill 或者转译成 ES5 兼容的代码。
-2. **背后仍然是基于原型的**：尽管使用 `class` 关键字可以更加直观地编写面向对象的代码，但实际上 JavaScript 仍然是基于原型的语言，`class` 关键字只是语法糖，背后仍然是基于原型的实现。
-
-示例代码：
-
-```javascript
-class Person {
-    constructor(name, age) {
-        this.name = name;
-        this.age = age;
-    }
-}
-var person1 = new Person('Junsen', 23);
-```
-
-
-
-##  JavaScript 参数传递机制（按值传递和共享传递）
-
-### 按值传递
-
-> 什么是按值传递？
->
-> - 当value通过foo构造器传递参数时，此时内部会重新新建一份一样的数据，然后拷贝过去给新建的，例如下面的代码foo里面有个形参v，这个就是新建的，会把foo(value)的值拷贝给v，我们就算在foo里面修改也不会影响到外面的value。
-
-```JavaScript
-var value = 1;
+let value = 1;
 function foo(v) {
-    v = 2;
-    console.log(v); //2
+  v = 2;
+  console.log(v); // 2
 }
 foo(value);
-console.log(value) // 1
+console.log(value); // 1
 ```
 
-### 共享传递
+引用类型的值存在堆里，栈上的变量存的是指向堆的指针。传参时把指针拷贝一份给形参 `o`：
 
-> 什么是共享传递？
->
-> - 共享传递是指传递对象时，传递的是当前对象的内存地址，例如下面的第一种方式，传递obj给foo，o接收，此时的o存储的是obj在堆内存中的地址，所以通过o.value可以修改obj的value属性的值，如果按照第二种方式的话，修改的是当前foo里面的o为2了，就把原先指向obj的地址替换为2了，不是修改obj为 2
-
-```JavaScript
-// 第一种方式
-var obj = {
-    value: 1
-};
-function foo(o) {
-    o.value = 2;
-    console.log(o.value); //2
+```javascript
+// 情况 1：通过指针修改堆里对象的属性 -> 外部受影响
+const obj1 = { value: 1 };
+function mutate(o) {
+  o.value = 2;
+  console.log(o.value); // 2
 }
-foo(obj);
-console.log(obj.value) // 2
+mutate(obj1);
+console.log(obj1.value); // 2
 
-
-//第二种方式
-var obj = {
-    value: 1
-};
-function foo(o) {
-    o = 2;
-    console.log(o); //2
+// 情况 2：给形参重新赋值 -> 只是改了局部变量 o 的指向，不影响外部 obj2
+const obj2 = { value: 1 };
+function reassign(o) {
+  o = 2;
+  console.log(o); // 2
 }
-foo(obj);
-console.log(obj.value) // 1
+reassign(obj2);
+console.log(obj2.value); // 1
 ```
+
+情况 1 修改前后，栈与堆的关系长这样：
 
 改变前：
 
-| 栈内存 | 堆内存   |            |
-| ------ | -------- | ---------- |
-| obj    | 指针地址 | {value: 1} |
-| o      | 指针地址 | {value: 1} |
+| 栈内存变量 | 栈中存储内容 | 堆内存对象 |
+| --- | --- | --- |
+| `obj1` | 指针地址 `0x01` | `{ value: 1 }` |
+| `o` | 指针地址 `0x01` | `{ value: 1 }` |
 
 改变后：
 
-| 栈内存 | 堆内存   |            |
-| ------ | -------- | ---------- |
-| obj    | 指针地址 | {value: 2} |
-| o      | 指针地址 | {value: 2} |
+| 栈内存变量 | 栈中存储内容 | 堆内存对象 |
+| --- | --- | --- |
+| `obj1` | 指针地址 `0x01` | `{ value: 2 }` |
+| `o` | 指针地址 `0x01` | `{ value: 2 }` |
 
-### 总结
+所以记住一点就够了：**改属性会影响原对象，重赋形参变量本身不会。**
 
-- 参数传递传递的是参数的拷贝，如果是引用类型传递进去拷贝的是引用类型的内存地址，如果是常规基础类型的拷贝的是它本身的值
-- 基本类型存储于栈中，因为它们的值是简单且固定的大小，可以直接在栈上高效地分配和回收。
-- 引用类型存储于堆内存中，传递时是传递堆内存中的实际值的地址，所以修改o.value就会影响到obj
+## 三、ES5 继承的六种演进模式
 
+在 `class ... extends` 出来之前，社区围绕原型链折腾出了六种经典继承套路。把它们按演进顺序串起来看，就能明白每一种到底是在补前一种的什么坑。
 
+### 1. 原型链继承
 
-## 继承的多种方式
-
-### 原型链继承
-
-- 引用类型的属性被所有实例共享，举个例子：
-
-```JavaScript
-function Parent () {
-    this.name = 'Junsen';
-    this.skills = ['唱','跳','rap','篮球']
-}
-
-Parent.prototype.getName = function () {
-    return this.name;
-}
-
-function Child () {
-
-}
-
-Child.prototype = new Parent();
-
-var child1 = new Child();
-
-console.log(child1.getName()) // Junsen
-
-child1.skills.push('写代码');
-
-var child2 = new Child();
-
-console.log(child1.skills); // ['唱'，'跳','rap','篮球','写代码']
-console.log(child2.skills); // ['唱'，'跳','rap','篮球','写代码']
-```
-
-### 构造器借用
-
-- 避免了引用类型的属性被所有实例共享；
-- 可以在 Child 中向 Parent 传参；
+直接把父类实例赋给子类的 `prototype`。
 
 ```javascript
-function Parent (name) {
-    this.name = name;
-    this.skills = ['唱','跳','rap','篮球']
+function Parent() {
+  this.name = 'Junsen';
+  this.skills = ['唱', '跳', 'rap', '篮球'];
 }
 
 Parent.prototype.getName = function () {
-    return this.name;
-}
-
-function Child (name) {
-    Parent.call(this,name);
-}
-
-var child1 = new Child('Junsen');
-
-child1.skills.push('写代码');
-
-var child2 = new Child('zhangsan');
-
-console.log(child1.skills); // ['唱'，'跳','rap','篮球','写代码']
-console.log(child2.skills); // ['唱'，'跳','rap','篮球']
-```
-
-### 组合继承
-
-- 融合原型链继承和构造函数的优点，是 JavaScript 中最常用的继承模式。
-
-```JavaScript
-function Parent (name) {
-    this.name = name;
-    this.skills = ['唱','跳','rap','篮球']
-}
-
-Parent.prototype.getName = function () {
-    return this.name;
-}
-
-function Child (name) {
-    Parent.call(this,name); // 借用构造器
-}
-
-Child.prototype = new Parent(); // 原型链继承
-Child.prototype.constructor = Child; // 将构造器引用指回来
-
-var child1 = new Child('Junsen');
-
-child1.skills.push('写代码');
-console.log(child1.getName()) // Junsen
-console.log(child1.skills); // ['唱'，'跳','rap','篮球','写代码']
-
-var child2 = new Child('zhangsan');
-
-console.log(child2.getName()) // zhangsan
-console.log(child2.skills); // ['唱'，'跳','rap','篮球']
-```
-
-### 原型式继承
-
-- 包含引用类型的属性值始终都会共享相应的值，这点跟原型链继承一样。
-
-```javascript
-var parent = {
-    name: "Parent",
-    skills: ["唱", "跳", "rap", "篮球"],
-    getName: function() {
-        return this.name;
-    }
+  return this.name;
 };
 
-var child = Object.create(parent); // 使用 parent 对象作为原型创建一个新对象
+function Child() {}
+Child.prototype = new Parent();
 
-child.name = "Junsen"; // 修改新对象的属性
-child.skills.push("写代码"); // 修改新对象的属性
+const child1 = new Child();
+console.log(child1.getName()); // Junsen
+child1.skills.push('写代码');
 
-console.log(child.getName()); // 输出 "Junsen"
-console.log(child.skills); // 输出 ["唱", "跳", "rap", "篮球", "写代码"]
-
-var anotherChild = Object.create(parent); // 创建另一个子对象
-
-console.log(anotherChild.getName()); // 输出 "Parent"
-console.log(anotherChild.skills); // 输出 ["唱", "跳", "rap", "篮球", "写代码"]
-
+const child2 = new Child();
+console.log(child1.skills); // ['唱', '跳', 'rap', '篮球', '写代码']
+console.log(child2.skills); // ['唱', '跳', 'rap', '篮球', '写代码']
 ```
 
-### 寄生式继承
+问题很直观：**父类实例上的引用类型属性被挂到了子类原型上，所有子类实例共享同一份数组**，改一个全跟着变；而且 `new Child()` 时没法往 `Parent` 传参。
 
-```javascript
-// 原型对象
-function Parent (name) {
-    this.name = name;
-    this.skills = ['唱','跳','rap','篮球']
-}
+### 2. 借用构造函数（经典继承）
 
-Parent.prototype.getName = function () {
-    return this.name;
-}
-
-// 寄生式继承的函数
-function createObj(o){
-    var clone = Object.create(o);
-    clone.say = function () {
-        console.log('hi');
-    }
-    return clone;
-}
-
-var instance = createObj(new Parent("Junsen"));
-console.log(instance.getName()); // 输出 "Junsen"
-instance.say(); // 输出 "hi"
-```
-
-### 寄生组合式
-
-- 寄生组合式继承是一种常用的继承方式，它继承了组合继承的优点，并避免了它的缺点, 寄生式组合继承，组合继承的缺点就是使用超类型的实例做为子类型的原型，导致添加了不必要的原型属性。寄生式组合继承的方式是使用超类型的原型的副本来作为子类型的原型，这样就避免了创建不必要的属性。
+在子类构造函数里直接 `Parent.call(this, ...)`，把父类实例属性各自抄一份到子类实例上。
 
 ```javascript
 function Parent(name) {
-    this.name = name;
-    this.skills = ['唱','跳','rap','篮球'];
+  this.name = name;
+  this.skills = ['唱', '跳', 'rap', '篮球'];
 }
 
 Parent.prototype.getName = function () {
-    return this.name;
+  return this.name;
+};
+
+function Child(name) {
+  Parent.call(this, name);
 }
 
-function Child(name, age) {
-    Parent.call(this, name); // 第一次调用父类构造函数，继承属性
-    this.age = age;
-}
+const child1 = new Child('Junsen');
+child1.skills.push('写代码');
 
-// 继承原型方法，避免第二次调用父类构造函数
-Child.prototype = Object.create(Parent.prototype);
-Child.prototype.constructor = Child; // 修正constructor指向
-
-Child.prototype.getAge = function () {
-    return this.age;
-}
-
-var child1 = new Child('Junsen', 23);
-console.log(child1.getName()); // 输出 "Junsen"
-console.log(child1.getAge()); // 输出 23
-console.log(child1.skills); // 输出 ['唱','跳','rap','篮球']
-
+const child2 = new Child('zhangsan');
+console.log(child1.skills); // ['唱', '跳', 'rap', '篮球', '写代码']
+console.log(child2.skills); // ['唱', '跳', 'rap', '篮球']
 ```
 
-## new操作符的实现原理
+引用共享和传参问题都解决了，但新问题来了：**压根没连上 `Parent.prototype`**，所以 `child1.getName` 访问不到，只能把方法都塞进构造函数里（每个实例重复创建）。
+
+### 3. 组合继承
+
+把上面两种拼在一起：实例属性靠借用构造函数，原型方法靠原型链。
+
+```javascript
+function Parent(name) {
+  this.name = name;
+  this.skills = ['唱', '跳', 'rap', '篮球'];
+}
+
+Parent.prototype.getName = function () {
+  return this.name;
+};
+
+function Child(name) {
+  Parent.call(this, name); // 借用构造器，拿实例属性
+}
+
+Child.prototype = new Parent(); // 连上原型链，拿原型方法
+Child.prototype.constructor = Child; // 修正 constructor 指向
+
+const child1 = new Child('Junsen');
+child1.skills.push('写代码');
+console.log(child1.getName()); // Junsen
+console.log(child1.skills);    // ['唱', '跳', 'rap', '篮球', '写代码']
+
+const child2 = new Child('zhangsan');
+console.log(child2.getName()); // zhangsan
+console.log(child2.skills);    // ['唱', '跳', 'rap', '篮球']
+```
+
+功能上已经完全可用，唯一瑕疵是**父类构造函数被调用了两次**——一次在 `new Parent()`，一次在 `Parent.call(this)`，导致 `Child.prototype` 上多了一套多余的父类实例属性（只是被子类实例自身属性遮蔽了）。
+
+### 4. 原型式继承
+
+不走构造函数，直接拿一个已有对象当原型克隆新对象（也就是 `Object.create` 干的事）：
+
+```javascript
+const parent = {
+  name: 'Parent',
+  skills: ['唱', '跳', 'rap', '篮球'],
+  getName() {
+    return this.name;
+  }
+};
+
+const child = Object.create(parent);
+child.name = 'Junsen';
+child.skills.push('写代码');
+
+const anotherChild = Object.create(parent);
+console.log(anotherChild.getName()); // Parent
+console.log(anotherChild.skills);    // ['唱', '跳', 'rap', '篮球', '写代码']
+```
+
+适合简单的对象复用，但和原型链继承一样，引用类型属性在多个子对象之间共享。
+
+### 5. 寄生式继承
+
+在原型式继承外面包一层函数，顺手给新对象挂点增强方法：
+
+```javascript
+function Parent(name) {
+  this.name = name;
+  this.skills = ['唱', '跳', 'rap', '篮球'];
+}
+
+Parent.prototype.getName = function () {
+  return this.name;
+};
+
+function createObj(o) {
+  const clone = Object.create(o);
+  clone.say = function () {
+    console.log('hi');
+  };
+  return clone;
+}
+
+const instance = createObj(new Parent('Junsen'));
+console.log(instance.getName()); // Junsen
+instance.say();                  // hi
+```
+
+每次调用都会重新造一遍 `clone.say`，方法依然没法复用。
+
+### 6. 寄生组合式继承
+
+ES5 里最标准的终极方案——修掉「组合继承调两次父类构造函数」的毛病。既然 `Child.prototype` 只需要链接到 `Parent.prototype`，那就别 `new Parent()` 了，直接用 `Object.create(Parent.prototype)` 造一个干净的原型副本：
+
+```javascript
+function Parent(name) {
+  this.name = name;
+  this.skills = ['唱', '跳', 'rap', '篮球'];
+}
+
+Parent.prototype.getName = function () {
+  return this.name;
+};
+
+function Child(name, age) {
+  Parent.call(this, name); // 只在这里调用一次父类构造函数
+  this.age = age;
+}
+
+Child.prototype = Object.create(Parent.prototype);
+Child.prototype.constructor = Child;
+
+Child.prototype.getAge = function () {
+  return this.age;
+};
+
+const child1 = new Child('Junsen', 23);
+console.log(child1.getName()); // Junsen
+console.log(child1.getAge());  // 23
+console.log(child1.skills);    // ['唱', '跳', 'rap', '篮球']
+```
+
+Babel 把 ES6 的 `class Child extends Parent` 转译成 ES5 时，核心做的就是这一套。
+
+## 四、`new` 操作符到底干了什么
+
+`new Foo(...args)` 表面看就一个关键字，内部实际依次执行四步：
 
 1. 创建一个空对象。
-2. 将这个空对象的`[[Prototype]]`（也称为原型）链接到构造函数的`prototype`属性。
-3. 将这个空对象作为`this`上下文来调用构造函数。
-4. 如果构造函数没有显式返回一个对象，则返回这个新创建的对象。
+2. 把空对象的原型 `[[Prototype]]` 指向 `Foo.prototype`。
+3. 以这个空对象为 `this` 执行构造函数 `Foo`。
+4. 如果构造函数显式返回了一个引用类型（对象或函数），就返回它；否则返回第 1 步创建的对象。
+
+手写模拟一下：
 
 ```javascript
 function objectFactory(constructor, ...args) {
-    // 创建一个空对象
-    let obj = {};
-    // 将这个空对象的原型链接到构造函数的prototype属性
-    Object.setPrototypeOf(obj, constructor.prototype);
-    // 将这个空对象作为this上下文来调用构造函数
-    let result = constructor.apply(obj, args);
-    // 如果构造函数没有显式返回一个对象，则返回这个新创建的对象
-    return result instanceof Object ? result : obj;
-  }
+  const obj = Object.create(constructor.prototype);
+  const result = constructor.apply(obj, args);
+  const isObject = result !== null && (typeof result === 'object' || typeof result === 'function');
+  return isObject ? result : obj;
+}
 
-  const obj = objectFactory(Person,'Junsen',18)
-  console.log(obj); // Person {name: 'Junsen', age: 18}
+const obj = objectFactory(Person, 'Junsen', 18);
+console.log(obj); // Person { name: 'Junsen', age: 18 }
 ```
 
-## this/call/apply/bind
+## 五、`this` 指向与手写 `call` / `apply` / `bind`
 
-### 对this对象的理解
+### `this` 的四条绑定规则
 
-- this是执行上下文中的一个属性，它指向最后一次调用这个方法的对象。在实际开发中，this的指向可以通过四种调用模式来判断
-  1. 函数调用模式：当函数作为普通函数调用时，`this` 指向全局对象。
-  2. 方法调用模式：当函数作为对象的方法调用时，`this` 指向这个对象。
-  3. 构造器调用模式：当函数使用 `new` 关键字调用时，`this` 指向新创建的对象。
-  4. apply、call 和 bind 调用模式：这些方法可以显式地指定函数执行时的 `this` 指向。
+普通函数的 `this` 不是在定义时决定的，而是在**调用时**确定的，按优先级从高到低排：
 
-- 这些模式的优先级按照下面的顺序排列：构造器调用模式 > apply、call 和 bind 调用模式 > 方法调用模式 > 函数调用模式。
+1. **构造器调用（`new`）**：指向新创建的实例对象。
+2. **显式绑定（`call` / `apply` / `bind`）**：指向传入的第一个参数（非严格模式下传 `null`/`undefined` 会退回到全局对象）。
+3. **隐式绑定（对象方法调用 `obj.fn()`）**：指向点号前面的调用对象 `obj`。
+4. **默认绑定（独立函数调用 `fn()`）**：非严格模式下指向全局对象（浏览器里是 `window`），严格模式下是 `undefined`。
 
-### call() 和 apply() ，bind()的区别
+> 箭头函数是个例外：它没有自己的 `this`，直接沿用定义时外层词法作用域里的 `this`，`call`/`apply`/`bind` 也改不动它。
 
-> `call()`、`apply()` 和 `bind()` 都是用来改变函数中的 `this` 指向的方法，它们之间有一些区别：
+### `call`、`apply`、`bind` 的区别
 
-#### 参数传递方式：
+三者都是用来手动指定函数执行时的 `this`，差异就在**传参形式**和**执行时机**：
 
-- `call()` 和 `apply()` 的主要区别在于传入参数的方式。`call()` 方法传入的参数数量不固定，从第二个参数开始依次传入函数作为参数；而 `apply()` 方法接受两个参数，第一个参数指定了函数体内 `this` 对象的指向，第二个参数为一个数组或类数组对象，这些元素会作为参数传递给被调用的函数。
-- 举个例子，假设有一个函数 `foo`，如果想在调用时将 `this` 指向 `obj` 对象，并传入参数 `a` 和 `b`，可以这样调用：
-  - 使用 `call()`：`foo.call(obj, a, b)`
-  - 使用 `apply()`：`foo.apply(obj, [a, b])`
+- `call(ctx, a, b)`：参数逐个传入，**立即执行**并返回结果。
+- `apply(ctx, [a, b])`：参数打包成数组（或类数组）传入，**立即执行**并返回结果。
+- `bind(ctx, a)`：参数逐个传入（支持柯里化预置部分参数），**不立即执行**，而是返回一个绑定好 `this` 的新函数，以后随时再调。
 
-#### 立即调用与延迟调用：
+### 手写实现
 
-- `call()` 和 `apply()` 是立即调用的，它们会立即执行函数，并且改变函数中的 `this` 指向。
-- `bind()` 则是延迟调用的，它会创建一个新的函数，并将指定的 `this` 对象绑定到新函数上，但不会立即执行。新函数可以在之后任意的时间点被调用，并且 `this` 的指向会保持绑定。
-
-#### 返回值：
-
-- `call()` 和 `apply()` 在调用函数后会立即返回函数执行的结果。
-- `bind()` 返回一个新的函数，不会立即执行原函数，而是返回一个绑定了指定上下文的新函数，需要调用这个新函数才会执行原函数。
-
-#### 总结：
-
-`call()` 和 `apply()` 可以实现立即的函数调用，并且可以传入不同形式的参数，而 `bind()` 则是创建一个新的函数，将指定的 `this` 对象绑定到新函数上，之后可以在任意时间点调用这个新函数，并且 `this` 的指向会保持绑定。
-
-### 手写call
-
-- call函数的实现步骤
-  1. **检查调用对象**：首先，要检查调用 `call()` 方法的对象是否是一个函数，因为只有函数才能调用 `call()` 方法。如果不是函数，则抛出类型错误。
-  2. **获取参数**：从 `arguments` 对象中获取除了第一个参数（即要绑定的 `this` 对象）之外的所有参数，这些参数会作为调用函数的参数。
-  3. **确定调用对象**：判断传入的 `this` 对象是否为 `undefined` 或 `null`，如果是，则将其设置为全局对象（在浏览器环境下是 `window`）。
-  4. **绑定函数**：将调用 `call()` 方法的函数设置为传入的 `this` 对象的一个属性，以便后续调用。
-  5. **调用函数**：通过设置的 `this` 对象来调用函数，并传入参数。
-  6. **获取返回值**：如果函数有返回值，可以将其保存下来，以便后续返回。
-  7. **清理环境**：调用完函数后，删除在 `this` 对象上设置的函数属性，以保持环境的清洁。
-  8. **返回结果**：返回函数执行的结果。
+`call` 和 `apply` 的核心思路一样：利用「隐式绑定」规则，把原函数临时挂到目标 `context` 对象的一个唯一 `Symbol` 属性上，用 `context[fn](...)` 调完后再 `delete` 掉，避免污染原对象属性。
 
 ```javascript
-Function.prototype.myCall = function(context) {
-  // 判断调用对象是否是函数
-  if (typeof this !== "function") {
-    console.error("type error");
-  }
-  // 获取参数
-  let args = [...arguments].slice(1),
-    result = null;
-  // 判断 context 是否传入，如果未传入则设置为 window
-  context = context || window;
-  // 将调用函数设为对象的方法
-  context.fn = this;
-  // 调用函数
-  result = context.fn(...args);
-  // 将属性删除
-  delete context.fn;
-  return result;
-};
-
-```
-
-### 手写apply
-
-- apply函数的实现步骤
-  1. **检查调用对象**：首先，要检查调用 `apply()` 方法的对象是否是一个函数，如果不是函数，则抛出类型错误。
-  2. **确定上下文对象**：判断传入的上下文对象是否存在，如果不存在，则将其设置为全局对象 `window`。
-  3. **绑定函数**：将调用 `apply()` 方法的函数设置为传入的上下文对象的一个属性。
-  4. **判断参数**：判断传入的参数数组是否存在，如果不存在，则设置为空数组。
-  5. **调用函数**：使用上下文对象来调用这个方法，并传入参数数组。
-  6. **获取返回值**：如果函数有返回值，保存返回结果。
-  7. **清理环境**：调用完函数后，删除在上下文对象上设置的函数属性。
-  8. **返回结果**：返回函数执行的结果。
-
-```javascript
-Function.prototype.myApply = function(context, argsArray) {
-  // 1. 判断调用对象是否为函数
+Function.prototype.myCall = function (context, ...args) {
   if (typeof this !== 'function') {
     throw new TypeError('The object is not callable');
   }
-  
-  // 2. 判断传入上下文对象是否存在，如果不存在，则设置为 window
-  context = context || window;
-  
-  // 3. 将函数作为上下文对象的一个属性
-  const fn = Symbol();
+
+  context = context == null ? globalThis : Object(context);
+  const fn = Symbol('fn');
   context[fn] = this;
-  
-  // 4. 判断参数值是否传入
-  argsArray = argsArray || [];
-  
-  // 5. 使用上下文对象来调用这个方法，并保存返回结果
-  const result = context[fn](...argsArray);
-  
-  // 6. 删除刚才新增的属性
+
+  const result = context[fn](...args);
   delete context[fn];
-  
-  // 7. 返回结果
   return result;
 };
 
-```
-
-### 手写bind
-
-- bind函数的实现步骤
-  1. **检查调用对象是否为函数**：首先，要检查调用 `bind()` 方法的对象是否是一个函数，如果不是函数，则抛出类型错误。
-  2. **确定绑定对象**：将传入的 `this` 对象保存到变量 `self` 中，以便后续调用。
-  3. **获取参数**：从剩余参数 `...args` 中获取传入的参数数组，如果没有传入参数，则设置为空数组。
-  4. **返回新函数**：创建一个新的函数，并在函数内部将传入的参数和新函数调用时的参数合并，然后调用原函数，并绑定指定的上下文对象。
-  5. **返回结果**：返回新函数。
-
-```javascript
-Function.prototype.myBind = function(context, ...args) {
-  // 1. 检查调用对象是否为函数
+Function.prototype.myApply = function (context, argsArray) {
   if (typeof this !== 'function') {
     throw new TypeError('The object is not callable');
   }
-  
-  // 2. 确定绑定对象
+
+  context = context == null ? globalThis : Object(context);
+  const fn = Symbol('fn');
+  context[fn] = this;
+
+  const result = argsArray ? context[fn](...argsArray) : context[fn]();
+  delete context[fn];
+  return result;
+};
+```
+
+`bind` 的基础版只需要用闭包存住原函数和预置参数，返回一个新函数，调用时拼接剩余参数再 `apply` 即可：
+
+```javascript
+Function.prototype.myBind = function (context, ...args) {
+  if (typeof this !== 'function') {
+    throw new TypeError('The object is not callable');
+  }
+
   const self = this;
-  
-  // 3. 获取参数
-  args = args || [];
-  
-  // 4. 返回新函数
-  return function(...innerArgs) {
-    // 将固定的参数和新函数调用时传入的参数合并
-    const allArgs = args.concat(innerArgs);
-    // 调用原函数，并绑定上下文对象
-    return self.apply(context, allArgs);
+  return function (...innerArgs) {
+    return self.apply(context, args.concat(innerArgs));
   };
 };
-
 ```
 
+> 顺带提一嘴：原生 `bind` 返回的函数还可以当构造函数拿去 `new`，真要完全对齐规范，需要在返回函数里判断 `this instanceof boundFn` 并维护原型链；日常面试或理解原理，上面这版已经把 `bind` 的核心逻辑表达清楚了。

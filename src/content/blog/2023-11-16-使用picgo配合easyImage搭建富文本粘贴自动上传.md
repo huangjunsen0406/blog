@@ -2,7 +2,7 @@
 title: '使用picgo配合easyImage搭建富文本粘贴自动上传'
 description: '自动化'
 pubDate: '2023-11-16 10:00:00'
-tags: ["自动化"]
+tags: ["自动化", "PicGo", "EasyImage"]
 categories: ["自动化"]
 ---
 

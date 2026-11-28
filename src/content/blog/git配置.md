@@ -2,8 +2,8 @@
 title: 'git配置'
 description: '环境配置'
 pubDate: '2023-11-15 14:28:00'
-tags: ["环境配置"]
-categories: ["环境配置"]
+tags: ["Git", "环境配置"]
+categories: ["自动化"]
 ---
 
 ## 创建文件

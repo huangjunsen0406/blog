@@ -2,8 +2,8 @@
 title: 'threejs轨道控制器辅助器'
 description: 'threejs'
 pubDate: '2024-01-10 17:20:00'
-tags: ["web3d","threejs","webgl"]
-categories: ["threejs"]
+tags: ["Three.js", "Web3D", "WebGL"]
+categories: ["前端"]
 ---
 
 > OrbitControlsHelper 由来，由于项目需要threejs默认的轨道控制器无法以模型为中心上下左右旋转，而是以修改相机视角达到视角旋转的效果当通过鼠标右键移动控制器后，相机的旋转会以世界中心旋转。

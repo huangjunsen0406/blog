@@ -2,7 +2,7 @@
 title: '宝塔使用webhook同步github代码'
 description: '自动化'
 pubDate: '2023-11-14 18:10:00'
-tags: ["自动化"]
+tags: ["自动化", "宝塔", "GitHub"]
 categories: ["自动化"]
 ---
 
