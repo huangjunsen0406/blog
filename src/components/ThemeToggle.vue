@@ -4,29 +4,23 @@ import { Moon, Sun } from 'lucide-vue-next'
 
 const theme = ref<'light' | 'dark'>('light')
 
-const toggleTheme = () => {
-  theme.value = theme.value === 'light' ? 'dark' : 'light'
+const applyTheme = (nextTheme: 'light' | 'dark') => {
+  theme.value = nextTheme
+  document.documentElement.classList.toggle('dark', nextTheme === 'dark')
+  document.documentElement.setAttribute('data-theme', nextTheme)
+}
 
-  if (theme.value === 'dark') {
-    document.documentElement.classList.add('dark')
-    localStorage.setItem('theme', 'dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-    localStorage.setItem('theme', 'light')
-  }
+const toggleTheme = () => {
+  const nextTheme = theme.value === 'light' ? 'dark' : 'light'
+  applyTheme(nextTheme)
+  localStorage.setItem('theme', nextTheme)
 }
 
 onMounted(() => {
   const savedTheme = localStorage.getItem('theme')
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    theme.value = 'dark'
-    document.documentElement.classList.add('dark')
-  } else {
-    theme.value = 'light'
-    document.documentElement.classList.remove('dark')
-  }
+  applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark) ? 'dark' : 'light')
 })
 </script>
 

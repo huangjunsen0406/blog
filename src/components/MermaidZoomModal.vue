@@ -126,29 +126,24 @@ const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'ArrowDown') zoomOut();
 };
 
+const handleDocumentClick = (e: MouseEvent) => {
+  const target = e.target as HTMLElement | null;
+  const mermaidEl = target?.closest('.prose .mermaid') as HTMLElement | null;
+  if (!mermaidEl || !mermaidEl.querySelector('svg')) return;
+
+  svgContent.value = mermaidEl.innerHTML;
+  visible.value = true;
+};
+
 // Initialize
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown);
-  
-  // Find all mermaid SVGs in the prose content
-  setTimeout(() => {
-    // astro-mermaid usually creates a container with class 'mermaid'
-    const mermaidElements = document.querySelectorAll('.prose .mermaid');
-    if (mermaidElements.length === 0) return;
-
-    mermaidElements.forEach((el) => {
-      (el as HTMLElement).style.cursor = 'zoom-in';
-      el.addEventListener('click', () => {
-        // Clone the HTML of the clicked mermaid diagram
-        svgContent.value = el.innerHTML;
-        visible.value = true;
-      });
-    });
-  }, 1000); // Wait for Astro and Mermaid to render content
+  document.addEventListener('click', handleDocumentClick);
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  document.removeEventListener('click', handleDocumentClick);
   if (canvasRef.value && pz) {
     canvasRef.value.parentElement?.removeEventListener('wheel', pz.zoomWithWheel);
   }
@@ -179,11 +174,9 @@ watch(visible, async (val) => {
   z-index: 9999;
 }
 
-/* Dark mode support: Since mermaid is always 'default' (light) in astro config, 
-   we keep the canvas light to ensure black text is visible, or use a slightly dimmed white.
-   We will keep it #f8f9fa to act as a proper whiteboard canvas. */
+/* Dark mode support: Mermaid renders in dark theme automatically via data-theme="dark" */
 :global(.dark) .mermaid-viewer-overlay {
-  background-color: #e5e7eb; /* Slightly darker in dark mode but still light enough for black text */
+  background-color: #0f172a;
 }
 
 .mermaid-viewer-toolbar {
@@ -200,6 +193,12 @@ watch(visible, async (val) => {
   border: 1px solid #e5e7eb;
 }
 
+:global(.dark) .mermaid-viewer-toolbar {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
 .toolbar-btn {
   background: none;
   border: none;
@@ -213,9 +212,18 @@ watch(visible, async (val) => {
   transition: background-color 0.2s, color 0.2s;
 }
 
+:global(.dark) .toolbar-btn {
+  color: #cbd5e1;
+}
+
 .toolbar-btn:hover {
   background-color: #f3f4f6;
   color: #111827;
+}
+
+:global(.dark) .toolbar-btn:hover {
+  background-color: #334155;
+  color: #f8fafc;
 }
 
 .close-btn {
@@ -225,6 +233,11 @@ watch(visible, async (val) => {
 .close-btn:hover {
   background-color: #fee2e2;
   color: #dc2626;
+}
+
+:global(.dark) .close-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
 }
 
 .mermaid-viewer-canvas {

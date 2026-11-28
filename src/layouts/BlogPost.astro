@@ -44,7 +44,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 			}
 			.article-container {
 				display: grid;
-				grid-template-columns: 1fr 250px;
+				grid-template-columns: minmax(0, 1fr) 250px;
 				gap: 3rem;
 				align-items: start;
 				justify-items: center;
@@ -67,7 +67,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 			/* 平板及以下 - 隐藏目录 */
 			@media (max-width: 1200px) {
 				.article-container {
-					grid-template-columns: 1fr;
+					grid-template-columns: minmax(0, 1fr);
 				}
 				aside {
 					display: none;
@@ -139,61 +139,58 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 				.prose {
 					font-size: 0.95rem;
 				}
-				.prose h1 {
+				.prose :global(h1) {
 					font-size: 1.5rem;
 				}
-				.prose h2 {
+				.prose :global(h2) {
 					font-size: 1.35rem;
 					margin-top: 2rem;
 					margin-bottom: 1rem;
 				}
-				.prose h3 {
+				.prose :global(h3) {
 					font-size: 1.2rem;
 				}
-				.prose h4 {
+				.prose :global(h4) {
 					font-size: 1.1rem;
 				}
-				.prose p {
+				.prose :global(p) {
 					margin-top: 1rem;
 					margin-bottom: 1rem;
 				}
-				.prose pre {
+				.prose :global(pre:not(.mermaid)) {
 					font-size: 0.85rem;
-					margin: 1rem -0.25rem;
+					margin: 1rem 0;
+					padding: 1rem;
 					border-radius: 6px;
 				}
-				.prose code {
+				.prose :global(code) {
 					font-size: 0.85rem;
 				}
-				.prose img {
+				.prose :global(img) {
 					margin: 1.5rem auto;
 					border-radius: 8px;
 				}
-				.prose ul, .prose ol {
+				.prose :global(ul), .prose :global(ol) {
 					padding-left: 1.5rem;
+					font-size: 0.95rem;
 				}
-				.prose li {
+				.prose :global(li) {
 					margin-top: 0.5rem;
 					margin-bottom: 0.5rem;
 				}
-				.prose blockquote {
+				.prose :global(blockquote) {
 					margin: 1.5rem 0;
 					padding-left: 1rem;
 					border-left-width: 3px;
 					font-size: 0.9rem;
 				}
-				.prose table {
+				.prose :global(.table-wrapper table) {
 					font-size: 0.85rem;
-					display: block;
-					overflow-x: auto;
-					-webkit-overflow-scrolling: touch;
 				}
-				.prose ul, .prose ol {
-					font-size: 0.95rem;
-				}
-				.prose p, .prose li {
-					word-break: break-word;
-					overflow-wrap: break-word;
+				.prose :global(.table-wrapper th),
+				.prose :global(.table-wrapper td) {
+					min-width: 5.5rem;
+					max-width: 16rem;
 				}
 			}
 
@@ -232,40 +229,38 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 				.prose {
 					font-size: 0.9rem;
 				}
-				.prose h1 {
+				.prose :global(h1) {
 					font-size: 1.35rem;
 				}
-				.prose h2 {
+				.prose :global(h2) {
 					font-size: 1.2rem;
 					margin-top: 1.75rem;
 				}
-				.prose h3 {
+				.prose :global(h3) {
 					font-size: 1.1rem;
 				}
-				.prose h4 {
+				.prose :global(h4) {
 					font-size: 1rem;
 				}
-				.prose pre {
+				.prose :global(pre:not(.mermaid)) {
 					font-size: 0.8rem;
-					margin: 1rem -0.75rem;
-					border-radius: 4px;
-					overflow-x: auto;
+					margin: 1rem 0;
+					padding: 0.875rem;
+					border-radius: 6px;
 				}
-				.prose code {
+				.prose :global(code) {
 					font-size: 0.8rem;
 				}
-				.prose ul, .prose ol {
+				.prose :global(ul), .prose :global(ol) {
 					padding-left: 1.25rem;
 				}
-				.prose blockquote {
+				.prose :global(blockquote) {
 					margin: 1rem 0;
 					padding-left: 0.75rem;
 					font-size: 0.9rem;
 				}
-				.prose table {
+				.prose :global(.table-wrapper table) {
 					font-size: 0.8rem;
-					display: block;
-					overflow-x: auto;
 				}
 			}
 
@@ -280,11 +275,12 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 				.prose {
 					font-size: 0.85rem;
 				}
-				.prose h2 {
+				.prose :global(h2) {
 					font-size: 1.1rem;
 				}
 			}
 			article {
+				min-width: 0;
 				width: 100%;
 				max-width: 100%;
 				box-sizing: border-box;
@@ -316,6 +312,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 				height: auto;
 			}
 			.article-content {
+				min-width: 0;
 				width: 100%;
 				margin: 0 auto;
 				padding: 1em;
@@ -366,79 +363,103 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 				top: 80px;
 				height: calc(100vh - 100px);
 			}
-			/* 文章内容全局样式 */
+			/* 文章内容全局样式（使用 :global 穿透匹配 <slot /> 渲染出的 Markdown HTML） */
 			.prose {
+				min-width: 0;
 				width: 100% !important;
 				max-width: 100% !important;
 				word-wrap: break-word;
 				overflow-wrap: break-word;
 				box-sizing: border-box;
-				overflow-x: auto;
 			}
-			.prose * {
-				max-width: 100% !important;
-				box-sizing: border-box;
-			}
-			.prose > * {
-				max-width: 100% !important;
-			}
-			.prose pre {
-				overflow-x: auto;
-				width: 100%;
-				box-sizing: border-box;
-			}
-			.prose code {
-				word-wrap: break-word;
-				overflow-wrap: break-word;
-			}
-			.prose pre code {
-				word-break: normal;
-				white-space: pre;
-			}
-			.prose table {
-				display: block;
-				width: 100%;
-				overflow-x: auto;
-				box-sizing: border-box;
-			}
-			.prose img {
-				width: 100%;
-				height: auto;
-				max-width: 100%;
-			}
-			/* 确保 div 元素也不会溢出 */
-			.prose div {
-				max-width: 100% !important;
-				overflow-x: auto;
-			}
-			/* 处理内联元素 */
-			.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-				word-wrap: break-word;
-				overflow-wrap: break-word;
-			}
-			/* 确保所有文本内容都不会溢出 */
-			.prose p, .prose li, .prose td, .prose th {
-				word-wrap: break-word;
-				overflow-wrap: break-word;
+			/* 正文文本、列表、标题、引用、链接与行内代码：严格在内容区内自动换行 */
+			.prose :global(p),
+			.prose :global(li),
+			.prose :global(blockquote),
+			.prose :global(h1),
+			.prose :global(h2),
+			.prose :global(h3),
+			.prose :global(h4),
+			.prose :global(h5),
+			.prose :global(h6),
+			.prose :global(a) {
+				overflow-wrap: anywhere;
 				word-break: break-word;
 			}
-			/* 强制限制所有子元素 */
-			.article-content * {
-				max-width: 100%;
+			.prose :global(:not(pre) > code) {
+				overflow-wrap: anywhere;
+				word-break: break-word;
+				white-space: break-spaces;
 			}
-			/* 代码块特殊处理 */
-			.prose pre {
-				max-width: 100% !important;
-				overflow-x: auto !important;
-			}
-			.prose code {
-				max-width: 100%;
-				overflow-wrap: break-word;
-			}
-			/* 确保 blockquote 不溢出 */
-			.prose blockquote {
+			/* 表格外层滚动容器：控制在内容区内，超宽时仅在表格内部横向滚动 */
+			.prose :global(.table-wrapper) {
+				width: 100%;
 				max-width: 100%;
 				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+				margin: 1.5rem 0;
+				border-radius: 6px;
+			}
+			.prose :global(.table-wrapper table) {
+				display: table;
+				width: max-content;
+				min-width: 100%;
+				margin: 0;
+				border-collapse: collapse;
+			}
+			.prose :global(.table-wrapper th),
+			.prose :global(.table-wrapper td) {
+				min-width: 6rem;
+				max-width: 24rem;
+				white-space: normal;
+				word-break: normal;
+				overflow-wrap: break-word;
+				vertical-align: top;
+			}
+			.prose :global(.table-wrapper code) {
+				overflow-wrap: anywhere;
+				word-break: break-word;
+			}
+			/* 多行代码块：锁死在内容区内，超长代码行在代码块内部横向滚动 */
+			.prose :global(pre:not(.mermaid)) {
+				width: 100%;
+				max-width: 100%;
+				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+				box-sizing: border-box;
+			}
+			.prose :global(pre:not(.mermaid) code) {
+				white-space: pre;
+				word-break: normal;
+				overflow-wrap: normal;
+			}
+			/* Mermaid 图表：锁在内容区内，超宽时内部滚动，支持点击放大 */
+			.prose :global(pre.mermaid) {
+				width: 100%;
+				max-width: 100%;
+				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+				cursor: zoom-in;
+				background-color: transparent !important;
+			}
+			.prose :global(pre.mermaid svg) {
+				max-width: 100%;
+				height: auto;
+			}
+			/* 块级 KaTeX 公式防溢出 */
+			.prose :global(.katex-display) {
+				max-width: 100%;
+				overflow-x: auto;
+				overflow-y: hidden;
+				-webkit-overflow-scrolling: touch;
+				padding: 0.25rem 0;
+			}
+			.prose :global(img) {
+				max-width: 100%;
+				height: auto;
+			}
+			.prose :global(blockquote) {
+				max-width: 100%;
 			}
 		</style>
 	</head>

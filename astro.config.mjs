@@ -12,6 +12,7 @@ import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import mermaid from 'astro-mermaid';
+import rehypeTableWrapper from './src/lib/rehype-table-wrapper.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -31,14 +32,16 @@ export default defineConfig({
             },
           },
         ],
+        rehypeTableWrapper,
       ],
     }),
     sitemap(),
     vue(),
     mermaid({
+      theme: 'default',
+      autoTheme: true,
       mermaidConfig: {
         securityLevel: 'loose',
-        theme: 'default',
       },
     }),
   ],
@@ -60,6 +63,7 @@ export default defineConfig({
           },
         },
       ],
+      rehypeTableWrapper,
     ],
   },
 });
