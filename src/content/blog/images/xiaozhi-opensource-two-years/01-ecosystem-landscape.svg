@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 620" width="1140" height="620">
+  <defs>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#9334E6"/>
+    </marker>
+    <marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E37400"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1138" height="618" rx="10" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+  <!-- Header -->
+  <path d="M 11 1.8 L 1129 1.8 Q 1138.2 1.8 1138.2 11 L 1138.2 74 L 1.8 74 L 1.8 11 Q 1.8 1.8 11 1.8 Z" fill="#FFFFFF"/>
+  <line x1="1.5" y1="74" x2="1138.5" y2="74" stroke="#DADCE0" stroke-width="1.2"/>
+  <rect x="24" y="19" width="4" height="36" rx="2" fill="#1A73E8"/>
+  <text x="38" y="37" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#202124">两年 9 个项目：围绕小智长出来的开源生态版图</text>
+  <text x="38" y="58" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#5F6368">从单点客户端出发，沿着打包、环境、网关、消费级桌面、音频底层与插件分发，自然拼出四层协作体系</text>
+
+  <!-- LAYER 1: CLIENTS -->
+  <rect x="24" y="90" width="1092" height="122" rx="8" fill="#F4F8FE" stroke="#AECBFA" stroke-width="1.4"/>
+  <rect x="38" y="102" width="128" height="22" rx="4" fill="#E8F0FE"/>
+  <text x="102" y="117" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">交互客户端（双线）</text>
+  <text x="178" y="117" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">两条技术栈定位分明：Python 面向开发者与 ARM 边缘板，Electron 面向普通桌面端体验</text>
+
+  <!-- py-xiaozhi -->
+  <rect x="40" y="134" width="510" height="66" rx="7" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
+  <text x="56" y="156" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1967D2">py-xiaozhi</text>
+  <rect x="148" y="142" width="62" height="18" rx="4" fill="#E8F0FE"/>
+  <text x="179" y="155" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#1967D2">★ 3567</text>
+  <text x="536" y="156" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">Python · 2025.02 起</text>
+  <text x="56" y="176" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#3C4043">跨平台语音客户端 &amp; 边缘硬件主控框架（PySide6/QML · TUI · GPIO · 外挂子进程）</text>
+  <text x="56" y="192" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" fill="#5F6368">生态起点，已被地瓜机器人官方生态 xiaozhi-in-rdk 深度适配</text>
+
+  <!-- xiaozhi-desktop -->
+  <rect x="576" y="134" width="524" height="66" rx="7" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6"/>
+  <text x="592" y="156" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1967D2">xiaozhi-desktop + release</text>
+  <rect x="784" y="142" width="84" height="18" rx="4" fill="#E8F0FE"/>
+  <text x="826" y="155" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#1967D2">Electron 37</text>
+  <text x="1086" y="156" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">TS / Vue 3 · 2025.11 起</text>
+  <text x="592" y="176" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#3C4043">消费级桌面客户端（Live2D · 悬浮窗 · 自动更新 · 内置 JS MCP 插件运行时）</text>
+  <text x="592" y="192" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" fill="#5F6368">原计划靠 release 仓闭源分发商业化，后来索性全量开源</text>
+
+  <!-- LAYER 2: SERVER & MCP ECOSYSTEM -->
+  <rect x="24" y="228" width="1092" height="122" rx="8" fill="#FAF5FF" stroke="#D7AEFB" stroke-width="1.4"/>
+  <rect x="38" y="240" width="154" height="22" rx="4" fill="#F3E8FD"/>
+  <text x="115" y="255" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">服务端共建 &amp; MCP 生态</text>
+  <text x="204" y="255" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">向上对接开源服务端，横向补齐 MCP 聚合网关与双端插件市场</text>
+
+  <!-- xiaozhi-esp32-server -->
+  <rect x="40" y="272" width="336" height="66" rx="7" fill="#FFFFFF" stroke="#9334E6" stroke-width="1.4"/>
+  <text x="54" y="293" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#7627BB">xiaozhi-esp32-server（共建）</text>
+  <text x="364" y="293" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="600" fill="#7627BB">★ 11.4k</text>
+  <text x="54" y="312" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">社区开源服务端（填补官方未开源自部署空缺）</text>
+  <text x="54" y="328" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">Web 提速缓存 · Opus 调试 · 起盘 manager-mobile</text>
+
+  <!-- xiaozhi-mcphub -->
+  <rect x="394" y="272" width="342" height="66" rx="7" fill="#FFFFFF" stroke="#9334E6" stroke-width="1.4"/>
+  <text x="408" y="293" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#7627BB">xiaozhi-mcphub</text>
+  <rect x="520" y="280" width="48" height="17" rx="4" fill="#F3E8FD"/>
+  <text x="544" y="292" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#7627BB">★ 205</text>
+  <text x="724" y="293" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" fill="#5F6368">TS · 2025.07</text>
+  <text x="408" y="312" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">对接官方 MCP 接入点规范：免改代码扩展工具</text>
+  <text x="408" y="328" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">多端点托管 · 重连 · 向量路由 · 反哺上游 PR</text>
+
+  <!-- xiaozhi-plugins -->
+  <rect x="754" y="272" width="346" height="66" rx="7" fill="#FFFFFF" stroke="#9334E6" stroke-width="1.5"/>
+  <text x="768" y="293" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#7627BB">xiaozhi-plugins</text>
+  <text x="1088" y="293" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" fill="#5F6368">Nuxt 4 + Egg 4 · 2026.11</text>
+  <text x="768" y="312" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">双端统一 MCP 插件市场与分发平台（4C4G 单机）</text>
+  <text x="768" y="328" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">三段式安全审核（静态扫描 + AI 审计 + 人工复核）</text>
+
+  <!-- LAYER 3: DEV & PACKAGING TOOLING -->
+  <rect x="24" y="366" width="1092" height="114" rx="8" fill="#FFFDF5" stroke="#F6C86E" stroke-width="1.4"/>
+  <rect x="38" y="378" width="174" height="22" rx="4" fill="#FEF7E0"/>
+  <text x="125" y="393" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#B06000">被社区痛点逼出的效率工具</text>
+  <text x="224" y="393" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">一个治“开发者打包难”，一个治“小白配环境难”</text>
+
+  <!-- UnifyPy -->
+  <rect x="40" y="408" width="510" height="60" rx="7" fill="#FFFFFF" stroke="#E37400" stroke-width="1.4"/>
+  <text x="56" y="429" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#B06000">UnifyPy (v2.1)</text>
+  <rect x="166" y="416" width="44" height="17" rx="4" fill="#FEF7E0"/>
+  <text x="188" y="428" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#B06000">★ 82</text>
+  <text x="536" y="429" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">Python · 2025.04 起</text>
+  <text x="56" y="451" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#3C4043">跨平台 Python 一键打包与安装包生成（EXE/MSI · DMG+公证 · DEB/RPM/AppImage）</text>
+
+  <!-- EnvHub -->
+  <rect x="576" y="408" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E37400" stroke-width="1.4"/>
+  <text x="592" y="429" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#B06000">EnvHub</text>
+  <rect x="654" y="416" width="96" height="17" rx="4" fill="#FEF7E0"/>
+  <text x="702" y="428" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#B06000">Electron 探路作</text>
+  <text x="1086" y="429" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">Electron + Vue 3 · 2025.10</text>
+  <text x="592" y="451" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#3C4043">面向零基础用户的一键环境管理（Python / Java / Node / PG+pgvector / Redis + Shim）</text>
+
+  <!-- LAYER 4: NATIVE AUDIO INFRA -->
+  <rect x="24" y="496" width="1092" height="106" rx="8" fill="#F2FBF5" stroke="#81C995" stroke-width="1.4"/>
+  <rect x="38" y="508" width="184" height="22" rx="4" fill="#E6F4EA"/>
+  <text x="130" y="523" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#137333">原生音频底层（C / C++ / ObjC）</text>
+  <text x="234" y="523" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">为解决全双工语音对话的跨平台回声消除（AEC），直接下沉写原生动态库</text>
+
+  <!-- webrtc-apm -->
+  <rect x="40" y="538" width="440" height="52" rx="7" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1.4"/>
+  <text x="56" y="559" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#137333">webrtc-apm</text>
+  <text x="466" y="559" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">C++ / Meson · 2026.07</text>
+  <text x="56" y="578" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">6 目标 CI 矩阵自动产出 libwebrtc_apm（mac/win/linux × x64/arm64/x86）</text>
+
+  <!-- system-loopback -->
+  <rect x="504" y="538" width="596" height="52" rx="7" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1.6"/>
+  <text x="520" y="559" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#137333">system-loopback</text>
+  <rect x="646" y="546" width="128" height="17" rx="4" fill="#E6F4EA"/>
+  <text x="710" y="558" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" font-weight="700" fill="#137333">30–60KB C ABI</text>
+  <text x="1086" y="559" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">C/C++/ObjC · 2026.11</text>
+  <text x="520" y="578" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">三端零驱动系统回环（Core Audio Tap / WASAPI / Pulse）+ Python / Node(Electron) / Go 绑定</text>
+</svg>

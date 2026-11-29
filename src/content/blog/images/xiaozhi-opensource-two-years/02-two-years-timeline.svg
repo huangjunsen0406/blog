@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 500" width="1140" height="500">
+  <defs>
+    <marker id="t-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5F6368"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1138" height="498" rx="10" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+  <!-- Header -->
+  <path d="M 11 1.8 L 1129 1.8 Q 1138.2 1.8 1138.2 11 L 1138.2 74 L 1.8 74 L 1.8 11 Q 1.8 1.8 11 1.8 Z" fill="#FFFFFF"/>
+  <line x1="1.5" y1="74" x2="1138.5" y2="74" stroke="#DADCE0" stroke-width="1.2"/>
+  <rect x="24" y="19" width="4" height="36" rx="2" fill="#E37400"/>
+  <text x="38" y="37" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#202124">2025.02 — 2026.11 开源时间轴：从单点移植到双端合流</text>
+  <text x="38" y="58" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#5F6368">技术栈一路从纯 Python 扩张到 TypeScript / Vue / Electron / Nuxt / Egg.js，最后下沉到 C / C++ / Objective-C</text>
+
+  <!-- Horizontal Timeline Bar -->
+  <line x1="60" y1="126" x2="1080" y2="126" stroke="#BDC1C6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Node 1 -->
+  <circle cx="152" cy="126" r="9" fill="#1A73E8" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="152" y="106" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#1967D2">2025 Q1 — Q2</text>
+
+  <!-- Node 2 -->
+  <circle cx="426" cy="126" r="9" fill="#9334E6" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="426" y="106" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#7627BB">2025 Q3 — Q4</text>
+
+  <!-- Node 3 -->
+  <circle cx="702" cy="126" r="9" fill="#E37400" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="702" y="106" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#B06000">2026 Q1 — Q3</text>
+
+  <!-- Node 4 -->
+  <circle cx="978" cy="126" r="9" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="978" y="106" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#137333">2026 Q4</text>
+
+  <!-- Phase 1 Card -->
+  <rect x="24" y="152" width="256" height="320" rx="8" fill="#FFFFFF" stroke="#AECBFA" stroke-width="1.4"/>
+  <rect x="24" y="152" width="256" height="32" rx="8" fill="#E8F0FE"/>
+  <rect x="24" y="172" width="256" height="12" fill="#E8F0FE"/>
+  <text x="38" y="173" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1967D2">破局起步 &amp; 服务端共建</text>
+
+  <rect x="36" y="198" width="232" height="62" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="46" y="216" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">2025.02 · py-xiaozhi</text>
+  <text x="46" y="234" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">6 个文件移植 ESP32 固件，快速</text>
+  <text x="46" y="250" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">迭代出 PyQt5 / WSS / 唤醒词</text>
+
+  <rect x="36" y="270" width="232" height="78" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="46" y="288" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">2025.03–05 · esp32-server</text>
+  <text x="46" y="306" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">共建社区开源服务端（自部署）：</text>
+  <text x="46" y="322" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">Web 提速 50% + SW 缓存、TTS、</text>
+  <text x="46" y="338" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">网页 Opus 调试与社区 PR 维护</text>
+
+  <rect x="36" y="358" width="232" height="62" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="46" y="376" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#B06000">2025.04 · UnifyPy</text>
+  <text x="46" y="394" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">被三端打包折磨，抽象出跨平台</text>
+  <text x="46" y="410" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">Python 安装包构建工具</text>
+
+  <text x="38" y="454" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">技术关键词：Python · Vue · PyInstaller</text>
+
+  <!-- Phase 2 Card -->
+  <rect x="298" y="152" width="256" height="320" rx="8" fill="#FFFFFF" stroke="#D7AEFB" stroke-width="1.4"/>
+  <rect x="298" y="152" width="256" height="32" rx="8" fill="#F3E8FD"/>
+  <rect x="298" y="172" width="256" height="12" fill="#F3E8FD"/>
+  <text x="312" y="173" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#7627BB">MCP 爆发 &amp; Electron 破圈</text>
+
+  <rect x="310" y="198" width="232" height="62" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="320" y="216" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">2025.07 · xiaozhi-mcphub</text>
+  <text x="320" y="234" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">对接官方 MCP 接入点规范，免改</text>
+  <text x="320" y="250" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">代码扩展工具 + 反哺上游 PR</text>
+
+  <rect x="310" y="270" width="232" height="46" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="320" y="288" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">2025.08 · manager-mobile</text>
+  <text x="320" y="305" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">为服务端从零起盘移动端 App</text>
+
+  <rect x="310" y="326" width="232" height="54" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="320" y="344" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#B06000">2025.10 · EnvHub</text>
+  <text x="320" y="361" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">帮零基础玩家一键配小智全家桶</text>
+  <text x="320" y="374" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10" fill="#5F6368">环境，同时完成 Electron 栈探路</text>
+
+  <rect x="310" y="390" width="232" height="48" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="320" y="408" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">2025.11–12 · xiaozhi-desktop</text>
+  <text x="320" y="425" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">Electron 客户端 + release 独立分发</text>
+
+  <text x="312" y="458" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">技术关键词：TS · React · Electron · PG</text>
+
+  <!-- Phase 3 Card -->
+  <rect x="574" y="152" width="256" height="320" rx="8" fill="#FFFFFF" stroke="#F6C86E" stroke-width="1.4"/>
+  <rect x="574" y="152" width="256" height="32" rx="8" fill="#FEF7E0"/>
+  <rect x="574" y="172" width="256" height="12" fill="#FEF7E0"/>
+  <text x="588" y="173" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#B06000">深水区重构 &amp; 原生库抽离</text>
+
+  <rect x="586" y="198" width="232" height="72" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="596" y="216" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">2026.05 · py-xiaozhi v2.0</text>
+  <text x="596" y="234" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">删掉 1530 行单体，重写微内核、</text>
+  <text x="596" y="250" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">PySide6+QML、uv 可选依赖</text>
+
+  <rect x="586" y="280" width="232" height="72" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="596" y="298" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#137333">2026.07 · webrtc-apm</text>
+  <text x="596" y="316" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">独立 Meson/Ninja 6 平台 CI 仓，</text>
+  <text x="596" y="332" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">彻底解决跨平台 APM 动态库构建</text>
+
+  <rect x="586" y="362" width="232" height="68" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="596" y="380" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">2026.07–08 · 全面升级</text>
+  <text x="596" y="398" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">mcphub 重植上游 v1.0.25，</text>
+  <text x="596" y="414" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">py-xiaozhi 上线 TUI 与外挂宿主</text>
+
+  <text x="588" y="454" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">技术关键词：PySide6 · C++ · Meson CI</text>
+
+  <!-- Phase 4 Card -->
+  <rect x="850" y="152" width="266" height="320" rx="8" fill="#FFFFFF" stroke="#81C995" stroke-width="1.5"/>
+  <rect x="850" y="152" width="266" height="32" rx="8" fill="#E6F4EA"/>
+  <rect x="850" y="172" width="266" height="12" fill="#E6F4EA"/>
+  <text x="864" y="173" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#137333">双端合流 &amp; 开源收口</text>
+
+  <rect x="862" y="198" width="242" height="74" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="872" y="216" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">2026.11 · xiaozhi-plugins</text>
+  <text x="872" y="234" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">Nuxt 4 + Egg.js 4 统一双端插件市场，</text>
+  <text x="872" y="250" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">引入 Vercel AI SDK 三段式安全审计</text>
+
+  <rect x="862" y="282" width="242" height="74" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="872" y="300" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#137333">2026.11 · system-loopback</text>
+  <text x="872" y="318" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">抽离三端零驱动回环 C ABI 库，</text>
+  <text x="872" y="334" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">提供 Python / Node / Go 三语言绑定</text>
+
+  <rect x="862" y="366" width="242" height="66" rx="6" fill="#F8F9FA" stroke="#E8EAED" stroke-width="1"/>
+  <text x="872" y="384" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">2026.11 · 全面开源合流</text>
+  <text x="872" y="402" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">xiaozhi-desktop 开源，UnifyPy 2.1</text>
+  <text x="872" y="418" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">与 py-xiaozhi v2.2 同步发布</text>
+
+  <text x="864" y="454" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">技术关键词：C ABI · ObjC · Nuxt 4 · AI SDK</text>
+</svg>

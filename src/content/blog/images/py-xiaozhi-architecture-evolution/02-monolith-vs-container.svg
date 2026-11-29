@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 590" width="1140" height="590">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D93025"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1E8E3E"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1138" height="588" rx="10" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+  <!-- Header -->
+  <path d="M 11 1.8 L 1129 1.8 Q 1138.2 1.8 1138.2 11 L 1138.2 74 L 1.8 74 L 1.8 11 Q 1.8 1.8 11 1.8 Z" fill="#FFFFFF"/>
+  <line x1="1.5" y1="74" x2="1138.5" y2="74" stroke="#DADCE0" stroke-width="1.2"/>
+  <rect x="24" y="19" width="4" height="36" rx="2" fill="#D93025"/>
+  <text x="38" y="37" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#202124">拆掉上帝对象：v1.1.8 单体耦合 vs v2.2 微内核插件架构</text>
+  <text x="38" y="58" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#5F6368">v2.0 直接删除了 1530 行的 src/application.py，v2.1 进一步清零全局单例，将控制权收口到 ServiceContainer</text>
+
+  <!-- LEFT PANEL: v1.1.8 Monolith -->
+  <rect x="24" y="92" width="440" height="474" rx="10" fill="#FFF8F7" stroke="#F28B82" stroke-width="1.5"/>
+  <rect x="40" y="108" width="168" height="26" rx="5" fill="#FCE8E6"/>
+  <text x="124" y="125" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#C5221F">旧架构 · v1.1.8 上帝对象</text>
+  <text x="220" y="125" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" fill="#B31412">全局单例 + 双向硬耦合</text>
+
+  <!-- Center God Object -->
+  <rect x="130" y="246" width="228" height="92" rx="10" fill="#FFFFFF" stroke="#D93025" stroke-width="2"/>
+  <text x="244" y="274" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#C5221F">Application (单例)</text>
+  <text x="244" y="294" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" fill="#5F6368">src/application.py · 1530 行</text>
+  <text x="244" y="314" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#B31412">直管状态 / 协议 / 音频 / UI / 唤醒</text>
+  <text x="244" y="330" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#B31412">工具回调 / 定时任务 / 退出清理</text>
+
+  <!-- Surrounding coupled modules -->
+  <rect x="44" y="156" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="105" y="177" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">GuiDisplay</text>
+  <text x="105" y="194" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">PyQt5 独立循环</text>
+
+  <rect x="183" y="156" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="244" y="177" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">AudioCodec</text>
+  <text x="244" y="194" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">直调发送与回调</text>
+
+  <rect x="322" y="156" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="383" y="177" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">Protocol</text>
+  <text x="383" y="194" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">WS / MQTT 回调</text>
+
+  <rect x="44" y="384" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="105" y="405" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">WakeWord</text>
+  <text x="105" y="422" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">反向查 App 状态</text>
+
+  <rect x="183" y="384" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="244" y="405" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">IoT + MCP</text>
+  <text x="244" y="422" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">八字/高德/音乐混杂</text>
+
+  <rect x="322" y="384" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="383" y="405" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#3C4043">Config 单例</text>
+  <text x="383" y="422" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">到处 get_instance()</text>
+
+  <!-- Tangled arrows -->
+  <line x1="120" y1="204" x2="178" y2="246" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="244" y1="204" x2="244" y2="244" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="368" y1="204" x2="310" y2="246" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="120" y1="384" x2="178" y2="338" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="244" y1="384" x2="244" y2="340" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="368" y1="384" x2="310" y2="338" stroke="#D93025" stroke-width="1.4" stroke-dasharray="4 3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <!-- Cross-module hidden coupling -->
+  <path d="M 105 204 Q 62 294 105 384" fill="none" stroke="#EA4335" stroke-width="1.1" stroke-dasharray="2 3"/>
+  <path d="M 383 204 Q 426 294 383 384" fill="none" stroke="#EA4335" stroke-width="1.1" stroke-dasharray="2 3"/>
+
+  <!-- Pain points box -->
+  <rect x="40" y="454" width="408" height="96" rx="8" fill="#FCE8E6" stroke="#F28B82" stroke-width="1"/>
+  <text x="54" y="476" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#B31412">演进卡点（不得不重写的直接原因）：</text>
+  <text x="54" y="497" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">1. 牵一发动全身：改音频易崩 UI，改唤醒易引发状态死锁</text>
+  <text x="54" y="516" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">2. 生命周期失控：退出时音频流、任务、协议频繁残余报错</text>
+  <text x="54" y="535" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">3. 不可测试：全局单例导致无法独立构造实例跑单测</text>
+
+  <!-- MIDDLE TRANSITION -->
+  <path d="M 474 316 L 516 316 L 516 302 L 542 329 L 516 356 L 516 342 L 474 342 Z" fill="#1A73E8"/>
+  <text x="506" y="290" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="700" fill="#1967D2">推倒重写</text>
+  <text x="506" y="376" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#5F6368">v2.0 → v2.2</text>
+
+  <!-- RIGHT PANEL: v2.2 Microkernel -->
+  <rect x="554" y="92" width="562" height="474" rx="10" fill="#F4F8FE" stroke="#AECBFA" stroke-width="1.5"/>
+  <rect x="570" y="108" width="212" height="26" rx="5" fill="#E8F0FE"/>
+  <text x="676" y="125" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1967D2">新架构 · v2.2 微内核 + 显式装配</text>
+  <text x="794" y="125" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" fill="#1967D2">单向依赖 + 零全局单例</text>
+
+  <!-- Layer 1: ServiceContainer & Core -->
+  <rect x="570" y="148" width="530" height="122" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="586" y="170" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1967D2">ServiceContainer（组合根 &amp; 生命周期总控）</text>
+
+  <rect x="586" y="182" width="116" height="36" rx="5" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="644" y="198" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#1967D2">EventBus</text>
+  <text x="644" y="212" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#5F6368">异步事件总线</text>
+
+  <rect x="714" y="182" width="116" height="36" rx="5" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="772" y="198" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#1967D2">StateManager</text>
+  <text x="772" y="212" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#5F6368">状态机单一真源</text>
+
+  <rect x="842" y="182" width="124" height="36" rx="5" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="904" y="198" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#1967D2">ConversationSession</text>
+  <text x="904" y="212" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#5F6368">听/说/代际防竞态</text>
+
+  <rect x="978" y="182" width="108" height="36" rx="5" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="1032" y="198" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#1967D2">ProtocolMgr</text>
+  <text x="1032" y="212" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#5F6368">WS / MQTT+UDP</text>
+
+  <rect x="586" y="226" width="156" height="32" rx="5" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="664" y="246" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">TaskManager（受管协程）</text>
+
+  <rect x="754" y="226" width="166" height="32" rx="5" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="837" y="246" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">ResourcePool（统一回收）</text>
+
+  <rect x="932" y="226" width="154" height="32" rx="5" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="1009" y="246" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">Config + AudioConfig</text>
+
+  <!-- Layer 2: Adapter Boundary -->
+  <line x1="700" y1="270" x2="700" y2="296" stroke="#1A73E8" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="970" y1="298" x2="970" y2="272" stroke="#1E8E3E" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <rect x="570" y="298" width="256" height="44" rx="7" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="698" y="317" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#1967D2">PluginContext（只读视角）</text>
+  <text x="698" y="333" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">查状态 / 读配置 / 订阅 EventBus</text>
+
+  <rect x="844" y="298" width="256" height="44" rx="7" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="972" y="317" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#137333">PluginCommands（动作指令）</text>
+  <text x="972" y="333" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="10.5" fill="#3C4043">启动聆听 / 打断 / 派发任务 / 关机</text>
+
+  <!-- Layer 3: 5 Builtin Plugins -->
+  <line x1="698" y1="342" x2="698" y2="366" stroke="#1A73E8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <line x1="972" y1="368" x2="972" y2="344" stroke="#1E8E3E" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <rect x="570" y="368" width="530" height="100" rx="8" fill="#FFFFFF" stroke="#81C995" stroke-width="1.5"/>
+  <text x="586" y="390" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#137333">PluginManager（显式装配顺序 setup/start · 逆序 stop · requires 失败传播）</text>
+
+  <rect x="584" y="402" width="94" height="54" rx="6" fill="#E6F4EA" stroke="#81C995" stroke-width="1.2"/>
+  <text x="631" y="424" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#137333">Audio</text>
+  <text x="631" y="442" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#3C4043">失败可降级</text>
+
+  <rect x="686" y="402" width="94" height="54" rx="6" fill="#FEF7E0" stroke="#F6C86E" stroke-width="1.2"/>
+  <text x="733" y="424" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#B06000">MCP</text>
+  <text x="733" y="442" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#3C4043">内置+外挂宿主</text>
+
+  <rect x="788" y="402" width="96" height="54" rx="6" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1.2"/>
+  <text x="836" y="424" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#1967D2">WakeWord</text>
+  <text x="836" y="442" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#3C4043">依赖 Audio</text>
+
+  <rect x="892" y="402" width="98" height="54" rx="6" fill="#F3E8FD" stroke="#D7AEFB" stroke-width="1.2"/>
+  <text x="941" y="424" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#7627BB">UI</text>
+  <text x="941" y="442" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#3C4043">GUI/TUI/GPIO</text>
+
+  <rect x="998" y="402" width="88" height="54" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="1042" y="424" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#3C4043">Shortcuts</text>
+  <text x="1042" y="442" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="9.5" fill="#5F6368">全局快捷键</text>
+
+  <!-- Layer 4: Shared Services -->
+  <rect x="570" y="482" width="530" height="68" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="586" y="504" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#3C4043">容器托管的共享能力底座（统一绑定 EventBus 与 ResourcePool）：</text>
+  <rect x="586" y="514" width="156" height="26" rx="4" fill="#FEF7E0"/>
+  <text x="664" y="531" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#B06000">McpServer（实例注入）</text>
+  <rect x="754" y="514" width="164" height="26" rx="4" fill="#E6F4EA"/>
+  <text x="836" y="531" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#137333">MediaPlayer（无音源底座）</text>
+  <rect x="930" y="514" width="156" height="26" rx="4" fill="#E8F0FE"/>
+  <text x="1008" y="531" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1967D2">NotificationPlayer</text>
+</svg>

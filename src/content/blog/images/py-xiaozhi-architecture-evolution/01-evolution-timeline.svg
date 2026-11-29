@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" width="1140" height="640">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1A73E8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1138" height="638" rx="10" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+  <!-- Header -->
+  <path d="M 11 1.8 L 1129 1.8 Q 1138.2 1.8 1138.2 11 L 1138.2 74 L 1.8 74 L 1.8 11 Q 1.8 1.8 11 1.8 Z" fill="#FFFFFF"/>
+  <line x1="1.5" y1="74" x2="1138.5" y2="74" stroke="#DADCE0" stroke-width="1.2"/>
+  <rect x="24" y="19" width="4" height="36" rx="2" fill="#1A73E8"/>
+  <text x="38" y="37" font-family="'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="18" font-weight="700" fill="#202124">py-xiaozhi 四代架构演进全景（2025.02 — 2026.11）</text>
+  <text x="38" y="58" font-family="'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="12.5" fill="#5F6368">从 6 个文件的固件移植脚本，历经异步换血与微内核推倒重构，演进为 189 个文件的跨平台多模态语音底座</text>
+
+  <!-- Stage Cards Row -->
+  <!-- Stage 1 -->
+  <rect x="24" y="92" width="248" height="168" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.3"/>
+  <rect x="24" y="92" width="248" height="34" rx="8" fill="#FEF7E0"/>
+  <rect x="24" y="114" width="248" height="12" fill="#FEF7E0"/>
+  <line x1="24" y1="126" x2="272" y2="126" stroke="#F6C86E" stroke-width="1"/>
+  <text x="36" y="114" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#B06000">1. 固件移植期</text>
+  <text x="260" y="114" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#B06000">v1.0.0 → v1.1.6</text>
+  <text x="36" y="146" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">2025.02 — 2025.04 · 照搬 ESP32 骨架</text>
+  <rect x="36" y="156" width="108" height="22" rx="4" fill="#F1F3F4"/>
+  <text x="90" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">src: 6 → 26 文件</text>
+  <rect x="152" y="156" width="108" height="22" rx="4" fill="#FCE8E6"/>
+  <text x="206" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#C5221F">App: 1264 行</text>
+  <text x="36" y="198" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 跑通 MQTT+UDP / WSS 与 Opus</text>
+  <text x="36" y="218" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• Tkinter 快速换成 PyQt5 + GIF</text>
+  <text x="36" y="238" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 私有 Thing/IoT 协议，逻辑全塞单体</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="274" y1="176" x2="300" y2="176" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Stage 2 -->
+  <rect x="304" y="92" width="248" height="168" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.3"/>
+  <rect x="304" y="92" width="248" height="34" rx="8" fill="#FCE8E6"/>
+  <rect x="304" y="114" width="248" height="12" fill="#FCE8E6"/>
+  <line x1="304" y1="126" x2="552" y2="126" stroke="#F28B82" stroke-width="1"/>
+  <text x="316" y="114" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#C5221F">2. 底层换血与膨胀期</text>
+  <text x="540" y="114" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#C5221F">v1.1.7 → v1.1.8</text>
+  <text x="316" y="146" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">2025.06 — 2025.08 · 技术栈大迁徙</text>
+  <rect x="316" y="156" width="108" height="22" rx="4" fill="#F1F3F4"/>
+  <text x="370" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">src: 113 文件</text>
+  <rect x="432" y="156" width="108" height="22" rx="4" fill="#FCE8E6"/>
+  <text x="486" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#C5221F">App: 1530 行</text>
+  <text x="316" y="198" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 全量切换 asyncio + SoundDevice</text>
+  <text x="316" y="218" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• Vosk→Sherpa-ONNX，引入 MCP/AEC</text>
+  <text x="316" y="238" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 内置工具暴增，上帝对象维护崩盘</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="554" y1="176" x2="580" y2="176" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Stage 3 -->
+  <rect x="584" y="92" width="248" height="168" rx="8" fill="#FFFFFF" stroke="#AECBFA" stroke-width="1.5"/>
+  <rect x="584" y="92" width="248" height="34" rx="8" fill="#E8F0FE"/>
+  <rect x="584" y="114" width="248" height="12" fill="#E8F0FE"/>
+  <line x1="584" y1="126" x2="832" y2="126" stroke="#AECBFA" stroke-width="1"/>
+  <text x="596" y="114" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1967D2">3. 微内核推倒重写</text>
+  <text x="820" y="114" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#1967D2">v2.0.0</text>
+  <text x="596" y="146" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">2025.11 — 2026.05 · new_architecture</text>
+  <rect x="596" y="156" width="108" height="22" rx="4" fill="#F1F3F4"/>
+  <text x="650" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">src: 131 文件</text>
+  <rect x="712" y="156" width="108" height="22" rx="4" fill="#E6F4EA"/>
+  <text x="766" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#137333">App: 已删除</text>
+  <text x="596" y="198" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• EventBus + Container + 5 插件</text>
+  <text x="596" y="218" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• PySide6 + QML + qasync 单循环</text>
+  <text x="596" y="238" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 音频 float32 化 + uv 可选依赖</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="834" y1="176" x2="860" y2="176" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Stage 4 -->
+  <rect x="864" y="92" width="252" height="168" rx="8" fill="#FFFFFF" stroke="#81C995" stroke-width="1.5"/>
+  <rect x="864" y="92" width="252" height="34" rx="8" fill="#E6F4EA"/>
+  <rect x="864" y="114" width="252" height="12" fill="#E6F4EA"/>
+  <line x1="864" y1="126" x2="1116" y2="126" stroke="#81C995" stroke-width="1"/>
+  <text x="876" y="114" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#137333">4. 平台化底座定型</text>
+  <text x="1104" y="114" text-anchor="end" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#137333">v2.1.0 → v2.2.2</text>
+  <text x="876" y="146" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">2026.07 — 2026.11 · 彻底解耦与收口</text>
+  <rect x="876" y="156" width="110" height="22" rx="4" fill="#F1F3F4"/>
+  <text x="931" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#3C4043">src: 189 文件</text>
+  <rect x="994" y="156" width="110" height="22" rx="4" fill="#E6F4EA"/>
+  <text x="1049" y="171" text-anchor="middle" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" font-weight="600" fill="#137333">全局单例清零</text>
+  <text x="876" y="198" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• ViewPort 统一 GUI / TUI / GPIO</text>
+  <text x="876" y="218" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• AudioMixer + 通用 MediaPlayer</text>
+  <text x="876" y="238" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3C4043">• 外挂子进程 RPC + 系统级 AEC</text>
+
+  <!-- Tech Stack Evolution Matrix -->
+  <rect x="24" y="280" width="1092" height="338" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.3"/>
+  <rect x="24" y="280" width="1092" height="38" rx="8" fill="#F1F3F4"/>
+  <rect x="24" y="306" width="1092" height="12" fill="#F1F3F4"/>
+  <line x1="24" y1="318" x2="1116" y2="318" stroke="#DADCE0" stroke-width="1"/>
+  <text x="40" y="304" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#202124">五大核心技术栈迁移对照</text>
+  <text x="200" y="304" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#5F6368">阶段一（v1.0 - v1.1.6）</text>
+  <text x="430" y="304" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#5F6368">阶段二（v1.1.7 - v1.1.8）</text>
+  <text x="660" y="304" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#5F6368">阶段三（v2.0.0）</text>
+  <text x="890" y="304" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11.5" font-weight="600" fill="#5F6368">阶段四（v2.1 - v2.2.2）</text>
+
+  <!-- Row 1: Architecture & Concurrency -->
+  <rect x="25" y="319" width="1090" height="58" fill="#FFFFFF"/>
+  <line x1="24" y1="377" x2="1116" y2="377" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="38" y="335" width="128" height="26" rx="5" fill="#E8F0FE"/>
+  <text x="102" y="352" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1967D2">骨架与并发模型</text>
+  <text x="200" y="344" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">threading 多线程</text>
+  <text x="200" y="363" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">Application 单体原型</text>
+  <text x="430" y="344" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">asyncio 异步循环</text>
+  <text x="430" y="363" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">1530 行单体 + 满屏单例</text>
+  <text x="660" y="344" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#1967D2">ServiceContainer + EventBus</text>
+  <text x="660" y="363" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">5 大内置插件 + ResourcePool</text>
+  <text x="890" y="344" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#137333">显式装配 + 无全局单例</text>
+  <text x="890" y="363" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">代际防竞态会话 + 降级启动</text>
+
+  <!-- Row 2: Audio Stack -->
+  <rect x="25" y="378" width="1090" height="58" fill="#FAFBFD"/>
+  <line x1="24" y1="436" x2="1116" y2="436" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="38" y="394" width="128" height="26" rx="5" fill="#E6F4EA"/>
+  <text x="102" y="411" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#137333">音频采集与媒体</text>
+  <text x="200" y="403" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">PyAudio + opuslib</text>
+  <text x="200" y="422" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">阻塞读写，int16，pygame 放歌</text>
+  <text x="430" y="403" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">sounddevice + soxr</text>
+  <text x="430" y="422" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">PortAudio 回调 + 流式重采样</text>
+  <text x="660" y="403" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#1967D2">float32 管线 + FFmpeg 解码</text>
+  <text x="660" y="422" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">协议层与声卡采样率解耦</text>
+  <text x="890" y="403" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#137333">AudioMixer + 通用 MediaPlayer</text>
+  <text x="890" y="422" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">多轨闪避 + 剥离酷我音源</text>
+
+  <!-- Row 3: Wake Word & AEC -->
+  <rect x="25" y="437" width="1090" height="58" fill="#FFFFFF"/>
+  <line x1="24" y1="495" x2="1116" y2="495" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="38" y="453" width="128" height="26" rx="5" fill="#FEF7E0"/>
+  <text x="102" y="470" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#B06000">唤醒词与 AEC</text>
+  <text x="200" y="462" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">Vosk + WebRTC VAD</text>
+  <text x="200" y="481" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">模型重，无回声消除</text>
+  <text x="430" y="462" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">Sherpa-ONNX KWS</text>
+  <text x="430" y="481" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">初版 WebRTC APM 探索</text>
+  <text x="660" y="462" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#1967D2">内置模型 + 拼音/BPE 转换</text>
+  <text x="660" y="481" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">事件驱动缓冲，曾暂删旧 AEC</text>
+  <text x="890" y="462" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#137333">三端原生 system_loopback</text>
+  <text x="890" y="481" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">系统级 AEC + Self 自动回退</text>
+
+  <!-- Row 4: UI Layer -->
+  <rect x="25" y="496" width="1090" height="58" fill="#FAFBFD"/>
+  <line x1="24" y1="554" x2="1116" y2="554" stroke="#E8EAED" stroke-width="1"/>
+  <rect x="38" y="512" width="128" height="26" rx="5" fill="#F3E8FD"/>
+  <text x="102" y="529" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#7627BB">界面与交互形态</text>
+  <text x="200" y="521" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">Tkinter → PyQt5</text>
+  <text x="200" y="540" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">Widgets + 简易 CLI 文本</text>
+  <text x="430" y="521" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">PyQt5 + .ui 文件</text>
+  <text x="430" y="540" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">双事件循环跨线程维护痛</text>
+  <text x="660" y="521" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#1967D2">PySide6 + QML + qasync</text>
+  <text x="660" y="540" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">新增 GPIO，GUI 拆可选依赖</text>
+  <text x="890" y="521" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#137333">ViewPort 抽象 + Textual TUI</text>
+  <text x="890" y="540" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">废弃旧 CLI，三语免重启热切换</text>
+
+  <!-- Row 5: Capabilities & Extensions -->
+  <rect x="25" y="555" width="1090" height="62" rx="6" fill="#FFFFFF"/>
+  <rect x="38" y="572" width="128" height="26" rx="5" fill="#FCE8E6"/>
+  <text x="102" y="589" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#C5221F">设备控制与扩展</text>
+  <text x="200" y="581" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">私有 IoT (Thing)</text>
+  <text x="200" y="600" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">硬编码灯/温湿度/相机/音乐</text>
+  <text x="430" y="581" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" fill="#3C4043">IoT + MCP 并存</text>
+  <text x="430" y="600" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">内置高德/12306/八字/日历</text>
+  <text x="660" y="581" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#1967D2">瘦身 MCP，砍掉重业务</text>
+  <text x="660" y="600" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">删八字/高德/12306，留核心工具</text>
+  <text x="890" y="581" font-family="'Inter', 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#137333">纯 MCP 宿主 + 外挂 ZIP</text>
+  <text x="890" y="600" font-family="'Inter', 'PingFang SC', sans-serif" font-size="11" fill="#5F6368">彻底删 IoT，支持子进程双向 RPC</text>
+</svg>
