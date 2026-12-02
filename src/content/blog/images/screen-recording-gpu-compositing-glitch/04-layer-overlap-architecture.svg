@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="560" rx="16" fill="#f8fafc"/>
+
+  <!-- Main Title -->
+  <text x="560" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">滤镜边界越界对比：为什么 overflow: visible 把地图和聊天窗绑到了一起？</text>
+  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#64748b">1920×1040 屏幕坐标系（body 经 autofit.js 施加 transform: translateZ(0) scale(0.861)）</text>
+
+  <!-- ==================== LEFT CARD: BEFORE (overflow: hidden) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="80" width="524" height="456" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  </g>
+  <rect x="24" y="80" width="524" height="44" rx="12" fill="#ecfdf5"/>
+  <rect x="24" y="110" width="524" height="14" fill="#ecfdf5"/>
+  <text x="44" y="108" font-size="15" font-weight="700" fill="#065f46">改动前（安全）：overflow: hidden + 聊天窗独立合成层</text>
+
+  <!-- Viewport wireframe (Left) -->
+  <rect x="48" y="144" width="476" height="260" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="58" y="162" font-size="11" fill="#64748b">.home 底层背景（bg_city.jpg）</text>
+
+  <!-- Left panel -->
+  <rect x="58" y="172" width="102" height="162" rx="6" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="109" y="256" text-anchor="middle" font-size="11" fill="#475569">左侧图表</text>
+
+  <!-- Top KPI -->
+  <rect x="170" y="172" width="212" height="28" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="276" y="190" text-anchor="middle" font-size="11" fill="#1e40af">顶部 4 张 KPI 卡片</text>
+
+  <!-- Map wrapper (clipped!) -->
+  <rect x="170" y="208" width="212" height="126" rx="6" fill="#eff6ff" stroke="#10b981" stroke-width="2"/>
+  <text x="276" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">地图容器（overflow: hidden）</text>
+  <text x="276" y="250" text-anchor="middle" font-size="11" fill="#065f46">[472..1448, 345..868]</text>
+  <rect x="198" y="264" width="156" height="52" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-dasharray="4 3"/>
+  <text x="276" y="286" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">ECharts Canvas + drop-shadow</text>
+  <text x="276" y="303" text-anchor="middle" font-size="10" fill="#059669">滤镜边界被严密裁剪在容器内</text>
+
+  <!-- Bottom cards -->
+  <rect x="58" y="346" width="324" height="46" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="220" y="373" text-anchor="middle" font-size="11" fill="#334155">底部指标卡片（y &gt; 868，与地图零交集）</text>
+
+  <!-- Right AI Chat (independent layer) -->
+  <rect x="394" y="172" width="120" height="220" rx="8" fill="#1e3a5f" fill-opacity="0.9" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="454" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#e0f2fe">AI 悬浮助手</text>
+  <text x="454" y="212" text-anchor="middle" font-size="10" fill="#7dd3fc">x = 1434..1900</text>
+  <rect x="406" y="226" width="96" height="62" rx="6" fill="#ffffff"/>
+  <text x="454" y="252" text-anchor="middle" font-size="10" fill="#0f172a">气泡 / loading</text>
+  <text x="454" y="268" text-anchor="middle" font-size="10" fill="#0369a1">x ≥ 1468</text>
+  <rect x="406" y="304" width="96" height="44" rx="5" fill="#0c4a6e" stroke="#38bdf8"/>
+  <text x="454" y="323" text-anchor="middle" font-size="10" fill="#bae6fd">transform: scale(1)</text>
+  <text x="454" y="338" text-anchor="middle" font-size="10" fill="#34d399">独立 GPU 合成层</text>
+
+  <!-- Gap indicator -->
+  <line x1="382" y1="270" x2="394" y2="270" stroke="#059669" stroke-width="2"/>
+  <rect x="56" y="418" width="460" height="102" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="72" y="442" font-size="12" font-weight="700" fill="#166534">合成器结果：完全隔离，互不干扰</text>
+  <text x="72" y="464" font-size="12" fill="#15803d">• 地图滤镜层止步于 x=1448 / y=868，不压底卡、不碰聊天气泡（x≥1468）</text>
+  <text x="72" y="485" font-size="12" fill="#15803d">• 聊天窗自身持有独立合成层，流式打字与旋转图标只在自身层内重绘</text>
+  <text x="72" y="506" font-size="12" fill="#15803d">• damage_rect 仅覆盖右侧聊天局部，永远不会波及中间地图与底部卡片</text>
+
+  <!-- ==================== RIGHT CARD: AFTER (overflow: visible) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="572" y="80" width="524" height="456" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  </g>
+  <rect x="572" y="80" width="524" height="44" rx="12" fill="#fef2f2"/>
+  <rect x="572" y="110" width="524" height="14" fill="#fef2f2"/>
+  <text x="592" y="108" font-size="15" font-weight="700" fill="#991b1b">改动后（踩坑）：overflow: visible + 聊天窗退层</text>
+
+  <!-- Viewport wireframe (Right) -->
+  <rect x="596" y="144" width="476" height="260" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="606" y="162" font-size="11" fill="#64748b">.home 底层背景（bg_city.jpg）</text>
+
+  <!-- Left panel -->
+  <rect x="606" y="172" width="102" height="162" rx="6" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="657" y="256" text-anchor="middle" font-size="11" fill="#475569">左侧图表</text>
+
+  <!-- Top KPI -->
+  <rect x="718" y="172" width="212" height="28" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="824" y="190" text-anchor="middle" font-size="11" fill="#1e40af">顶部 4 张 KPI 卡片</text>
+
+  <!-- Bottom cards (will be overlapped!) -->
+  <rect x="606" y="346" width="324" height="46" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="768" y="382" text-anchor="middle" font-size="11" fill="#334155">底部指标卡片（上半截被压住 → 被动重叠提升）</text>
+
+  <!-- Right AI Chat (demoted!) -->
+  <rect x="942" y="172" width="120" height="220" rx="8" fill="#1e3a5f" fill-opacity="0.9" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1002" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#fef3c7">AI 悬浮助手</text>
+  <text x="1002" y="212" text-anchor="middle" font-size="10" fill="#fde68a">transform: none</text>
+  <rect x="954" y="226" width="96" height="62" rx="6" fill="#ffffff"/>
+  <text x="1002" y="250" text-anchor="middle" font-size="10" fill="#0f172a">气泡 / loading</text>
+  <text x="1002" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">x = 1468..1503</text>
+  <rect x="954" y="304" width="96" height="44" rx="5" fill="#78350f" stroke="#fbbf24"/>
+  <text x="1002" y="323" text-anchor="middle" font-size="10" fill="#fef3c7">失去独立合成层</text>
+  <text x="1002" y="338" text-anchor="middle" font-size="10" fill="#fca5a5">触发 Overlap 耦合</text>
+
+  <!-- Original map wrapper (dashed gray) -->
+  <rect x="718" y="208" width="212" height="126" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- EXPANDED FILTER LAYER! [411..1507, 341..920] overlapping bottom cards AND chat bubble! -->
+  <rect x="692" y="204" width="286" height="164" rx="6" fill="#ef4444" fill-opacity="0.16" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="828" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">双重 drop-shadow 滤镜层越界膨胀！</text>
+  <text x="828" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">[411..1507, 341..920]（四周外扩 ~60px）</text>
+  <text x="828" y="272" text-anchor="middle" font-size="10" fill="#7f1d1d">scale(1.02) + margin-top:22px + 双重高斯模糊</text>
+
+  <!-- Overlap collision callout -->
+  <circle cx="966" cy="256" r="14" fill="#dc2626" fill-opacity="0.25" stroke="#dc2626" stroke-width="2"/>
+  <text x="888" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">碰撞点！x=1468..1507</text>
+  <line x1="946" y1="304" x2="962" y2="272" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <text x="770" y="362" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">压过 y=920（切掉底卡上半截）</text>
+
+  <!-- Summary box (Right) -->
+  <rect x="604" y="418" width="460" height="102" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="620" y="442" font-size="12" font-weight="700" fill="#991b1b">合成器结果：几何重叠 → 脏矩形全链路扩张</text>
+  <text x="620" y="464" font-size="12" fill="#b91c1c">• 滤镜层向左压到 x=411，向下压到 y=920，向右侵入聊天区至 x=1507</text>
+  <text x="620" y="485" font-size="12" fill="#b91c1c">• 哪怕聊天区仅 9×9px 图标旋转，只要落入 x≤1507 就会合并整块滤镜层</text>
+  <text x="620" y="506" font-size="12" fill="#b91c1c">• 最终 damage_rect = [411..1507, 341..920] ∪ 聊天更新区，牵连半个屏幕</text>
+</svg>
