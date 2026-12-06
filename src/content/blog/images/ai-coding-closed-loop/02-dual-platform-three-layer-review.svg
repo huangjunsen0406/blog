@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1130" width="1240" height="1130" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 21px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 13px; fill: #6B7280; }
+      .sec-label { font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .card-title { font-size: 13.5px; font-weight: 700; }
+      .card-body { font-size: 11.5px; fill: #4B5563; }
+      .mini-title { font-size: 11.8px; font-weight: 700; fill: #111827; }
+      .mini-body { font-size: 11px; fill: #6B7280; }
+      .badge-text { font-size: 11px; font-weight: 700; }
+      .pill-text { font-size: 11px; font-weight: 600; }
+      .arrow-label { font-size: 11px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Minimalist White Outer Canvas -->
+  <rect width="1240" height="1130" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1224" height="1114" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="52" y="48" class="title">双平台三层质量门禁与 AI Review 内核架构</text>
+  <text x="52" y="70" class="subtitle">平台无关审查内核 · 隔离执行面与可信控制面分离 · 个人 GitHub 验证与公司 GitLab 平移通吃</text>
+
+  <!-- Legend -->
+  <g transform="translate(768, 34)">
+    <rect x="0" y="0" width="132" height="26" rx="13" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+    <circle cx="15" cy="13" r="4" fill="#4F46E5"/>
+    <text x="26" y="17" class="pill-text" fill="#4338CA">GitHub（个人）</text>
+
+    <rect x="142" y="0" width="132" height="26" rx="13" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+    <circle cx="157" cy="13" r="4" fill="#EA580C"/>
+    <text x="168" y="17" class="pill-text" fill="#C2410C">GitLab（公司）</text>
+
+    <rect x="284" y="0" width="136" height="26" rx="13" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+    <circle cx="299" cy="13" r="4" fill="#0F766E"/>
+    <text x="310" y="17" class="pill-text" fill="#0F766E">平台无关内核</text>
+  </g>
+
+  <!-- ==================== LAYER 0: PRE-MR ==================== -->
+  <rect x="52" y="92" width="1136" height="90" rx="12" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="70" y="115" class="sec-label">前置工程约束（本地开发态 · 快速反馈）</text>
+  <text x="1170" y="115" class="mini-body" text-anchor="end">本地快速兜底，云端 CI 作为可信最终验证环境</text>
+
+  <rect x="70" y="126" width="356" height="44" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="84" y="144" class="mini-title">1. 单一变更意图、小批量 MR</text>
+  <text x="84" y="160" class="mini-body">严控变更体积，超可配置阈值提醒拆分</text>
+
+  <rect x="442" y="126" width="356" height="44" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="456" y="144" class="mini-title">2. Spec 基线与执行进度分离</text>
+  <text x="456" y="160" class="mini-body">编码更新 progress.json，禁止篡改验收基线</text>
+
+  <rect x="814" y="126" width="356" height="44" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="828" y="144" class="mini-title">3. 本地前置验证（f2e-spec-next）</text>
+  <text x="828" y="160" class="mini-body">Lint · 类型 · 单测先过，减少无效 CI 轮次</text>
+
+  <!-- Arrow Pre-MR -> Cloud CI -->
+  <line x1="620" y1="182" x2="620" y2="220" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="620,226 615.5,217 624.5,217" fill="#6B7280"/>
+  <rect x="448" y="191" width="344" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="620" y="205" text-anchor="middle" class="arrow-label" fill="#374151">Push / 创建 PR·MR → 触发云端 CI 质量门禁</text>
+
+  <!-- ==================== CLOUD CI CONTAINER ==================== -->
+  <rect x="52" y="228" width="1136" height="534" rx="14" fill="#FAFAFA" stroke="#D1D5DB" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="72" y="253" class="sec-label">云端 CI/CD 三层质量门禁（逻辑逐层准入 · 物理按 DAG 并行调度）</text>
+
+  <rect x="896" y="236" width="132" height="24" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="962" y="252" text-anchor="middle" class="pill-text" fill="#4338CA">GitHub Actions</text>
+
+  <rect x="1038" y="236" width="132" height="24" rx="6" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="1104" y="252" text-anchor="middle" class="pill-text" fill="#C2410C">GitLab CI Runner</text>
+
+  <!-- ==================== L1 & L2 (Parallel DAG) ==================== -->
+  <!-- L1 -->
+  <rect x="70" y="272" width="534" height="84" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="84" y="283" width="134" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="151" y="298" text-anchor="middle" class="badge-text" fill="#1E293B">L1 · 工程质量门禁</text>
+  <text x="590" y="298" class="mini-body" text-anchor="end">零 Token · 确定性验证</text>
+  <text x="84" y="325" class="card-title" fill="#111827">静态检查 + CI 必要单测与构建</text>
+  <text x="84" y="344" class="card-body">ESLint / Prettier / Typecheck + 关键单测与构建重跑，失败即阻断</text>
+
+  <!-- Parallel symbol between L1 & L2 -->
+  <rect x="608" y="302" width="24" height="22" rx="6" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="620" y="317" text-anchor="middle" class="badge-text" fill="#4B5563">∥</text>
+
+  <!-- L2 -->
+  <rect x="636" y="272" width="534" height="84" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+  <rect x="650" y="283" width="134" height="22" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="717" y="298" text-anchor="middle" class="badge-text" fill="#0F766E">L2 · 安全质量门禁</text>
+  <text x="1156" y="298" class="mini-body" text-anchor="end">Security Report 归一</text>
+  <text x="650" y="325" class="card-title" fill="#0F766E">Security Gate 双模式（企业基建 / Standalone）</text>
+  <text x="650" y="344" class="card-body">企业接 TCA/CodeCC/内部平台 · 个人跑 Gitleaks/Trivy/Semgrep/zizmor</text>
+
+  <!-- Arrow L1 & L2 -> L3 -->
+  <line x1="337" y1="356" x2="337" y2="375" stroke="#6B7280" stroke-width="1.5"/>
+  <line x1="903" y1="356" x2="903" y2="375" stroke="#6B7280" stroke-width="1.5"/>
+  <line x1="337" y1="375" x2="903" y2="375" stroke="#6B7280" stroke-width="1.5"/>
+  <line x1="620" y1="375" x2="620" y2="396" stroke="#4F46E5" stroke-width="1.6"/>
+  <polygon points="620,402 615.5,393 624.5,393" fill="#4F46E5"/>
+  <rect x="444" y="365" width="352" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="620" y="379" text-anchor="middle" class="arrow-label" fill="#4338CA">L1 &amp; L2 必要门禁全部通过 → 启动 L3 AI Review</text>
+
+  <!-- ==================== L3: AI REVIEW KERNEL (WITH TRUST BOUNDARY) ==================== -->
+  <rect x="70" y="404" width="1100" height="342" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.6"/>
+  <path d="M 82 404 H 1158 Q 1170 404 1170 416 V 442 H 70 V 416 Q 70 404 82 404 Z" fill="#F5F3FF"/>
+  <line x1="70" y1="442" x2="1170" y2="442" stroke="#E0E7FF" stroke-width="1"/>
+
+  <rect x="86" y="412" width="136" height="22" rx="6" fill="#4F46E5"/>
+  <text x="154" y="427" text-anchor="middle" class="badge-text" fill="#FFFFFF">L3 · AI Review 内核</text>
+  <text x="234" y="428" class="card-title" fill="#1E1B4B">可信控制面与隔离执行面分离（CLI / Docker 镜像）</text>
+  <text x="1154" y="428" class="pill-text" fill="#4338CA" text-anchor="end">AI 只负责发现问题，不直接裁决合并</text>
+
+  <!-- Col 1: Trusted Control Plane (Input) -->
+  <rect x="86" y="454" width="234" height="278" rx="10" fill="#FAFAFA" stroke="#10B981" stroke-width="1.3"/>
+  <text x="100" y="476" class="card-title" fill="#065F46">① 可信控制面 · 输入</text>
+  <text x="100" y="492" class="mini-body">受保护配置 · 与 MR 分支隔离</text>
+
+  <rect x="98" y="504" width="210" height="46" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="110" y="522" class="mini-title">Approved Spec 基线</text>
+  <text x="110" y="538" class="mini-body">含验收标准 AC 与版本 Hash</text>
+
+  <rect x="98" y="558" width="210" height="46" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="110" y="576" class="mini-title">受保护 Prompt 与规则</text>
+  <text x="110" y="592" class="mini-body">禁止读取待审分支的 CI/规则</text>
+
+  <rect x="98" y="612" width="210" height="46" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="110" y="630" class="mini-title">Diff Hunk 合法行索引</text>
+  <text x="110" y="646" class="mini-body">记录 Head SHA 与变更行区间</text>
+
+  <rect x="98" y="666" width="210" height="46" rx="7" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="110" y="684" class="mini-title">MR 变更风险分级</text>
+  <text x="110" y="700" class="mini-body">标记普通 / 业务 / 高危安全</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="320" y1="593" x2="342" y2="593" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="348,593 339,588.5 339,597.5" fill="#6B7280"/>
+
+  <!-- Col 2: Isolated Execution Plane (Untrusted MR Sandbox) -->
+  <rect x="350" y="454" width="494" height="278" rx="10" fill="#FFFDF9" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="364" y="476" class="card-title" fill="#B45309">② 隔离执行面（不可信 MR 沙箱 · OpenCode / Pi）</text>
+  <text x="364" y="492" class="mini-body">只读挂载 · 禁止任意 Shell · 子 Agent 独立权限 · 无 Git 写入凭证</text>
+
+  <!-- Subagent 1 -->
+  <rect x="364" y="504" width="148" height="110" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="438" y="525" text-anchor="middle" class="mini-title" fill="#4338CA">需求 Agent</text>
+  <text x="438" y="542" text-anchor="middle" class="mini-body">Requirement</text>
+  <line x1="376" y1="552" x2="500" y2="552" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="438" y="572" text-anchor="middle" class="card-body">需求遗漏与偏差</text>
+  <text x="438" y="592" text-anchor="middle" class="card-body">逐条核对验收 AC</text>
+
+  <!-- Subagent 2 -->
+  <rect x="523" y="504" width="148" height="110" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="597" y="525" text-anchor="middle" class="mini-title" fill="#0F766E">逻辑 Agent</text>
+  <text x="597" y="542" text-anchor="middle" class="mini-body">Correctness</text>
+  <line x1="535" y1="552" x2="659" y2="552" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="597" y="572" text-anchor="middle" class="card-body">状态机与异步竞态</text>
+  <text x="597" y="592" text-anchor="middle" class="card-body">异常路径与边界</text>
+
+  <!-- Subagent 3 -->
+  <rect x="682" y="504" width="148" height="110" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="756" y="525" text-anchor="middle" class="mini-title" fill="#B45309">架构 Agent</text>
+  <text x="756" y="542" text-anchor="middle" class="mini-body">Engineering</text>
+  <line x1="694" y1="552" x2="818" y2="552" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="756" y="572" text-anchor="middle" class="card-body">模块边界与性能</text>
+  <text x="756" y="592" text-anchor="middle" class="card-body">设计一致与红线</text>
+
+  <!-- Connectors to Model Gateways -->
+  <line x1="478" y1="614" x2="478" y2="650" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <polygon points="478,655 474,648 482,648" fill="#6B7280"/>
+  <line x1="716" y1="614" x2="716" y2="650" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <polygon points="716,655 712,648 720,648" fill="#6B7280"/>
+
+  <!-- Model Gateways -->
+  <rect x="364" y="656" width="228" height="62" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="478" y="680" text-anchor="middle" class="mini-title" fill="#4338CA">外网模型 API（GitHub）</text>
+  <text x="478" y="700" text-anchor="middle" class="mini-body">Claude / OpenAI / Gemini</text>
+
+  <rect x="602" y="656" width="228" height="62" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="716" y="680" text-anchor="middle" class="mini-title" fill="#C2410C">内网 LLM 网关（GitLab）</text>
+  <text x="716" y="700" text-anchor="middle" class="mini-body">OpenAI 兼容 · 防代码出境</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="844" y1="593" x2="866" y2="593" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="872,593 863,588.5 863,597.5" fill="#6B7280"/>
+
+  <!-- Col 3: Aggregator & Validator -->
+  <rect x="874" y="454" width="280" height="278" rx="10" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="888" y="476" class="card-title" fill="#111827">③ 汇总与证据校验</text>
+  <text x="888" y="492" class="mini-body">输出 review-result.json（findings）</text>
+
+  <rect x="886" y="506" width="256" height="62" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="900" y="528" class="mini-title">Schema / 证据 / SHA 校验</text>
+  <text x="900" y="548" class="mini-body">校验 specRefs、evidence 与 Head SHA</text>
+
+  <rect x="886" y="580" width="256" height="62" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="900" y="602" class="mini-title">Finding 去重与指纹标识</text>
+  <text x="900" y="622" class="mini-body">MR + Head SHA + Fingerprint 防重复</text>
+
+  <rect x="886" y="654" width="256" height="62" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="900" y="676" class="mini-title">Diff Hunk 行号校验与降级</text>
+  <text x="900" y="696" class="mini-body">命中走 Inline，越界归入总览防 422</text>
+
+  <!-- Arrow CI -> Policy Gate -->
+  <line x1="620" y1="762" x2="620" y2="788" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="620,794 615.5,785 624.5,785" fill="#6B7280"/>
+
+  <!-- ==================== POLICY GATE (4 STATES) ==================== -->
+  <rect x="52" y="796" width="1136" height="90" rx="12" fill="#FAFAFA" stroke="#D1D5DB" stroke-width="1.3"/>
+  <text x="70" y="819" class="sec-label">Policy Gate（可信策略引擎 · 四态裁决与按风险分级降级）</text>
+  <text x="1170" y="819" class="mini-body" text-anchor="end">依据严重度、证据完整性与变更风险裁决，不直接采信模型自报置信度</text>
+
+  <rect x="70" y="831" width="246" height="44" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="193" y="849" text-anchor="middle" class="mini-title" fill="#0F766E">PASS</text>
+  <text x="193" y="866" text-anchor="middle" class="mini-body">无阻断问题 → 进人工合并审批</text>
+
+  <rect x="328" y="831" width="246" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="451" y="849" text-anchor="middle" class="mini-title" fill="#B45309">WARN</text>
+  <text x="451" y="866" text-anchor="middle" class="mini-body">非阻断建议 → 保留评论人判断</text>
+
+  <rect x="586" y="831" width="268" height="44" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="720" y="849" text-anchor="middle" class="mini-title" fill="#B91C1C">BLOCK</text>
+  <text x="720" y="866" text-anchor="middle" class="mini-body">证据充分高风险缺陷 → 禁止合并</text>
+
+  <rect x="866" y="831" width="304" height="44" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="1018" y="849" text-anchor="middle" class="mini-title" fill="#4338CA">DEGRADED / ERROR</text>
+  <text x="1018" y="866" text-anchor="middle" class="mini-body">非核心告警放行 / 业务转人工 / 高危 FAIL_CLOSED</text>
+
+  <!-- Branch Arrows: Policy Gate -> Fail / Pass -->
+  <line x1="330" y1="886" x2="330" y2="918" stroke="#DC2626" stroke-width="1.8"/>
+  <polygon points="330,924 325.5,915 334.5,915" fill="#DC2626"/>
+  <rect x="262" y="892" width="136" height="18" rx="9" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="330" y="905" text-anchor="middle" class="arrow-label" fill="#B91C1C">BLOCK / FAIL_CLOSED</text>
+
+  <line x1="910" y1="886" x2="910" y2="918" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="910,924 905.5,915 914.5,915" fill="#0F766E"/>
+  <rect x="842" y="892" width="136" height="18" rx="9" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="910" y="905" text-anchor="middle" class="arrow-label" fill="#0F766E">PASS / WARN 放行</text>
+
+  <!-- ==================== DUAL OUTCOMES ==================== -->
+  <!-- Left: Trusted Adapter Feedback & Fix -->
+  <rect x="52" y="926" width="556" height="114" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.4"/>
+  <text x="70" y="949" class="card-title" fill="#B91C1C">阻断合并 · Trusted Platform Adapter 受控回写</text>
+  <line x1="70" y1="958" x2="590" y2="958" stroke="#FEE2E2" stroke-width="1"/>
+  <text x="70" y="978" class="card-body">• 幂等总览 Comment：带隐藏锚点原地更新，避免过期评论覆盖新结果</text>
+  <text x="70" y="1000" class="card-body">• 行级批注：GitHub Reviews API / GitLab Discussions API（三 SHA）</text>
+  <text x="70" y="1022" class="card-body">• Review 与 Fix 分权：可选独立 Fix Agent（/fix 限 2 轮），修完重跑 L1~L3</text>
+
+  <!-- Right: Native Queue Merge -->
+  <rect x="632" y="926" width="556" height="114" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="650" y="949" class="card-title" fill="#0F766E">门禁通过 · 人工审批后走平台原生队列合入</text>
+  <line x1="650" y1="958" x2="1170" y2="958" stroke="#CCFBF1" stroke-width="1"/>
+
+  <rect x="650" y="968" width="252" height="58" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="662" y="986" class="mini-title" fill="#4338CA">GitHub（GITHUB_TOKEN）</text>
+  <text x="662" y="1002" class="mini-body">Merge Queue（配置 merge_group 事件）</text>
+  <text x="662" y="1018" class="mini-body">或 gh pr merge --auto --rebase</text>
+
+  <rect x="918" y="968" width="252" height="58" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="930" y="986" class="mini-title" fill="#C2410C">GitLab（独立 Bot PAT）</text>
+  <text x="930" y="1002" class="mini-body">Premium/Ultimate：Merge Trains</text>
+  <text x="930" y="1018" class="mini-body">通用：Auto-merge + Fast-forward</text>
+
+  <!-- Left Return Loop: Fail -> L1 -->
+  <line x1="52" y1="983" x2="26" y2="983" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="26" y1="983" x2="26" y2="314" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="26" y1="314" x2="62" y2="314" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="69,314 60,309.5 60,318.5" fill="#DC2626"/>
+  <rect x="14" y="562" width="24" height="176" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="26" y="584" text-anchor="middle" class="arrow-label" fill="#B91C1C">
+    <tspan x="26" dy="0">修</tspan>
+    <tspan x="26" dy="16">复</tspan>
+    <tspan x="26" dy="16">后</tspan>
+    <tspan x="26" dy="16">重</tspan>
+    <tspan x="26" dy="16">跑</tspan>
+    <tspan x="26" dy="16">三</tspan>
+    <tspan x="26" dy="16">层</tspan>
+    <tspan x="26" dy="16">门</tspan>
+    <tspan x="26" dy="16">禁</tspan>
+  </text>
+
+  <!-- Connectors to Metrics & Eval Base -->
+  <line x1="330" y1="1040" x2="330" y2="1058" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polygon points="330,1063 326,1056 334,1056" fill="#6B7280"/>
+  <line x1="910" y1="1040" x2="910" y2="1058" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <polygon points="910,1063 906,1056 914,1056" fill="#6B7280"/>
+
+  <!-- ==================== METRICS & EVAL BASE ==================== -->
+  <rect x="52" y="1064" width="1136" height="42" rx="10" fill="#FAFAFA" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="620" y="1090" text-anchor="middle" class="card-body" fill="#374151">度量与 Eval 底座：持续追踪 Precision / Recall / Blocker 误报率 / 接受率 / Token 与耗时 → 经归因验证后反哺规则库与评估样本集</text>
+</svg>

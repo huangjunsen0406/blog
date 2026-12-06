@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1072" width="1440" height="1072" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 13px; fill: #6B7280; }
+      .sec-label { font-size: 13px; font-weight: 700; fill: #1F2937; }
+      .card-title { font-size: 14px; font-weight: 700; }
+      .card-body { font-size: 11.5px; fill: #4B5563; }
+      .mini-title { font-size: 11.8px; font-weight: 700; fill: #111827; }
+      .mini-body { font-size: 11px; fill: #6B7280; }
+      .badge-text { font-size: 11px; font-weight: 700; }
+      .pill-text { font-size: 11px; font-weight: 600; }
+      .arrow-label { font-size: 11px; font-weight: 600; }
+      .legend-text { font-size: 11.5px; fill: #4B5563; }
+    </style>
+  </defs>
+
+  <!-- Minimalist White Outer Canvas -->
+  <rect width="1440" height="1072" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1424" height="1056" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- ================= HEADER ================= -->
+  <text x="720" y="46" text-anchor="middle" class="title">AI 写代码全链路闭环架构：7 个阶段 · 3 道人工审批 · 2 个反馈闭环</text>
+  <text x="720" y="69" text-anchor="middle" class="subtitle">Spec 版本基线定标 · 确定性质量门禁 · 隔离执行 AI Review · 不可变制品灰度发布与预授权分级止血</text>
+
+  <!-- Legend Bar -->
+  <g transform="translate(230, 82)">
+    <rect x="0" y="0" width="980" height="28" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1"/>
+    <rect x="18" y="8" width="12" height="12" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+    <text x="36" y="18" class="legend-text">自动化执行环节</text>
+
+    <rect x="148" y="8" width="12" height="12" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="166" y="18" class="legend-text">人工审批卡点</text>
+
+    <rect x="266" y="8" width="12" height="12" rx="3" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+    <text x="284" y="18" class="legend-text">AI 语义审查</text>
+
+    <rect x="378" y="8" width="12" height="12" rx="3" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.2"/>
+    <text x="396" y="18" class="legend-text">安全与观测治理</text>
+
+    <line x1="510" y1="14" x2="538" y2="14" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="544" y="18" class="legend-text">Spec 基线注入</text>
+
+    <line x1="646" y1="14" x2="674" y2="14" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="680" y="18" class="legend-text">分级止血 / 故障回流</text>
+
+    <line x1="818" y1="14" x2="846" y2="14" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="852" y="18" class="legend-text">验证后知识演进</text>
+  </g>
+
+  <!-- ================= STAGE 1: 需求接入与 Spec 方案基线 (01 ~ 02 + Gate 1) ================= -->
+  <g id="stage-1">
+    <rect x="68" y="124" width="1304" height="194" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+    <text x="88" y="148" class="sec-label">阶段一 · 需求接入与 Spec 方案基线（先定验收标尺，编码与 Review 共享同一套语义）</text>
+
+    <!-- 01 需求接入与质检 -->
+    <g transform="translate(88, 162)">
+      <rect width="346" height="120" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+      <rect x="12" y="12" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#374151">01</text>
+      <text x="46" y="26" class="card-title" fill="#111827">需求接入与质检</text>
+      <line x1="12" y1="40" x2="334" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+      <text x="14" y="59" class="card-body">• 拉取需求单、仓库上下文与领域知识库</text>
+      <text x="14" y="79" class="card-body">• 质检 Skill 比对既有业务规则与边界条件</text>
+      <text x="14" y="99" class="card-body">• 需求有歧义即挂起，待产品澄清后自动续跑</text>
+    </g>
+
+    <!-- Arrow 01 -> 02 -->
+    <line x1="434" y1="222" x2="466" y2="222" stroke="#6B7280" stroke-width="1.6"/>
+    <polygon points="472,222 463,217.5 463,226.5" fill="#6B7280"/>
+
+    <!-- 02 Spec 方案设计 -->
+    <g transform="translate(474, 162)">
+      <rect width="398" height="120" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <rect x="12" y="12" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+      <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#4338CA">02</text>
+      <text x="46" y="26" class="card-title" fill="#1E1B4B">Spec 方案设计（版本化基线）</text>
+      <line x1="12" y1="40" x2="386" y2="40" stroke="#EEF2FF" stroke-width="1"/>
+      <text x="14" y="59" class="card-body">• 产出 design.md（含验收标准 AC）与 task.md 任务定义</text>
+      <text x="14" y="79" class="card-body">• 建立 REQ → AC → TASK → TEST → REVIEW 追踪链</text>
+      <text x="14" y="99" class="card-body">• 执行进度独立存 progress.json，防止编码改动验收基线</text>
+    </g>
+
+    <!-- Arrow 02 -> Gate 1 -->
+    <line x1="872" y1="222" x2="904" y2="222" stroke="#6B7280" stroke-width="1.6"/>
+    <polygon points="910,222 901,217.5 901,226.5" fill="#6B7280"/>
+
+    <!-- Human Gate 1 -->
+    <g transform="translate(912, 158)">
+      <rect width="440" height="128" rx="10" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.6"/>
+      <rect x="12" y="12" width="76" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+      <text x="50" y="26" text-anchor="middle" class="badge-text" fill="#92400E">人工卡点 1</text>
+      <text x="96" y="26" class="card-title" fill="#92400E">方案审批（人机共驾）</text>
+      <line x1="12" y1="40" x2="428" y2="40" stroke="#FEF3C7" stroke-width="1"/>
+      <text x="14" y="59" class="card-body">• 按风险轻/中/重介入微调，或驳回升版本迭代（v1 → v3）</text>
+      <text x="14" y="79" class="card-body">• 放行后冻结为 Approved Spec Baseline（Version / Hash）</text>
+      <text x="14" y="99" class="card-body">• 中途如需改 Spec，必须升版本重新审批，旧 Review 失效</text>
+      <rect x="14" y="106" width="290" height="16" rx="8" fill="#FEF3C7"/>
+      <text x="159" y="118" text-anchor="middle" class="pill-text" fill="#92400E">编码 Agent 仅可更新进度，不得篡改验收标准</text>
+    </g>
+
+    <!-- Reject Loop: Gate 1 -> 02 -->
+    <line x1="1040" y1="286" x2="1040" y2="306" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <line x1="1040" y1="306" x2="673" y2="306" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <line x1="673" y1="306" x2="673" y2="289" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <polygon points="673,283 668.5,291 677.5,291" fill="#EA580C"/>
+    <rect x="780" y="296" width="152" height="18" rx="9" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+    <text x="856" y="309" text-anchor="middle" class="arrow-label" fill="#C2410C">驳回迭代 · 升版本重审</text>
+  </g>
+
+  <!-- ================= CORRIDOR 1 -> 2 ================= -->
+  <line x1="976" y1="286" x2="976" y2="344" stroke="#6B7280" stroke-width="1.8"/>
+  <line x1="976" y1="344" x2="253" y2="344" stroke="#6B7280" stroke-width="1.8"/>
+  <line x1="253" y1="344" x2="253" y2="360" stroke="#6B7280" stroke-width="1.8"/>
+  <polygon points="253,366 248.5,357 257.5,357" fill="#6B7280"/>
+  <rect x="526" y="334" width="176" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="614" y="348" text-anchor="middle" class="arrow-label" fill="#374151">方案放行 · 进入编码与验证</text>
+
+  <!-- ================= STAGE 2: 本地编码验证 (03) + 云端三层质量门禁 (04) ================= -->
+  <!-- Left Panel: 03 本地编码与验证 -->
+  <g id="stage-2-left">
+    <rect x="68" y="366" width="370" height="292" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+    <rect x="86" y="380" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="99" y="394" text-anchor="middle" class="badge-text" fill="#374151">03</text>
+    <text x="120" y="394" class="sec-label">本地编码与快速验证</text>
+
+    <!-- Coding Card -->
+    <g transform="translate(86, 412)">
+      <rect width="334" height="106" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+      <text x="14" y="23" class="card-title" fill="#111827">Spec 驱动编码（小批量 MR）</text>
+      <line x1="12" y1="32" x2="322" y2="32" stroke="#F3F4F6" stroke-width="1"/>
+      <text x="14" y="51" class="card-body">• 单一变更意图、小批量 MR（超阈值提醒拆分）</text>
+      <text x="14" y="71" class="card-body">• 结合全栈 Skill 编写实现与回归用例，更新进度</text>
+      <text x="14" y="91" class="card-body">• 复杂边界或卡壳场景随时切换「人工接管」</text>
+    </g>
+
+    <line x1="253" y1="518" x2="253" y2="534" stroke="#6B7280" stroke-width="1.5"/>
+    <polygon points="253,540 248.5,532 257.5,532" fill="#6B7280"/>
+
+    <!-- Local Verification Card -->
+    <g transform="translate(86, 541)">
+      <rect width="334" height="102" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+      <text x="14" y="23" class="card-title" fill="#111827">本地前置验证（f2e-spec-next）</text>
+      <line x1="12" y1="32" x2="322" y2="32" stroke="#F3F4F6" stroke-width="1"/>
+      <text x="14" y="51" class="card-body">• f2elint + f2etest 一键跑通 Lint / 类型 / 单测</text>
+      <text x="14" y="70" class="card-body">• 按业务风险配置组件测、E2E 与 UI 自动化巡检</text>
+      <text x="14" y="89" class="mini-body">本地做快速反馈，云端 CI 作为可信最终验证环境</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: 04 云端三层质量门禁 -->
+  <g id="stage-2-right">
+    <rect x="520" y="366" width="852" height="292" rx="14" fill="#FAFAFA" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <rect x="538" y="380" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="551" y="394" text-anchor="middle" class="badge-text" fill="#4338CA">04</text>
+    <text x="572" y="394" class="sec-label">云端三层质量门禁（逻辑逐层准入 · 物理按 DAG 并行调度）</text>
+
+    <!-- L1 Engineering Gate -->
+    <g transform="translate(538, 412)">
+      <rect width="800" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+      <rect x="12" y="18" width="128" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="76" y="35" text-anchor="middle" class="badge-text" fill="#1E293B">L1 · 工程质量门禁</text>
+      <text x="154" y="27" class="card-title" fill="#111827">静态检查 + CI 必要单测与构建</text>
+      <text x="154" y="47" class="card-body">ESLint / Prettier / Typecheck + 关键单测与构建重跑 · 确定性验证，失败即阻断</text>
+      <rect x="692" y="19" width="96" height="24" rx="12" fill="#F3F4F6"/>
+      <text x="740" y="35" text-anchor="middle" class="pill-text" fill="#374151">确定性优先</text>
+    </g>
+
+    <line x1="938" y1="474" x2="938" y2="484" stroke="#6B7280" stroke-width="1.5"/>
+    <polygon points="938,490 933.5,482 942.5,482" fill="#6B7280"/>
+
+    <!-- L2 Security Gate -->
+    <g transform="translate(538, 491)">
+      <rect width="800" height="64" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+      <rect x="12" y="19" width="128" height="26" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+      <text x="76" y="36" text-anchor="middle" class="badge-text" fill="#0F766E">L2 · 安全质量门禁</text>
+      <text x="154" y="28" class="card-title" fill="#0F766E">Security Gate 双模式（企业 DevSecOps 基建 / Standalone 开源）</text>
+      <text x="154" y="48" class="card-body">企业接 TCA/CodeCC/内部平台，个人跑 Gitleaks/Trivy/Semgrep/zizmor · 归一 Security Report</text>
+      <rect x="692" y="20" width="96" height="24" rx="12" fill="#F0FDFA"/>
+      <text x="740" y="36" text-anchor="middle" class="pill-text" fill="#0F766E">统一安全红线</text>
+    </g>
+
+    <line x1="938" y1="555" x2="938" y2="565" stroke="#6B7280" stroke-width="1.5"/>
+    <polygon points="938,571 933.5,563 942.5,563" fill="#6B7280"/>
+
+    <!-- L3 AI Review -->
+    <g transform="translate(538, 572)">
+      <rect width="800" height="72" rx="10" fill="#FDFCFF" stroke="#A5B4FC" stroke-width="1.6"/>
+      <rect x="12" y="12" width="128" height="24" rx="6" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+      <text x="76" y="28" text-anchor="middle" class="badge-text" fill="#4338CA">L3 · AI Review</text>
+      <rect x="12" y="42" width="128" height="18" rx="9" fill="#F5F3FF"/>
+      <text x="76" y="55" text-anchor="middle" class="pill-text" fill="#6D28D9">CR 中 AI 主导层</text>
+      <text x="154" y="26" class="card-title" fill="#312E81">语义 &amp; 逻辑审查（隔离执行面 · 多 Subagent 并发）</text>
+      <text x="154" y="45" class="card-body">• 对照 Approved Spec Baseline 查需求、竞态、边界与设计一致性（最小权限，无 Git 写凭证）</text>
+      <text x="154" y="63" class="card-body">• AI 只出带证据 findings，由 Policy Gate 裁决四态（PASS / WARN / BLOCK / DEGRADED）</text>
+    </g>
+  </g>
+
+  <!-- Between Left & Right Stage 2 -->
+  <line x1="438" y1="592" x2="512" y2="592" stroke="#6B7280" stroke-width="1.8"/>
+  <polygon points="519,592 510,587.5 510,596.5" fill="#6B7280"/>
+  <rect x="448" y="566" width="60" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="478" y="580" text-anchor="middle" class="arrow-label" fill="#374151">提 MR</text>
+
+  <line x1="520" y1="456" x2="446" y2="456" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="439,456 448,451.5 448,460.5" fill="#EA580C"/>
+  <rect x="442" y="430" width="72" height="20" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="478" y="444" text-anchor="middle" class="arrow-label" fill="#C2410C">BLOCK 打回</text>
+
+  <!-- Spec Injection Arrow: Gate 1 -> L3 -->
+  <line x1="1312" y1="286" x2="1312" y2="344" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1312" y1="344" x2="1355" y2="344" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1355" y1="344" x2="1355" y2="608" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1355" y1="608" x2="1345" y2="608" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="1339,608 1348,603.5 1348,612.5" fill="#6366F1"/>
+  <rect x="1084" y="334" width="246" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="1207" y="348" text-anchor="middle" class="arrow-label" fill="#4338CA">Approved Spec Baseline (Version / Hash)</text>
+
+  <!-- ================= CORRIDOR 2 -> 3 ================= -->
+  <line x1="938" y1="658" x2="938" y2="678" stroke="#6B7280" stroke-width="1.8"/>
+  <line x1="938" y1="678" x2="262" y2="678" stroke="#6B7280" stroke-width="1.8"/>
+  <line x1="262" y1="678" x2="262" y2="692" stroke="#6B7280" stroke-width="1.8"/>
+  <polygon points="262,698 257.5,689 266.5,689" fill="#6B7280"/>
+  <rect x="518" y="668" width="244" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="640" y="682" text-anchor="middle" class="arrow-label" fill="#374151">门禁通过 · 汇总测试 + Review Report</text>
+
+  <!-- ================= STAGE 3: 合并制品 (05) + 灰度发布 (06) + 线上观测治理 (07) ================= -->
+  <g id="stage-3">
+    <rect x="68" y="698" width="1304" height="222" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+    <text x="88" y="720" class="sec-label">阶段三 · 合并审批、不可变制品灰度发布与线上观测自愈（人审批变更，系统执行预授权分级止血）</text>
+
+    <!-- 05 合并审批与制品管理 -->
+    <g transform="translate(88, 732)">
+      <rect width="368" height="150" rx="10" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.5"/>
+      <rect x="12" y="12" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+      <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#92400E">05</text>
+      <text x="46" y="26" class="card-title" fill="#92400E">合并与不可变制品</text>
+      <rect x="278" y="12" width="78" height="20" rx="5" fill="#FEF3C7"/>
+      <text x="317" y="26" text-anchor="middle" class="badge-text" fill="#92400E">人工卡点 2</text>
+      <line x1="12" y1="40" x2="356" y2="40" stroke="#FEF3C7" stroke-width="1"/>
+      <text x="14" y="60" class="card-body">• 审阅汇总 Report 与核心业务链路，确认放行</text>
+      <text x="14" y="81" class="card-body">• 原生队列合入：Merge Queue / Auto-merge</text>
+      <text x="14" y="102" class="card-body">• Build Once：不可变制品 + Release Manifest</text>
+      <text x="14" y="123" class="card-body">• .map 上传内部监控后从公开发布包移除再校验</text>
+    </g>
+
+    <!-- Arrow 05 -> 06 -->
+    <line x1="456" y1="807" x2="486" y2="807" stroke="#6B7280" stroke-width="1.8"/>
+    <polygon points="492,807 483,802.5 483,811.5" fill="#6B7280"/>
+
+    <!-- 06 灰度发布 -->
+    <g transform="translate(494, 732)">
+      <rect width="384" height="150" rx="10" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.5"/>
+      <rect x="12" y="12" width="26" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+      <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#92400E">06</text>
+      <text x="46" y="26" class="card-title" fill="#92400E">渐进式灰度发布（CD）</text>
+      <rect x="294" y="12" width="78" height="20" rx="5" fill="#FEF3C7"/>
+      <text x="333" y="26" text-anchor="middle" class="badge-text" fill="#92400E">人工卡点 3</text>
+      <line x1="12" y1="40" x2="372" y2="40" stroke="#FEF3C7" stroke-width="1"/>
+      <text x="14" y="60" class="card-body">• AI 到审批为止，由人确认执行生产发布与变更单</text>
+      <text x="14" y="81" class="card-body">• 同一份制品晋升：Staging → Canary → Production</text>
+      <text x="14" y="102" class="card-body">• 按流量与 SLO 放量（示例：白名单→5%→20%→100%）</text>
+      <text x="14" y="123" class="card-body">• Feature Flag 解耦发布与生效，每次放量先做指标判定</text>
+    </g>
+
+    <!-- Arrow 06 -> 07 -->
+    <line x1="878" y1="807" x2="908" y2="807" stroke="#6B7280" stroke-width="1.8"/>
+    <polygon points="914,807 905,802.5 905,811.5" fill="#6B7280"/>
+
+    <!-- 07 线上观测与持续治理 -->
+    <g transform="translate(916, 732)">
+      <rect width="436" height="150" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+      <rect x="12" y="12" width="26" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+      <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#0F766E">07</text>
+      <text x="46" y="26" class="card-title" fill="#0F766E">线上观测与分级止血</text>
+      <rect x="298" y="12" width="126" height="20" rx="10" fill="#F0FDFA"/>
+      <text x="361" y="26" text-anchor="middle" class="pill-text" fill="#0F766E">重点窗口(72h)+持续</text>
+      <line x1="12" y1="40" x2="424" y2="40" stroke="#CCFBF1" stroke-width="1"/>
+      <text x="14" y="60" class="card-body">• RUM 观测：稳定性（反解源码）/ Web Vitals / 业务漏斗</text>
+      <text x="14" y="81" class="card-body">• Release 版本关联 + 灰度对照分析，异常先暂停放量</text>
+      <text x="14" y="102" class="card-body">• 确认风险后执行预授权三级止血（人批发布，系统止血）</text>
+      <text x="14" y="123" class="mini-body">  ① Feature Flag 关闭 → ② Release Manifest 回滚 → ③ 静态兜底</text>
+    </g>
+
+    <!-- Auto-Mitigation Feedback Loop: 07 -> 06 -->
+    <line x1="1064" y1="882" x2="1064" y2="904" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <line x1="1064" y1="904" x2="686" y2="904" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <line x1="686" y1="904" x2="686" y2="889" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <polygon points="686,882 681.5,891 690.5,891" fill="#DC2626"/>
+    <rect x="748" y="894" width="256" height="20" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="876" y="908" text-anchor="middle" class="arrow-label" fill="#B91C1C">触发红线 · 自动暂停放量与预授权分级止血</text>
+  </g>
+
+  <!-- ================= STAGE 4: AI 工程基建底座 (6 大资产含 Eval) ================= -->
+  <g id="foundation" transform="translate(68, 962)">
+    <rect width="1304" height="84" rx="14" fill="#FAFAFA" stroke="#D1D5DB" stroke-width="1.3"/>
+    <text x="652" y="25" text-anchor="middle" class="card-title" fill="#111827">可持续演进的 AI 工程基建底座（经归因、验证与审批后入库，避免错误经验污染资产）</text>
+
+    <g transform="translate(18, 38)">
+      <rect x="0" y="0" width="201" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="100" y="15" text-anchor="middle" class="mini-title">Knowledge Base</text>
+      <text x="100" y="29" text-anchor="middle" class="mini-body">领域知识与业务规则</text>
+
+      <rect x="213" y="0" width="201" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="313" y="15" text-anchor="middle" class="mini-title">Rule Registry</text>
+      <text x="313" y="29" text-anchor="middle" class="mini-body">Lint / SAST / 安全策略</text>
+
+      <rect x="426" y="0" width="201" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="526" y="15" text-anchor="middle" class="mini-title">Test Assets</text>
+      <text x="526" y="29" text-anchor="middle" class="mini-body">回归用例与历史缺陷</text>
+
+      <rect x="639" y="0" width="201" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="739" y="15" text-anchor="middle" class="mini-title">Agent Assets</text>
+      <text x="739" y="29" text-anchor="middle" class="mini-body">Prompts / Skills / MCP</text>
+
+      <rect x="852" y="0" width="201" height="34" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+      <text x="952" y="15" text-anchor="middle" class="mini-title" fill="#0F766E">Eval Dataset</text>
+      <text x="952" y="29" text-anchor="middle" class="mini-body">AI Review 正负评估样本</text>
+
+      <rect x="1065" y="0" width="203" height="34" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="1166" y="15" text-anchor="middle" class="mini-title">Policy Center</text>
+      <text x="1166" y="29" text-anchor="middle" class="mini-body">审批、降级与发布策略</text>
+    </g>
+  </g>
+
+  <!-- ================= TWO FEEDBACK LOOPS ================= -->
+  <!-- Loop 2: 07 -> Foundation (工程知识演进闭环) -->
+  <line x1="1216" y1="882" x2="1216" y2="955" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="1216,961 1211.5,952 1220.5,952" fill="#0F766E"/>
+  <rect x="1086" y="932" width="260" height="20" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="1216" y="946" text-anchor="middle" class="arrow-label" fill="#0F766E">闭环 ②：复盘归因 → 验证审批 → 规则与样本入库</text>
+
+  <!-- Loop 1: Right Margin 07 -> Stage 1 (线上故障修复闭环) -->
+  <line x1="1352" y1="807" x2="1404" y2="807" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1404" y1="807" x2="1404" y2="222" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="1404" y1="222" x2="1379" y2="222" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="1372,222 1381,217.5 1381,226.5" fill="#DC2626"/>
+  <rect x="1392" y="396" width="24" height="248" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="1404" y="418" text-anchor="middle" class="arrow-label" fill="#B91C1C">
+    <tspan x="1404" dy="0">闭</tspan>
+    <tspan x="1404" dy="16">环</tspan>
+    <tspan x="1404" dy="16">①</tspan>
+    <tspan x="1404" dy="16">：</tspan>
+    <tspan x="1404" dy="16">止</tspan>
+    <tspan x="1404" dy="16">血</tspan>
+    <tspan x="1404" dy="16">后</tspan>
+    <tspan x="1404" dy="16">故</tspan>
+    <tspan x="1404" dy="16">障</tspan>
+    <tspan x="1404" dy="16">回</tspan>
+    <tspan x="1404" dy="16">流</tspan>
+    <tspan x="1404" dy="16">修</tspan>
+    <tspan x="1404" dy="16">复</tspan>
+    <tspan x="1404" dy="16">重</tspan>
+    <tspan x="1404" dy="16">发</tspan>
+  </text>
+
+  <!-- Left Margin: Foundation -> Stage 1, 2, 3 -->
+  <line x1="68" y1="1004" x2="36" y2="1004" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <line x1="36" y1="1004" x2="36" y2="222" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <line x1="36" y1="222" x2="61" y2="222" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="68,222 59,217.5 59,226.5" fill="#0F766E"/>
+  <line x1="36" y1="512" x2="61" y2="512" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="68,512 59,507.5 59,516.5" fill="#0F766E"/>
+  <line x1="36" y1="807" x2="61" y2="807" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="68,807 59,802.5 59,811.5" fill="#0F766E"/>
+  <rect x="24" y="576" width="24" height="190" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="36" y="600" text-anchor="middle" class="arrow-label" fill="#0F766E">
+    <tspan x="36" dy="0">工</tspan>
+    <tspan x="36" dy="16">程</tspan>
+    <tspan x="36" dy="16">底</tspan>
+    <tspan x="36" dy="16">座</tspan>
+    <tspan x="36" dy="16">全</tspan>
+    <tspan x="36" dy="16">流</tspan>
+    <tspan x="36" dy="16">程</tspan>
+    <tspan x="36" dy="16">持</tspan>
+    <tspan x="36" dy="16">续</tspan>
+    <tspan x="36" dy="16">赋</tspan>
+    <tspan x="36" dy="16">能</tspan>
+  </text>
+</svg>
