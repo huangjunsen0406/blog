@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1440 1216" width="1440" height="1216"
+     font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+     role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Inksail 全栈系统架构图</title>
+  <desc id="diagram-desc">Inksail AI 小说创作平台全栈架构图：pnpm Monorepo 编排 Nuxt 4 创作者工作台、Soybean Admin 运营后台与 NestJS 12 模块化后端；灵感 13 步建书在 HTTP 进程内基于 PostgreSQL 状态机调度，长篇章节生成经 Redis BullMQ 由独立单实例 Worker 消费；两端复用统一的 AI 渠道路由与计费内核。</desc>
+
+  <defs>
+    <style>
+      .title       { font-size: 22px;   font-weight: 700; fill: #111827; }
+      .subtitle    { font-size: 13px;   fill: #6B7280; }
+      .sec-label   { font-size: 13.5px; font-weight: 700; fill: #1F2937; }
+      .card-title  { font-size: 13.5px; font-weight: 700; }
+      .card-body   { font-size: 11.5px; fill: #4B5563; }
+      .mini-title  { font-size: 11.8px; font-weight: 700; fill: #111827; }
+      .mini-body   { font-size: 11px;   fill: #6B7280; }
+      .badge-text  { font-size: 11px;   font-weight: 700; }
+      .pill-text   { font-size: 11px;   font-weight: 600; }
+      .arrow-label { font-size: 11px;   font-weight: 600; }
+      .legend-text { font-size: 11.5px; fill: #4B5563; }
+    </style>
+  </defs>
+
+  <!-- Pure White Outer Card Frame -->
+  <rect x="0" y="0" width="1440" height="1216" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1424" height="1200" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- ==================== HEADER & LEGEND ==================== -->
+  <text x="720" y="44" text-anchor="middle" class="title">Inksail 全栈系统架构图</text>
+  <text x="720" y="66" text-anchor="middle" class="subtitle">AI 小说创作平台 · pnpm Monorepo · 双前端工作台 + NestJS 12 模块化后端 + 独立单实例写作 Worker</text>
+
+  <rect x="238" y="80" width="964" height="28" rx="14" fill="#FAFAFA" stroke="#D1D5DB" stroke-width="1"/>
+
+  <circle cx="268" cy="94" r="4.5" fill="#4F46E5"/>
+  <text x="280" y="98" class="legend-text">AI 创作与写作引擎</text>
+
+  <circle cx="410" cy="94" r="4.5" fill="#F59E0B"/>
+  <text x="422" y="98" class="legend-text">AI 路由与计费风控</text>
+
+  <circle cx="552" cy="94" r="4.5" fill="#0F766E"/>
+  <text x="564" y="98" class="legend-text">主存储与多路召回</text>
+
+  <circle cx="694" cy="94" r="4.5" fill="#64748B"/>
+  <text x="706" y="98" class="legend-text">客户端与平台服务</text>
+
+  <line x1="836" y1="94" x2="858" y2="94" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="864,94 855,89.5 855,98.5" fill="#6B7280"/>
+  <text x="872" y="98" class="legend-text">同步调用</text>
+
+  <line x1="944" y1="94" x2="972" y2="94" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="980" y="98" class="legend-text">异步队列 / 契约生成 / 外部调用</text>
+
+  <!-- ==================== BAND 1: CLIENT & CONTRACT LAYER ==================== -->
+  <rect x="68" y="124" width="1304" height="164" rx="12" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <rect x="88" y="135" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="101" y="149" text-anchor="middle" class="badge-text" fill="#374151">01</text>
+  <text x="122" y="149" class="sec-label">客户端与契约层（pnpm Monorepo · catalog 统一工具链 · 前端 TS 6.x / 后端 TS 7.x 分轨）</text>
+  <text x="1352" y="148" text-anchor="end" class="mini-body">CORS_ORIGINS 显式白名单 · OpenAPI 强类型零手写契约</text>
+
+  <!-- Col 1: Frontend -->
+  <g transform="translate(88, 162)">
+    <rect x="0" y="0" width="424" height="112" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="12" y="11" width="114" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="69" y="25" text-anchor="middle" class="badge-text" fill="#1E293B">@inksail/frontend</text>
+    <text x="134" y="25" class="card-title" fill="#111827">创作者工作台（:9528）</text>
+    <line x1="12" y1="38" x2="412" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="56" class="card-body">• Nuxt 4 + Tailwind v4 + shadcn-vue + Pinia + TipTap</text>
+    <text x="14" y="75" class="card-body">• 混合渲染：公开页预渲染，/app 工作台与鉴权页走 CSR</text>
+    <text x="14" y="94" class="card-body">• 灵感建书、卷纲蓝图、章节生成与精修、AI 副驾、计费</text>
+  </g>
+
+  <!-- Dashed arrow: Contract -> Frontend -->
+  <line x1="556" y1="218" x2="518" y2="218" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="512,218 521,213.5 521,222.5" fill="#4F46E5"/>
+
+  <!-- Col 2: Shared OpenAPI Contract -->
+  <g transform="translate(556, 162)">
+    <rect x="0" y="0" width="328" height="112" rx="10" fill="#FDFCFF" stroke="#C7D2FE" stroke-width="1.3"/>
+    <rect x="12" y="11" width="72" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="48" y="25" text-anchor="middle" class="badge-text" fill="#4338CA">构建期契约</text>
+    <text x="92" y="25" class="card-title" fill="#312E81">OpenAPI 强类型契约治理</text>
+    <line x1="12" y1="38" x2="316" y2="38" stroke="#E0E7FF" stroke-width="1"/>
+    <text x="14" y="56" class="card-body">• Zod 扩展单一源导出 openapi.json</text>
+    <text x="14" y="75" class="card-body">• 自动生成 frontend 与 admin 类型文件</text>
+    <text x="14" y="94" class="card-body">• api:types:check 阻断前后端契约漂移</text>
+  </g>
+
+  <!-- Dashed arrow: Contract -> Admin -->
+  <line x1="884" y1="218" x2="922" y2="218" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="928,218 919,213.5 919,222.5" fill="#4F46E5"/>
+
+  <!-- Col 3: Admin -->
+  <g transform="translate(928, 162)">
+    <rect x="0" y="0" width="424" height="112" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="12" y="11" width="102" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="63" y="25" text-anchor="middle" class="badge-text" fill="#1E293B">@inksail/admin</text>
+    <text x="122" y="25" class="card-title" fill="#111827">运营管理后台（:9527）</text>
+    <line x1="12" y1="38" x2="412" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="56" class="card-body">• Soybean Admin + Vue 3 + Vite + Naive UI + UnoCSS</text>
+    <text x="14" y="75" class="card-body">• 模型上游与路由管控、Playground、全站写作队列巡检</text>
+    <text x="14" y="94" class="card-body">• 套餐/权益组/账本/兑换码/告警、动态 RBAC、文件消息</text>
+  </g>
+
+  <!-- ==================== CORRIDOR 1 <-> 2 ==================== -->
+  <!-- Left: Frontend <-> Backend -->
+  <line x1="300" y1="294" x2="300" y2="330" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="300,288 295.5,297 304.5,297" fill="#6B7280"/>
+  <polygon points="300,336 295.5,327 304.5,327" fill="#6B7280"/>
+  <rect x="152" y="302" width="296" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="300" y="316" text-anchor="middle" class="arrow-label" fill="#374151">REST (/api) · 对话 SSE · 建书/写作轮询</text>
+
+  <!-- Center: Backend -> OpenAPI Contract (Build-time) -->
+  <line x1="720" y1="336" x2="720" y2="294" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="720,288 715.5,297 724.5,297" fill="#4F46E5"/>
+  <rect x="612" y="302" width="216" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="720" y="316" text-anchor="middle" class="arrow-label" fill="#4338CA">tsc 构建导出 OpenAPI 规范</text>
+
+  <!-- Right: Admin <-> Backend -->
+  <line x1="1140" y1="294" x2="1140" y2="330" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="1140,288 1135.5,297 1144.5,297" fill="#6B7280"/>
+  <polygon points="1140,336 1135.5,327 1144.5,327" fill="#6B7280"/>
+  <rect x="992" y="302" width="296" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="1140" y="316" text-anchor="middle" class="arrow-label" fill="#374151">REST (/api) · 管理端 WS (/api/ws 推送)</text>
+
+  <!-- ==================== BAND 2: BACKEND HTTP PROCESS ==================== -->
+  <rect x="68" y="336" width="1304" height="278" rx="12" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <rect x="88" y="347" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="101" y="361" text-anchor="middle" class="badge-text" fill="#374151">02</text>
+  <text x="122" y="361" class="sec-label">后端 HTTP 主进程（@inksail/backend · NestJS 12 + Express + TypeScript 7 + Drizzle + Zod · :3000）</text>
+  <rect x="1160" y="346" width="192" height="22" rx="6" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="1256" y="361" text-anchor="middle" class="pill-text" fill="#374151">main.ts → AppModule 单体</text>
+
+  <!-- Cross-cutting Security & Gateway Strip -->
+  <rect x="88" y="376" width="1264" height="40" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <rect x="100" y="386" width="118" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="159" y="400" text-anchor="middle" class="badge-text" fill="#0F766E">统一接入与安全切面</text>
+  <text x="230" y="400" class="card-body">Throttler 限流 (300/min)  |  JWT + Redis 黑名单 + RBAC  |  RequestId + Pino 白名单脱敏  |  { code, msg, data } 信封  |  Scalar (/api/docs)</text>
+
+  <!-- Domain 1: Creative Writing Core -->
+  <g transform="translate(88, 428)">
+    <rect x="0" y="0" width="410" height="172" rx="10" fill="#FDFCFF" stroke="#C7D2FE" stroke-width="1.4"/>
+    <rect x="12" y="11" width="76" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="50" y="25" text-anchor="middle" class="badge-text" fill="#4338CA">创作业务域</text>
+    <text x="96" y="25" class="card-title" fill="#312E81">建书编排 · 规划 · 作品 · 精修 · 记忆</text>
+    <line x1="12" y1="38" x2="398" y2="38" stroke="#E0E7FF" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• Inspiration：进程内 13 步建书编排 (DB 互斥与断点恢复)</text>
+    <text x="14" y="77" class="card-body">• Planning：多层规划、多场次蓝图、伏笔三态与剧情四态</text>
+    <text x="14" y="97" class="card-body">• Works &amp; Genre：作品管理 + 26 类题材规格单一权威源</text>
+    <text x="14" y="117" class="card-body">• Refine &amp; Review：7 类局部精修工具、章节与整卷审校</text>
+    <text x="14" y="137" class="card-body">• Writing API &amp; Memory：长篇入队、短篇直生、风格记忆</text>
+    <text x="14" y="157" class="mini-body">inspiration · planning · works · genre · refine · memory</text>
+  </g>
+
+  <!-- Domain 2: AI Routing & Billing Core -->
+  <g transform="translate(515, 428)">
+    <rect x="0" y="0" width="410" height="172" rx="10" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.4"/>
+    <rect x="12" y="11" width="92" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+    <text x="58" y="25" text-anchor="middle" class="badge-text" fill="#92400E">两进程同构复用</text>
+    <text x="112" y="25" class="card-title" fill="#92400E">AI 路由内核 · 计费结算 · 风控</text>
+    <line x1="12" y1="38" x2="398" y2="38" stroke="#FEF3C7" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• AI Routing：上游加密托管、健康熔断、故障切换与亲和</text>
+    <text x="14" y="77" class="card-body">• Chat &amp; Generate：AI SDK 双协议适配、摘要与内置工具</text>
+    <text x="14" y="97" class="card-body">• Billing Session：按余额反推上限、预扣/实扣结算/退款</text>
+    <text x="14" y="117" class="card-body">• Asset &amp; Plan：套餐档位、权益分组、兑换码与积分账本</text>
+    <text x="14" y="137" class="card-body">• Sweepers：超时预扣回收、零毛利与成本缺口告警巡检</text>
+    <text x="14" y="157" class="mini-body">ai (routing-core / tools) · billing (HTTP 与 Worker 共用)</text>
+  </g>
+
+  <!-- Domain 3: Platform Support -->
+  <g transform="translate(942, 428)">
+    <rect x="0" y="0" width="410" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="12" y="11" width="76" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="50" y="25" text-anchor="middle" class="badge-text" fill="#374151">平台支撑域</text>
+    <text x="96" y="25" class="card-title" fill="#111827">认证权限 · 多端文件 · 消息与运维</text>
+    <line x1="12" y1="38" x2="398" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• Auth &amp; RBAC：双 Token 会话、角色权限与动态菜单路由</text>
+    <text x="14" y="77" class="card-body">• Bootstrap：启动仅初始化空库角色与超管，种子脚本化</text>
+    <text x="14" y="97" class="card-body">• Files Registry：DB / Local / S3 / FTP / SFTP 动态切换</text>
+    <text x="14" y="117" class="card-body">• Notify &amp; Comms：站内信、WS 在线公告、SMTP 与短信</text>
+    <text x="14" y="137" class="card-body">• Ops &amp; Health：Redis 字典缓存、统计看板、/api/health</text>
+    <text x="14" y="157" class="mini-body">auth · access-control · files · mail · sms · notify · ws</text>
+  </g>
+
+  <!-- ==================== CORRIDOR 2 <-> 3 ==================== -->
+  <!-- Left: Enqueue chapter task -->
+  <line x1="293" y1="614" x2="293" y2="658" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="293,664 288.5,655 297.5,655" fill="#4F46E5"/>
+  <rect x="141" y="629" width="304" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="293" y="643" text-anchor="middle" class="arrow-label" fill="#4338CA">BullMQ 入队 (WRITING_QUEUE_ENABLED)</text>
+
+  <!-- Center: Shared AI & Billing reuse -->
+  <line x1="720" y1="614" x2="720" y2="658" stroke="#EA580C" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="720,664 715.5,655 724.5,655" fill="#EA580C"/>
+  <rect x="574" y="629" width="292" height="20" rx="10" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="720" y="643" text-anchor="middle" class="arrow-label" fill="#92400E">同构加载 AiModule 路由计费与题材记忆</text>
+
+  <!-- Right: State & Artifact Commit back for Polling -->
+  <line x1="1147" y1="664" x2="1147" y2="620" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="1147,614 1142.5,623 1151.5,623" fill="#0F766E"/>
+  <rect x="999" y="629" width="296" height="20" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="1147" y="643" text-anchor="middle" class="arrow-label" fill="#0F766E">正文 / 台账 / 版本落库 → HTTP 轮询读取</text>
+
+  <!-- ==================== BAND 3: ASYNC WRITING WORKER ==================== -->
+  <rect x="68" y="664" width="1304" height="220" rx="12" fill="#FDFCFF" stroke="#A5B4FC" stroke-width="1.6"/>
+  <rect x="88" y="674" width="1264" height="30" rx="8" fill="#F5F3FF" stroke="#E0E7FF" stroke-width="1"/>
+
+  <rect x="96" y="678" width="118" height="22" rx="6" fill="#4F46E5"/>
+  <text x="155" y="693" text-anchor="middle" class="badge-text" fill="#FFFFFF">03 · 独立 Worker</text>
+  <text x="224" y="694" class="sec-label" fill="#1E1B4B">异步章节生成引擎（dist/writing-worker.js · BullMQ 单实例顺序消费 · 并发 = 1）</text>
+  <text x="1340" y="693" text-anchor="end" class="pill-text" fill="#4338CA">严禁多实例 · 避免并发撞限与跨章台账状态竞态</text>
+
+  <!-- Stage 01: Context Assembly -->
+  <g transform="translate(88, 716)">
+    <rect x="0" y="0" width="295" height="154" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+    <rect x="12" y="11" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="25" y="25" text-anchor="middle" class="badge-text" fill="#4338CA">01</text>
+    <text x="46" y="25" class="card-title" fill="#111827">四模块上下文装配</text>
+    <line x1="12" y1="38" x2="283" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• craft-router 叙事工艺路由匹配</text>
+    <text x="14" y="77" class="card-body">• budget 多档位 Token 预算裁剪</text>
+    <text x="14" y="97" class="card-body">• 注入 26 类题材规格与蓝图硬约束</text>
+    <text x="14" y="117" class="card-body">• 融合台账投影、首秀历史与记忆</text>
+    <text x="14" y="140" class="mini-body">writing/context 四模块解耦装配</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="383" y1="792" x2="405" y2="792" stroke="#6366F1" stroke-width="1.6"/>
+  <polygon points="411,792 402,787.5 402,796.5" fill="#6366F1"/>
+
+  <!-- Stage 02: Multi-channel Recall -->
+  <g transform="translate(411, 716)">
+    <rect x="0" y="0" width="295" height="154" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+    <rect x="12" y="11" width="26" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="25" y="25" text-anchor="middle" class="badge-text" fill="#0F766E">02</text>
+    <text x="46" y="25" class="card-title" fill="#0F766E">多路长程召回 (RRF)</text>
+    <line x1="12" y1="38" x2="283" y2="38" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• 实体名与别名扩展通道精准检索</text>
+    <text x="14" y="77" class="card-body">• 历史原文自然段分块全文检索</text>
+    <text x="14" y="97" class="card-body">• pgvector 语义向量通道 (可选)</text>
+    <text x="14" y="117" class="card-body">• RRF (k=60) 融合召回远距伏笔</text>
+    <text x="14" y="140" class="mini-body">writing/recall · WRITING_RECALL_ENABLED</text>
+  </g>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="706" y1="792" x2="728" y2="792" stroke="#6366F1" stroke-width="1.6"/>
+  <polygon points="734,792 725,787.5 725,796.5" fill="#6366F1"/>
+
+  <!-- Stage 03: Segmented Generation & L1 Quality Gate -->
+  <g transform="translate(734, 716)">
+    <rect x="0" y="0" width="295" height="154" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4"/>
+    <rect x="12" y="11" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="25" y="25" text-anchor="middle" class="badge-text" fill="#4338CA">03</text>
+    <text x="46" y="25" class="card-title" fill="#312E81">分段起草与 L1 质检</text>
+    <line x1="12" y1="38" x2="283" y2="38" stroke="#E0E7FF" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• 多场次分段生成与状态增量解析</text>
+    <text x="14" y="77" class="card-body">• L1 正文质检与去 AI 套话词典</text>
+    <text x="14" y="97" class="card-body">• 前导元提示剥离、防截断与防重复</text>
+    <text x="14" y="117" class="card-body">• 门禁拦截后定向润色或自动修补</text>
+    <text x="14" y="140" class="mini-body">writing/pipeline · quality/prose-quality</text>
+  </g>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="1029" y1="792" x2="1051" y2="792" stroke="#6366F1" stroke-width="1.6"/>
+  <polygon points="1057,792 1048,787.5 1048,796.5" fill="#6366F1"/>
+
+  <!-- Stage 04: 5-Module Ledger & Transactional Commit -->
+  <g transform="translate(1057, 716)">
+    <rect x="0" y="0" width="295" height="154" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="12" y="11" width="26" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="25" y="25" text-anchor="middle" class="badge-text" fill="#1E293B">04</text>
+    <text x="46" y="25" class="card-title" fill="#111827">五模块台账与事务归档</text>
+    <line x1="12" y1="38" x2="283" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• 单向五模块校验并重放台账增量</text>
+    <text x="14" y="77" class="card-body">• 临时实体晋升与长程里程碑压缩</text>
+    <text x="14" y="97" class="card-body">• 正文、版本快照与台账同事务提交</text>
+    <text x="14" y="117" class="card-body">• 原文切片、嵌入索引回写与结算</text>
+    <text x="14" y="140" class="mini-body">writing/ledger 五模块单向依赖 + versions</text>
+  </g>
+
+  <!-- ==================== CORRIDOR 3 -> 4 ==================== -->
+  <!-- Worker -> PostgreSQL -->
+  <line x1="240" y1="884" x2="240" y2="928" stroke="#0F766E" stroke-width="1.6"/>
+  <polygon points="240,934 235.5,925 244.5,925" fill="#0F766E"/>
+  <rect x="132" y="899" width="216" height="20" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="240" y="913" text-anchor="middle" class="arrow-label" fill="#0F766E">Drizzle 事务读写 &amp; 向量检索</text>
+
+  <!-- Worker -> Redis -->
+  <line x1="560" y1="884" x2="560" y2="928" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="560,934 555.5,925 564.5,925" fill="#6B7280"/>
+  <rect x="456" y="899" width="208" height="20" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="560" y="913" text-anchor="middle" class="arrow-label" fill="#374151">BullMQ 消费 &amp; 路由健康态</text>
+
+  <!-- Worker -> LLM / Embedding Upstreams -->
+  <line x1="880" y1="884" x2="880" y2="928" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="880,934 875.5,925 884.5,925" fill="#4F46E5"/>
+  <rect x="772" y="899" width="216" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="880" y="913" text-anchor="middle" class="arrow-label" fill="#4338CA">生成 / 审校 / Embedding 调用</text>
+
+  <!-- ==================== BAND 4: PERSISTENCE & EXTERNAL DEPENDENCIES ==================== -->
+  <rect x="68" y="934" width="1304" height="220" rx="12" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <rect x="88" y="945" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="101" y="959" text-anchor="middle" class="badge-text" fill="#374151">04</text>
+  <text x="122" y="959" class="sec-label">数据持久层与外部依赖（Docker Compose 本地基建 + 外部模型 / 存储 / 通信供应商）</text>
+  <text x="1352" y="958" text-anchor="end" class="mini-body">库升级顺序不变量：db:migrate → db:seed → db:repair</text>
+
+  <!-- Card 4.1: PostgreSQL 18 + pgvector -->
+  <g transform="translate(88, 972)">
+    <rect x="0" y="0" width="304" height="168" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.4"/>
+    <rect x="12" y="11" width="80" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="52" y="25" text-anchor="middle" class="badge-text" fill="#0F766E">主库 :5435</text>
+    <text x="100" y="25" class="card-title" fill="#0F766E">PostgreSQL 18 + pgvector</text>
+    <line x1="12" y1="38" x2="292" y2="38" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• Drizzle ORM · 64 张表与 89 项迁移</text>
+    <text x="14" y="77" class="card-body">• 作品、规划蓝图、建书锁与章节版本</text>
+    <text x="14" y="97" class="card-body">• 五模块状态台账、作者记忆与任务态</text>
+    <text x="14" y="117" class="card-body">• 用户 RBAC、积分账本与计费行锁事务</text>
+    <text x="14" y="137" class="card-body">• 原文切片检索 + pgvector 0.8.6 向量</text>
+    <text x="14" y="156" class="mini-body">容器：inksail-postgres (pg18-trixie)</text>
+  </g>
+
+  <!-- Card 4.2: Redis 8 -->
+  <g transform="translate(408, 972)">
+    <rect x="0" y="0" width="304" height="168" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="12" y="11" width="90" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="57" y="25" text-anchor="middle" class="badge-text" fill="#1E293B">状态 · :6380</text>
+    <text x="110" y="25" class="card-title" fill="#111827">Redis 8 队列与缓存</text>
+    <line x1="12" y1="38" x2="292" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• BullMQ 章节生成持久化任务队列</text>
+    <text x="14" y="77" class="card-body">• Access Token 黑名单与会话吊销</text>
+    <text x="14" y="97" class="card-body">• 系统数据字典缓存 (独立连接池)</text>
+    <text x="14" y="117" class="card-body">• AI 路由健康度、熔断冷却与租约</text>
+    <text x="14" y="137" class="card-body">• 会话亲和状态与独立键空间隔离</text>
+    <text x="14" y="156" class="mini-body">容器：inksail-redis (AOF + noeviction)</text>
+  </g>
+
+  <!-- Card 4.3: LLM & Embedding Upstreams -->
+  <g transform="translate(728, 972)">
+    <rect x="0" y="0" width="304" height="168" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <rect x="12" y="11" width="76" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="50" y="25" text-anchor="middle" class="badge-text" fill="#4338CA">外部模型源</text>
+    <text x="96" y="25" class="card-title" fill="#312E81">LLM 与向量嵌入上游</text>
+    <line x1="12" y1="38" x2="292" y2="38" stroke="#E0E7FF" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• OpenAI 兼容多上游渠道动态路由</text>
+    <text x="14" y="77" class="card-body">• 按端点适配 chat/completions</text>
+    <text x="14" y="97" class="card-body">• 按端点适配 responses 推理协议</text>
+    <text x="14" y="117" class="card-body">• 独立 Embedding 接口向量化切片</text>
+    <text x="14" y="137" class="card-body">• API 密钥加密落库与后台在线探活</text>
+    <text x="14" y="156" class="mini-body">支撑对话、13 步建书、起草、精修与审校</text>
+  </g>
+
+  <!-- Card 4.4: Files & Messaging Channels -->
+  <g transform="translate(1048, 972)">
+    <rect x="0" y="0" width="304" height="168" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <rect x="12" y="11" width="76" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="50" y="25" text-anchor="middle" class="badge-text" fill="#374151">外部通道源</text>
+    <text x="96" y="25" class="card-title" fill="#111827">多后端文件与通知网关</text>
+    <line x1="12" y1="38" x2="292" y2="38" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="57" class="card-body">• 本地存储：Database / 本地磁盘</text>
+    <text x="14" y="77" class="card-body">• 对象存储：S3 兼容协议云存储</text>
+    <text x="14" y="97" class="card-body">• 远端文件：FTP / SFTP 文件通道</text>
+    <text x="14" y="117" class="card-body">• 邮件通道：SMTP 邮件服务与日志</text>
+    <text x="14" y="137" class="card-body">• 短信通道：第三方 SMS 供应商网关</text>
+    <text x="14" y="156" class="mini-body">活跃通道由后台数据库配置热切换</text>
+  </g>
+
+  <!-- ==================== SIDE CHANNELS (HTTP DIRECT ACCESS) ==================== -->
+  <!-- Left Rail: Band 2 HTTP Process -> Band 4 Persistence (PG & Redis) -->
+  <line x1="68" y1="490" x2="36" y2="490" stroke="#6B7280" stroke-width="1.5"/>
+  <line x1="36" y1="490" x2="36" y2="1044" stroke="#6B7280" stroke-width="1.5"/>
+  <line x1="36" y1="1044" x2="62" y2="1044" stroke="#6B7280" stroke-width="1.5"/>
+  <polygon points="68,1044 59,1039.5 59,1048.5" fill="#6B7280"/>
+
+  <!-- Left Vertical Pill: 7 chars -> H = 132 -->
+  <rect x="24" y="700" width="24" height="132" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="36" y="722" text-anchor="middle" class="arrow-label" fill="#374151">直</text>
+  <text x="36" y="738" text-anchor="middle" class="arrow-label" fill="#374151">连</text>
+  <text x="36" y="754" text-anchor="middle" class="arrow-label" fill="#374151">主</text>
+  <text x="36" y="770" text-anchor="middle" class="arrow-label" fill="#374151">库</text>
+  <text x="36" y="786" text-anchor="middle" class="arrow-label" fill="#374151">与</text>
+  <text x="36" y="802" text-anchor="middle" class="arrow-label" fill="#374151">缓</text>
+  <text x="36" y="818" text-anchor="middle" class="arrow-label" fill="#374151">存</text>
+
+  <!-- Right Rail: Band 2 HTTP Process -> Band 4 External Upstreams & Channels -->
+  <line x1="1372" y1="490" x2="1404" y2="490" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1404" y1="490" x2="1404" y2="1044" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="1404" y1="1044" x2="1378" y2="1044" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="1372,1044 1381,1039.5 1381,1048.5" fill="#4F46E5"/>
+
+  <!-- Right Vertical Pill: 8 chars -> H = 148 -->
+  <rect x="1392" y="692" width="24" height="148" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="1404" y="714" text-anchor="middle" class="arrow-label" fill="#4338CA">直</text>
+  <text x="1404" y="730" text-anchor="middle" class="arrow-label" fill="#4338CA">连</text>
+  <text x="1404" y="746" text-anchor="middle" class="arrow-label" fill="#4338CA">模</text>
+  <text x="1404" y="762" text-anchor="middle" class="arrow-label" fill="#4338CA">型</text>
+  <text x="1404" y="778" text-anchor="middle" class="arrow-label" fill="#4338CA">文</text>
+  <text x="1404" y="794" text-anchor="middle" class="arrow-label" fill="#4338CA">件</text>
+  <text x="1404" y="810" text-anchor="middle" class="arrow-label" fill="#4338CA">消</text>
+  <text x="1404" y="826" text-anchor="middle" class="arrow-label" fill="#4338CA">息</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <line x1="88" y1="1168" x2="1352" y2="1168" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="88" y="1188" class="mini-body">进程与状态边界：灵感 13 步建书运行于 HTTP 进程内 (PostgreSQL 状态机)；长篇章节生成经 BullMQ 解耦至单实例 Worker；两进程同构复用 AI 路由与计费内核。</text>
+  <text x="1352" y="1188" text-anchor="end" class="mini-body">Inksail Architecture · 基于当前工作区源码构建</text>
+</svg>
