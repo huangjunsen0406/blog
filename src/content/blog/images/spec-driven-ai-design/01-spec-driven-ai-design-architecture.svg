@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1440 940" width="1440" height="940"
+     font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .title       { font-size: 22px;   font-weight: 700; fill: #111827; }
+      .subtitle    { font-size: 13px;   fill: #6B7280; }
+      .sec-label   { font-size: 13px;   font-weight: 700; fill: #1F2937; }
+      .card-title  { font-size: 13.5px; font-weight: 700; }
+      .card-body   { font-size: 11.5px; fill: #4B5563; }
+      .mini-title  { font-size: 12px;   font-weight: 700; fill: #111827; }
+      .mini-body   { font-size: 11px;   fill: #4B5563; }
+      .badge-text  { font-size: 11px;   font-weight: 700; }
+      .arrow-label { font-size: 11px;   font-weight: 600; }
+      .legend-text { font-size: 11.5px; fill: #4B5563; }
+    </style>
+  </defs>
+
+  <!-- Pure White Outer Card Frame -->
+  <rect width="1440" height="940" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1424" height="924" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="720" y="42" text-anchor="middle" class="title">用 OpenDesign 设计商用级 UI · 规范驱动的 8 阶段工作流</text>
+  <text x="720" y="64" text-anchor="middle" class="subtitle">先定产品边界与 DESIGN.md 基线，再分阶段生成高保真原型，经三层 Design Review 校验后交接至工程开发</text>
+
+  <!-- Compact Legend Bar -->
+  <rect x="278" y="78" width="884" height="28" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1"/>
+  <rect x="298" y="86" width="14" height="12" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="318" y="96" class="legend-text">流程节点与产物</text>
+
+  <rect x="434" y="86" width="14" height="12" rx="3" fill="#F5F3FF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="454" y="96" class="legend-text">Spec 基线与 AI Agent</text>
+
+  <rect x="606" y="86" width="14" height="12" rx="3" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="626" y="96" class="legend-text">人工卡点 / 打回修复</text>
+
+  <rect x="772" y="86" width="14" height="12" rx="3" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="792" y="96" class="legend-text">设计审查与资产沉淀</text>
+
+  <line x1="940" y1="92" x2="968" y2="92" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="976" y="96" class="legend-text">DESIGN.md 基线直注审查</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 1: Product Spec -> Design Spec (01 - 04)             -->
+  <!-- ========================================================= -->
+  <rect x="68" y="122" width="1304" height="196" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="88" y="148" class="sec-label">阶段一 · 产品定义与设计规范底座（先立规矩、冻结基线，再动笔生成页面）</text>
+
+  <!-- Card 01 -->
+  <g transform="translate(88, 164)">
+    <rect width="292" height="134" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#374151">01</text>
+    <text x="46" y="26" class="card-title" fill="#111827">Product Definition</text>
+    <line x1="12" y1="40" x2="280" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 明确产品定位、目标用户与核心价值</text>
+    <text x="14" y="82" class="card-body">• 写死业务边界（允许 / 禁止功能红线）</text>
+    <text x="14" y="104" class="card-body">• 标明待确认规则，严禁 AI 擅自拍板</text>
+    <text x="14" y="123" class="mini-body">产出：PRD.md</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="380" y1="231" x2="406" y2="231" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="412,231 403,226.5 403,235.5" fill="#6B7280"/>
+
+  <!-- Card 02 -->
+  <g transform="translate(412, 164)">
+    <rect width="292" height="134" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#374151">02</text>
+    <text x="46" y="26" class="card-title" fill="#111827">Information Architecture</text>
+    <line x1="12" y1="40" x2="280" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 梳理一/二级模块与完整页面清单</text>
+    <text x="14" y="82" class="card-body">• 定义导航体系、主路径与跳转关系</text>
+    <text x="14" y="104" class="card-body">• 明确各 Tab 侧重点，避免入口冗余</text>
+    <text x="14" y="123" class="mini-body">产出：INFORMATION_ARCHITECTURE.md</text>
+  </g>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="704" y1="231" x2="730" y2="231" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="736,231 727,226.5 727,235.5" fill="#6B7280"/>
+
+  <!-- Card 03 -->
+  <g transform="translate(736, 164)">
+    <rect width="292" height="134" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#374151">03</text>
+    <text x="46" y="26" class="card-title" fill="#111827">Art Direction</text>
+    <line x1="12" y1="40" x2="280" y2="40" stroke="#F3F4F6" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 锚定品牌气质、视觉关键词与调性</text>
+    <text x="14" y="82" class="card-body">• 借鉴成熟产品设计方法而非照搬界面</text>
+    <text x="14" y="104" class="card-body">• 敲定信息密度、视觉层级与动效克制度</text>
+    <text x="14" y="123" class="mini-body">产出：references/ 与视觉方向说明</text>
+  </g>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="1028" y1="231" x2="1054" y2="231" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="1060,231 1051,226.5 1051,235.5" fill="#6B7280"/>
+
+  <!-- Card 04 (Spec Baseline) -->
+  <g transform="translate(1060, 164)">
+    <rect width="292" height="134" rx="10" fill="#FDFCFF" stroke="#A5B4FC" stroke-width="1.5"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#4338CA">04</text>
+    <text x="46" y="26" class="card-title" fill="#312E81">Design System</text>
+    <rect x="218" y="12" width="62" height="20" rx="5" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="249" y="26" text-anchor="middle" class="badge-text" fill="#4338CA">SPEC 基线</text>
+    <line x1="12" y1="40" x2="280" y2="40" stroke="#EEF2FF" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 色彩 / 字体 / 间距 / 圆角 / 阴影 Tokens</text>
+    <text x="14" y="82" class="card-body">• 公共组件库规划与跨页复用约定</text>
+    <text x="14" y="104" class="card-body">• 沉淀唯一真相源，约束后续所有生成</text>
+    <text x="14" y="123" class="mini-body">产出：DESIGN.md + tokens JSON</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CORRIDOR 1 -> 2 (y = 318 .. 374)                          -->
+  <!-- ========================================================= -->
+  <!-- Main flow: Card 04 -> Human confirmation -> Band 2 (Card 05) -->
+  <line x1="1148" y1="298" x2="1148" y2="346" stroke="#EA580C" stroke-width="1.8"/>
+  <line x1="1148" y1="346" x2="338" y2="346" stroke="#EA580C" stroke-width="1.8"/>
+  <line x1="338" y1="346" x2="338" y2="368" stroke="#EA580C" stroke-width="1.8"/>
+  <polygon points="338,374 333.5,365 342.5,365" fill="#EA580C"/>
+  <rect x="568" y="335" width="330" height="22" rx="11" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="733" y="350" text-anchor="middle" class="arrow-label" fill="#92400E">人工卡点 · 确认视觉与设计体系，冻结 DESIGN.md 基线</text>
+
+  <!-- Dashed Spec Injection: Card 04 -> Band 2 (Card 06 Review Gate) -->
+  <line x1="1264" y1="298" x2="1264" y2="368" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="1264,374 1259.5,365 1268.5,365" fill="#6366F1"/>
+  <rect x="1174" y="328" width="180" height="22" rx="11" fill="#F5F3FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="1264" y="343" text-anchor="middle" class="arrow-label" fill="#4338CA">基线直注审查（客观尺子）</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 2: Phased Prototype & Three-Layer Quality Gate       -->
+  <!-- ========================================================= -->
+  <rect x="68" y="374" width="1304" height="278" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="88" y="400" class="sec-label">阶段二 · 分阶段原型生成与三层 Design Review（严禁一次性生成全部页面）</text>
+
+  <!-- Card 05: Prototype & AI Design Agent -->
+  <g transform="translate(88, 418)">
+    <rect width="500" height="214" rx="10" fill="#FDFCFF" stroke="#A5B4FC" stroke-width="1.5"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#4338CA">05</text>
+    <text x="46" y="26" class="card-title" fill="#312E81">Prototype · AI Design Agent 分阶段执行</text>
+    <line x1="12" y1="40" x2="488" y2="40" stroke="#EEF2FF" stroke-width="1"/>
+
+    <!-- Sub-box 1: Replaceable Agent -->
+    <rect x="14" y="50" width="472" height="58" rx="8" fill="#F5F3FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="26" y="70" class="mini-title" fill="#312E81">可替换执行工具（规范在手，随时切换引擎）</text>
+    <text x="26" y="92" class="mini-body">OpenDesign  /  Claude Code  /  Codex  /  Antigravity（统一读取 DESIGN.md）</text>
+
+    <!-- Sub-box 2: Phased Execution -->
+    <rect x="14" y="118" width="472" height="62" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="26" y="138" class="mini-title">受控阶段推进 + 去「AI 味」精修</text>
+    <text x="26" y="158" class="mini-body">1 个核心页确认 → 严格继承扩展其余页面 → 补齐 12 类交互与异常态</text>
+    <text x="26" y="173" class="mini-body">禁止擅自改写已冻结体系；当前阶段仅用 Mock 数据并显式标注</text>
+
+    <text x="16" y="201" class="mini-body">交付物：高保真交互原型（prototypes/） · 组件复用实例 · 图标与影像资源</text>
+  </g>
+
+  <!-- Arrow 05 -> 06 -->
+  <line x1="588" y1="525" x2="630" y2="525" stroke="#6B7280" stroke-width="1.8"/>
+  <polygon points="636,525 627,520.5 627,529.5" fill="#6B7280"/>
+
+  <!-- Card 06: Three-Layer Design Quality Gate -->
+  <g transform="translate(636, 418)">
+    <rect width="716" height="214" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#0F766E">06</text>
+    <text x="46" y="26" class="card-title" fill="#0F766E">Design Review · 三层独立设计审查</text>
+    <rect x="576" y="12" width="126" height="20" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="639" y="26" text-anchor="middle" class="badge-text" fill="#0F766E">只读审查 · 不直接改稿</text>
+    <line x1="12" y1="40" x2="704" y2="40" stroke="#CCFBF1" stroke-width="1"/>
+
+    <!-- L1 -->
+    <rect x="14" y="52" width="220" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="24" y="62" width="28" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="38" y="75" text-anchor="middle" class="badge-text" fill="#1E293B">L1</text>
+    <text x="58" y="75" class="mini-title">设计规范层</text>
+    <text x="24" y="98" class="mini-body">• 颜色 / 字体 / 间距 / 圆角</text>
+    <text x="24" y="118" class="mini-body">• 线性图标与公共组件复用</text>
+    <text x="24" y="138" class="mini-body">• Design Tokens 全局一致性</text>
+    <text x="24" y="160" class="mini-body">依据：DESIGN.md + tokens/</text>
+
+    <!-- L2 -->
+    <rect x="248" y="52" width="220" height="126" rx="8" fill="#FDFCFF" stroke="#C7D2FE" stroke-width="1.2"/>
+    <rect x="258" y="62" width="28" height="18" rx="4" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="272" y="75" text-anchor="middle" class="badge-text" fill="#4338CA">L2</text>
+    <text x="292" y="75" class="mini-title" fill="#312E81">交互与可访问性层</text>
+    <text x="258" y="98" class="mini-body">• 导航层级与触控热区尺寸</text>
+    <text x="258" y="118" class="mini-body">• 对比度、安全区与文本溢出</text>
+    <text x="258" y="138" class="mini-body">• Loading / Empty / Error 态</text>
+    <text x="258" y="160" class="mini-body">依据：INTERACTION.md</text>
+
+    <!-- L3 -->
+    <rect x="482" y="52" width="220" height="126" rx="8" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.2"/>
+    <rect x="492" y="62" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+    <text x="506" y="75" text-anchor="middle" class="badge-text" fill="#92400E">L3</text>
+    <text x="526" y="75" class="mini-title" fill="#92400E">产品与合规边界层</text>
+    <text x="492" y="98" class="mini-body">• 业务合理性与操作成本</text>
+    <text x="492" y="118" class="mini-body">• 品牌定位与去「AI 味」度</text>
+    <text x="492" y="138" class="mini-body">• 禁止功能红线与隐私合规</text>
+    <text x="492" y="160" class="mini-body">依据：PRD.md 业务约束</text>
+
+    <text x="16" y="201" class="mini-body">结构化报告（DESIGN_REVIEW.md）：P0 阻断上线 · P1 核心体验缺陷 · P2 一致性问题 · P3 可选建议（区分客观缺陷与主观审美）</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- CORRIDOR 2 -> 3 (y = 652 .. 716)                          -->
+  <!-- ========================================================= -->
+  <!-- Reject Loop: Card 06 -> back up to Card 05 -->
+  <line x1="760" y1="632" x2="760" y2="684" stroke="#EA580C" stroke-width="1.8"/>
+  <line x1="760" y1="684" x2="338" y2="684" stroke="#EA580C" stroke-width="1.8"/>
+  <line x1="338" y1="684" x2="338" y2="638" stroke="#EA580C" stroke-width="1.8"/>
+  <polygon points="338,632 333.5,641 342.5,641" fill="#EA580C"/>
+  <rect x="434" y="673" width="230" height="22" rx="11" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.1"/>
+  <text x="549" y="688" text-anchor="middle" class="arrow-label" fill="#C2410C">审核未通过（P0/P1）· 打回原型修复</text>
+
+  <!-- Pass Flow: Card 06 -> Band 3 -->
+  <line x1="1080" y1="632" x2="1080" y2="710" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="1080,716 1075.5,707 1084.5,707" fill="#0F766E"/>
+  <rect x="974" y="673" width="212" height="22" rx="11" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="1080" y="688" text-anchor="middle" class="arrow-label" fill="#0F766E">三层审查通过 · 进入设计交接</text>
+
+  <!-- ========================================================= -->
+  <!-- BAND 3: Handoff, Engineering & Reusable Assets (07 - 08)  -->
+  <!-- ========================================================= -->
+  <rect x="68" y="716" width="1304" height="184" rx="14" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="88" y="742" class="sec-label">阶段三 · 结构化设计交接、前端开发落地与跨项目资产沉淀</text>
+
+  <!-- Card 07 -->
+  <g transform="translate(88, 758)">
+    <rect width="396" height="122" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#0F766E">07</text>
+    <text x="46" y="26" class="card-title" fill="#0F766E">Design Handoff · 设计资产交接</text>
+    <line x1="12" y1="40" x2="384" y2="40" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 移交 DESIGN.md、Design Tokens JSON 与组件清单</text>
+    <text x="14" y="82" class="card-body">• 附带可交互高保真原型、切图与线性图标资源</text>
+    <text x="14" y="104" class="card-body">• 显式列出 Mock 边界、状态机与未决产品规则</text>
+  </g>
+
+  <!-- Arrow 07 -> 08 -->
+  <line x1="484" y1="819" x2="520" y2="819" stroke="#6B7280" stroke-width="1.6"/>
+  <polygon points="526,819 517,814.5 517,823.5" fill="#6B7280"/>
+
+  <!-- Card 08 -->
+  <g transform="translate(526, 758)">
+    <rect width="412" height="122" rx="10" fill="#FDFCFF" stroke="#A5B4FC" stroke-width="1.3"/>
+    <rect x="12" y="12" width="26" height="20" rx="5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="25" y="26" text-anchor="middle" class="badge-text" fill="#4338CA">08</text>
+    <text x="46" y="26" class="card-title" fill="#312E81">Engineering · AI 编程与质量交付</text>
+    <line x1="12" y1="40" x2="400" y2="40" stroke="#EEF2FF" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• Tokens 直接转为 CSS Vars / UniApp Theme / TS 常量</text>
+    <text x="14" y="82" class="card-body">• AI Coding Agent 读取规范与原型，避免设计与代码脱节</text>
+    <text x="14" y="104" class="card-body">• 配合高保真原型完成页面开发、接口联调与测试验收</text>
+  </g>
+
+  <!-- Arrow 08 -> Reusable Assets -->
+  <line x1="938" y1="819" x2="974" y2="819" stroke="#0F766E" stroke-width="1.6"/>
+  <polygon points="980,819 971,814.5 971,823.5" fill="#0F766E"/>
+
+  <!-- Card 09: Cross-project asset accumulation -->
+  <g transform="translate(980, 758)">
+    <rect width="372" height="122" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+    <rect x="12" y="12" width="52" height="20" rx="5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="38" y="26" text-anchor="middle" class="badge-text" fill="#0F766E">长期复利</text>
+    <text x="72" y="26" class="card-title" fill="#0F766E">跨品类可复用规范资产</text>
+    <line x1="12" y1="40" x2="360" y2="40" stroke="#99F6E4" stroke-width="1"/>
+    <text x="14" y="60" class="card-body">• 12 模块设计提示词母版 + 4 类分阶段短提示词</text>
+    <text x="14" y="82" class="card-body">• 去「AI 味」专项约束清单 + 三层 Review 模板</text>
+    <text x="14" y="104" class="card-body">• 已跨品类落地：拾光公益（人文）与极修服务（工具）</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LEFT FEEDBACK RAIL: Cross-project Methodology Reuse Loop  -->
+  <!-- ========================================================= -->
+  <line x1="68" y1="819" x2="36" y2="819" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="36" y1="819" x2="36" y2="220" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="36" y1="220" x2="62" y2="220" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="68,220 59,215.5 59,224.5" fill="#0F766E"/>
+
+  <rect x="24" y="422" width="24" height="194" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+  <text x="36" y="444" text-anchor="middle" class="arrow-label" fill="#0F766E">
+    <tspan x="36" dy="0">跨</tspan>
+    <tspan x="36" dy="16">项</tspan>
+    <tspan x="36" dy="16">目</tspan>
+    <tspan x="36" dy="16">规</tspan>
+    <tspan x="36" dy="16">范</tspan>
+    <tspan x="36" dy="16">模</tspan>
+    <tspan x="36" dy="16">板</tspan>
+    <tspan x="36" dy="16">复</tspan>
+    <tspan x="36" dy="16">用</tspan>
+    <tspan x="36" dy="16">闭</tspan>
+    <tspan x="36" dy="16">环</tspan>
+  </text>
+</svg>
