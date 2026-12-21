@@ -8,11 +8,32 @@ import { SITE_TITLE } from '../consts';
 const repos = [
 	'xinnan-tech/xiaozhi-esp32-server',
 	'huangjunsen0406/py-xiaozhi',
+	'huangjunsen0406/vocap',
+	'huangjunsen0406/xiaozhi-mcphub',
 	'huangjunsen0406/UnifyPy',
 	'huangjunsen0406/EnvHub',
-	'huangjunsen0406/xiaozhi-mcphub',
+	'huangjunsen0406/f2e-spec-next',
+	'huangjunsen0406/skills',
+	'huangjunsen0406/system-loopback',
+	'huangjunsen0406/webrtc-apm',
 	'samanhappy/mcphub'
 ];
+
+// 当 GitHub 仓库尚未填写 description / topics 时的兜底信息
+const repoFallbacks: Record<string, { description: string; tags?: string[] }> = {
+	'huangjunsen0406/vocap': {
+		description: '桌面悬浮胶囊背单词客户端（Electron + Vue 3 + TypeScript），支持 macOS / Windows / Linux、随身听字幕与 BYOK AI 精讲。',
+		tags: ['Electron', 'Vue 3', 'TypeScript'],
+	},
+	'huangjunsen0406/f2e-spec-next': {
+		description: '面向现代前端工程的编码规范与测试脚手架工具集，内置 ESLint 9、Stylelint 17、Prettier / Oxfmt、Commitlint 与 Vitest 一键初始化（f2elint / f2etest）。',
+		tags: ['ESLint 9', 'Vitest', '前端工程化'],
+	},
+	'huangjunsen0406/skills': {
+		description: '面向 AI 编程 Agent 的个人可复用 Skills 集合，包含极简白卡架构图 SVG 生成等工程技能。',
+		tags: ['Agent Skills', 'SVG', 'AI'],
+	},
+};
 
 // 从 GitHub API 获取仓库信息
 async function fetchRepoData(repo: string) {
@@ -34,13 +55,14 @@ async function fetchRepoData(repo: string) {
 		}
 
 		const data = await response.json();
+		const fallback = repoFallbacks[repo];
 
 		return {
 			name: data.name,
-			description: data.description || '暂无描述',
+			description: data.description || fallback?.description || '暂无描述',
 			url: data.html_url,
 			stars: data.stargazers_count || 0,
-			tags: data.topics || [], // GitHub topics 作为标签
+			tags: (Array.isArray(data.topics) && data.topics.length > 0 ? data.topics : fallback?.tags) || [], // GitHub topics 作为标签
 			language: data.language, // 主要编程语言
 		};
 	} catch (error) {
