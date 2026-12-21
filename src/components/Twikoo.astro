@@ -7,6 +7,30 @@ const LANG = "zh-CN";
 
 <script is:inline define:vars={{ TWIKOO_API_PATH, LANG }}>
   let twikooScriptLoaded = false;
+  let timeObserver = null;
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  const formatFullTime = (el) => {
+    if (!el || el.dataset.fullTimeFormatted === "1") return;
+    const raw = el.getAttribute("datetime") || el.getAttribute("title");
+    if (!raw) return;
+    const d = new Date(raw);
+    if (Number.isNaN(d.getTime())) return;
+    const formatted = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    el.textContent = formatted;
+    el.dataset.fullTimeFormatted = "1";
+  };
+
+  const observeCommentTimes = (root) => {
+    if (!root) return;
+    root.querySelectorAll("time.tk-time[datetime]").forEach(formatFullTime);
+    if (timeObserver) timeObserver.disconnect();
+    timeObserver = new MutationObserver(() => {
+      root.querySelectorAll("time.tk-time[datetime]").forEach(formatFullTime);
+    });
+    timeObserver.observe(root, { childList: true, subtree: true });
+  };
 
   const initTwikoo = () => {
     const el = document.querySelector("#tcomment");
@@ -17,6 +41,7 @@ const LANG = "zh-CN";
     if (typeof twikoo !== "undefined") {
       // Twikoo 要求自建 envId 以 http:// 或 https:// 开头，这里动态拼同源地址
       const envId = window.location.origin + TWIKOO_API_PATH;
+      observeCommentTimes(el);
       twikoo.init({
         envId,
         el: "#tcomment",

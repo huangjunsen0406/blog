@@ -92,6 +92,7 @@ async function main() {
 		SMTP_PASS: mailPass,
 		SENDER_NAME: senderName,
 		SENDER_EMAIL: senderEmail,
+		SHOW_REGION: cfg.SHOW_REGION || 'true',
 	});
 	await db.close();
 	console.log('Twikoo 配置与管理员密码已写入完成（同时兼容网页后台直接用明文密码登录）。');
