@@ -26,6 +26,7 @@ const SITE_HOST = (process.env.SITE_HOST || 'junsen.online').trim().toLowerCase(
 const TWIKOO_URL = (process.env.TWIKOO_URL || 'http://127.0.0.1:8080/').trim();
 const TWIKOO_ADMIN_PASSWORD = (process.env.TWIKOO_ADMIN_PASSWORD || '').trim();
 const POLL_INTERVAL_MS = Number(process.env.POLL_INTERVAL_MS || 15_000);
+const DELETE_PROCESSED_REPLY = process.env.DELETE_PROCESSED_REPLY !== 'false';
 const STATE_FILE = process.env.MAIL_REPLY_STATE_FILE || path.join(__dirname, 'data', 'state.json');
 
 if (!IMAP_USER || !IMAP_PASS || !TWIKOO_ADMIN_PASSWORD) {
@@ -153,7 +154,7 @@ function getFromAddresses(parsed) {
 	return list.map((item) => String(item.address || '').trim().toLowerCase()).filter(Boolean);
 }
 
-async function handleEmail(uid, rawSource) {
+async function handleEmail(client, uid, rawSource) {
 	const parsed = await simpleParser(rawSource);
 	const msgId = parsed.messageId || `uid:${uid}`;
 	if (processedIdSet.has(msgId)) {
@@ -210,6 +211,16 @@ async function handleEmail(uid, rawSource) {
 	console.log(
 		`[mail-reply] Posted reply id=${submitRes.id} to ${parent.url} (pid=${commentId}, notified=${parent.mail || 'none'})`
 	);
+
+	// Remove the self-sent reply copy from INBOX so the blogger's inbox stays clean
+	if (DELETE_PROCESSED_REPLY) {
+		try {
+			await client.messageDelete(uid, { uid: true });
+			console.log(`[mail-reply] Cleaned self-reply uid=${uid} from INBOX`);
+		} catch (err) {
+			console.warn(`[mail-reply] Could not delete uid=${uid} from INBOX:`, err.message);
+		}
+	}
 }
 
 let checking = false;
@@ -245,7 +256,7 @@ async function syncNewMessages(client) {
 			for await (const msg of client.fetch(newUids, { uid: true, source: true }, { uid: true })) {
 				if (msg.uid <= state.lastUid) continue;
 				try {
-					await handleEmail(msg.uid, msg.source);
+					await handleEmail(client, msg.uid, msg.source);
 				} catch (err) {
 					console.error(`[mail-reply] Error handling uid=${msg.uid}:`, err.message);
 				}
