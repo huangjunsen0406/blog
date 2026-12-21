@@ -1,0 +1,11 @@
+{
+  "name": "blog-twikoo-server",
+  "private": true,
+  "description": "Self-hosted Twikoo comment backend for junsen.online",
+  "scripts": {
+    "start": "tkserver"
+  },
+  "dependencies": {
+    "tkserver": "2.0.20"
+  }
+}

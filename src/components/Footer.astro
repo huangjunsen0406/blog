@@ -35,13 +35,13 @@ const today = new Date();
 		</a>
 	</div>
 	<div class="copyright">&copy; {today.getFullYear()} Junsen here. All rights reserved.</div>
-	<div class="site-stats">
-		<span id="busuanzi_container_site_uv">
-			本站访客数 <span id="busuanzi_value_site_uv">-</span> 人次
+	<div class="site-stats" id="site_stats_container">
+		<span id="site_stat_uv_container">
+			本站访客数 <span id="site_stat_uv">-</span> 人次
 		</span>
 		<span class="separator">|</span>
-		<span id="busuanzi_container_site_pv">
-			本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次
+		<span id="site_stat_pv_container">
+			本站总访问量 <span id="site_stat_pv">-</span> 次
 		</span>
 	</div>
 	<div class="beian">
@@ -106,8 +106,8 @@ const today = new Date();
 		margin: 0 0.5em;
 		color: rgb(var(--gray-light));
 	}
-	#busuanzi_value_site_uv,
-	#busuanzi_value_site_pv {
+	#site_stat_uv,
+	#site_stat_pv {
 		font-weight: 600;
 	}
 	.beian {
