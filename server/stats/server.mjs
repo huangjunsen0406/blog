@@ -11,13 +11,53 @@ const PORT = Number(process.env.STATS_PORT || 8081);
 const DATA_FILE = process.env.STATS_DATA_FILE || path.join(__dirname, 'data', 'stats.json');
 const BASE_SITE_UV = Number(process.env.STATS_BASE_SITE_UV || 15824);
 const BASE_SITE_PV = Number(process.env.STATS_BASE_SITE_PV || 23305);
-const PV_THROTTLE_MS = Number(process.env.STATS_PV_THROTTLE_MS || 60_000);
+const PV_THROTTLE_MS = Number(process.env.STATS_PV_THROTTLE_MS || 30 * 60_000);
 const FLUSH_DEBOUNCE_MS = 5_000;
 const KEEP_UV_DAYS = 7;
+const ALLOWED_HOSTS = new Set(
+	String(process.env.STATS_ALLOWED_HOSTS || 'junsen.online,www.junsen.online')
+		.split(',')
+		.map((h) => h.trim().toLowerCase())
+		.filter(Boolean)
+);
 
 const BOT_UA_RE =
-	/bot|spider|crawl|slurp|mediapartners|headless|lighthouse|pagespeed|pingdom|uptimerobot|curl|wget|python-requests|go-http-client|httpclient|okhttp|scrapy/i;
+	/bot|spider|crawl|slurp|mediapartners|headless|lighthouse|pagespeed|pingdom|uptimerobot|curl|wget|python-requests|go-http-client|httpclient|okhttp|scrapy|meta-webindexer|meta-externalagent|facebookexternalhit|facebot|bingpreview|bytespider|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|ccbot|petalbot|ahrefs|semrush|mj12bot|dotbot|yandex|sogou|yisouspider|phantomjs|puppeteer|playwright|selenium|webdriver|axios|node-fetch|undici|insomnia|postman/i;
 const STATIC_EXT_RE = /\.(?:js|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|xml|txt|json)$/i;
+
+function extractHostname(raw) {
+	if (!raw || typeof raw !== 'string') return '';
+	const trimmed = raw.trim();
+	if (!trimmed) return '';
+	try {
+		if (/^https?:\/\//i.test(trimmed)) {
+			return new URL(trimmed).hostname.toLowerCase();
+		}
+		return new URL(`http://${trimmed}`).hostname.toLowerCase();
+	} catch {
+		return '';
+	}
+}
+
+function isAllowedSiteRequest(req) {
+	if (ALLOWED_HOSTS.size === 0) return true;
+	const host = extractHostname(req.headers['x-forwarded-host'] || req.headers.host);
+	if (!host || !ALLOWED_HOSTS.has(host)) return false;
+
+	const origin = req.headers.origin;
+	if (origin) {
+		const originHost = extractHostname(origin);
+		if (!originHost || !ALLOWED_HOSTS.has(originHost)) return false;
+	}
+
+	const referer = req.headers.referer;
+	if (referer) {
+		const refererHost = extractHostname(referer);
+		if (!refererHost || !ALLOWED_HOSTS.has(refererHost)) return false;
+	}
+
+	return true;
+}
 
 function getTodayKey() {
 	// Use Asia/Shanghai calendar date (UTC+8)
@@ -113,7 +153,7 @@ function pruneOldDailyUv(today) {
 function pruneRecentHits(now) {
 	if (recentHits.size < 5000) return;
 	for (const [k, ts] of recentHits.entries()) {
-		if (now - ts > PV_THROTTLE_MS * 2) {
+		if (now - ts > PV_THROTTLE_MS) {
 			recentHits.delete(k);
 		}
 	}
@@ -241,6 +281,7 @@ const server = http.createServer(async (req, res) => {
 		sendJson(res, 200, {
 			ok: true,
 			uptime: Math.round(process.uptime()),
+			pvThrottleMs: PV_THROTTLE_MS,
 			totalPages: Object.keys(store.pages).length,
 			site_uv: store.baseSiteUv + store.siteUv,
 			site_pv: store.baseSitePv + store.sitePv,
@@ -260,10 +301,11 @@ const server = http.createServer(async (req, res) => {
 		const ua = String(req.headers['user-agent'] || '');
 		const isBot = !ua || BOT_UA_RE.test(ua);
 		const isStaticAsset = STATIC_EXT_RE.test(pagePath);
+		const isAllowedHost = isAllowedSiteRequest(req);
 
 		const extraHeaders = {};
 
-		if (!isBot && !isStaticAsset) {
+		if (!isBot && !isStaticAsset && isAllowedHost) {
 			const now = Date.now();
 			const ip = getClientIp(req);
 			const visitorHash = hashVisitor(ip, ua);
@@ -288,7 +330,7 @@ const server = http.createServer(async (req, res) => {
 					`junsen_uv=1; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly${isHttps ? '; Secure' : ''}`;
 			}
 
-			// 2. Site PV & Page PV (with per-visitor per-page 60s throttle)
+			// 2. Site PV & Page PV (per-visitor per-page 30-min cooldown)
 			const throttleKey = `${visitorHash}:${pagePath}`;
 			const lastHit = recentHits.get(throttleKey) || 0;
 			if (now - lastHit >= PV_THROTTLE_MS) {

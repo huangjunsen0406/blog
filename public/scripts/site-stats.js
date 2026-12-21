@@ -1,8 +1,31 @@
 (function () {
 	var API_URL = '/api/stats';
 	var CACHE_KEY = 'junsen_site_stats_v1';
+	var IGNORE_KEY = 'junsen_stats_ignore';
 	var TIMEOUT_MS = 4000;
 	var inFlight = false;
+
+	function isReadOnlyMode() {
+		try {
+			if (window.location.protocol === 'file:') return true;
+			var host = (window.location.hostname || '').toLowerCase();
+			if (
+				!host ||
+				host === 'localhost' ||
+				host === '127.0.0.1' ||
+				host === '0.0.0.0' ||
+				host === '::1' ||
+				host === '[::1]' ||
+				/\.local$/i.test(host) ||
+				/^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(host)
+			) {
+				return true;
+			}
+			if (navigator && navigator.webdriver) return true;
+			if (localStorage.getItem(IGNORE_KEY) === '1') return true;
+		} catch (_) {}
+		return false;
+	}
 
 	function formatNum(value) {
 		var num = Number(value);
@@ -88,13 +111,24 @@
 		var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
 		var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
 
-		fetch(API_URL, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			credentials: 'same-origin',
-			body: JSON.stringify({ path: window.location.pathname || '/' }),
-			signal: controller ? controller.signal : undefined,
-		})
+		var pagePath = window.location.pathname || '/';
+		var readOnly = isReadOnlyMode();
+		var requestUrl = readOnly ? API_URL + '?path=' + encodeURIComponent(pagePath) : API_URL;
+		var requestInit = readOnly
+			? {
+					method: 'GET',
+					credentials: 'same-origin',
+					signal: controller ? controller.signal : undefined,
+				}
+			: {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					credentials: 'same-origin',
+					body: JSON.stringify({ path: pagePath }),
+					signal: controller ? controller.signal : undefined,
+				};
+
+		fetch(requestUrl, requestInit)
 			.then(function (res) {
 				if (!res.ok) throw new Error('HTTP ' + res.status);
 				return res.json();
