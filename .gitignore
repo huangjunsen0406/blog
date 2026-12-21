@@ -24,6 +24,7 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# self-hosted server runtime data
+# self-hosted server runtime data & secrets
 server/*/data/
 server/*/node_modules/
+server/*/.env

@@ -1,0 +1,13 @@
+{
+  "name": "blog-mail-reply",
+  "private": true,
+  "type": "module",
+  "description": "IMAP email-to-comment reply bridge for self-hosted Twikoo",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "imapflow": "^1.0.180",
+    "mailparser": "^3.7.2"
+  }
+}

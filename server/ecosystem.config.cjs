@@ -32,5 +32,17 @@ module.exports = {
         STATS_BASE_SITE_PV: '23305',
       },
     },
+    {
+      name: 'blog-mail-reply',
+      cwd: '/www/wwwroot/blog-services/mail-reply',
+      script: './index.mjs',
+      exec_mode: 'fork',
+      instances: 1,
+      autorestart: true,
+      max_memory_restart: '128M',
+      env: {
+        NODE_ENV: 'production',
+      },
+    },
   ],
 };
