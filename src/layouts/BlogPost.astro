@@ -10,6 +10,7 @@ import TableOfContents from '../components/TableOfContents.vue';
 import ImageViewer from '../components/ImageViewer.vue';
 import MermaidZoomModal from '../components/MermaidZoomModal.vue';
 import Twikoo from '../components/Twikoo.astro';
+import PostFooterMeta from '../components/PostFooterMeta.astro';
 import 'katex/dist/katex.min.css';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -17,6 +18,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 };
 
 const { title, description, pubDate, updatedDate, heroImage, headings = [] } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -505,7 +507,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings = [] } = A
 						<div class="prose prose-zinc dark:prose-invert max-w-full">
 							<slot />
 						</div>
-						<div class="w-full h-[50px]"></div>
+						<PostFooterMeta title={title} url={canonicalURL} />
 						<!-- Twikoo 评论组件 -->
 						<Twikoo />
 					</div>

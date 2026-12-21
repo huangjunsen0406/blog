@@ -48,6 +48,18 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        '/api/twikoo': {
+          target: 'https://junsen.online',
+          changeOrigin: true,
+        },
+        '/api/stats': {
+          target: 'https://junsen.online',
+          changeOrigin: true,
+        },
+      },
+    },
   },
   markdown: {
     remarkPlugins: [remarkMath, remarkGfm],
