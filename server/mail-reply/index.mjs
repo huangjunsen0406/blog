@@ -25,7 +25,7 @@ const BLOGGER_LINK = (process.env.BLOGGER_LINK || 'https://junsen.online/').trim
 const SITE_HOST = (process.env.SITE_HOST || 'junsen.online').trim().toLowerCase();
 const TWIKOO_URL = (process.env.TWIKOO_URL || 'http://127.0.0.1:8080/').trim();
 const TWIKOO_ADMIN_PASSWORD = (process.env.TWIKOO_ADMIN_PASSWORD || '').trim();
-const POLL_INTERVAL_MS = Number(process.env.POLL_INTERVAL_MS || 30_000);
+const POLL_INTERVAL_MS = Number(process.env.POLL_INTERVAL_MS || 15_000);
 const STATE_FILE = process.env.MAIL_REPLY_STATE_FILE || path.join(__dirname, 'data', 'state.json');
 
 if (!IMAP_USER || !IMAP_PASS || !TWIKOO_ADMIN_PASSWORD) {
@@ -220,6 +220,8 @@ async function syncNewMessages(client) {
 	try {
 		const lock = await client.getMailboxLock('INBOX');
 		try {
+			// Force IMAP server (especially QQ Mail) to flush new EXISTS/UIDNEXT state
+			await client.noop();
 			const uidNext = Number(client.mailbox?.uidNext || 1);
 			// First boot: record current watermark so we never replay old mailbox history
 			if (state.lastUid === 0) {
@@ -228,12 +230,19 @@ async function syncNewMessages(client) {
 				console.log(`[mail-reply] Initialized INBOX watermark at UID ${state.lastUid}`);
 				return;
 			}
-			if (uidNext <= state.lastUid + 1) {
+
+			// Query live UIDs directly rather than trusting cached uidNext
+			const range = `${state.lastUid + 1}:*`;
+			const foundUids = await client.search({ uid: range }, { uid: true });
+			const newUids = (Array.isArray(foundUids) ? foundUids : [])
+				.filter((u) => u > state.lastUid)
+				.sort((a, b) => a - b);
+
+			if (newUids.length === 0) {
 				return;
 			}
 
-			const range = `${state.lastUid + 1}:*`;
-			for await (const msg of client.fetch(range, { uid: true, source: true }, { uid: true })) {
+			for await (const msg of client.fetch(newUids, { uid: true, source: true }, { uid: true })) {
 				if (msg.uid <= state.lastUid) continue;
 				try {
 					await handleEmail(msg.uid, msg.source);

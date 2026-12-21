@@ -48,7 +48,9 @@ export function extractCommentId(text = '', html = '', siteHost = 'junsen.online
 
 const QUOTE_CUT_PATTERNS = [
 	/^\s*-{3,}\s*原始邮件\s*-{3,}/i,
+	/^\s*原始邮件\s*$/i,
 	/^\s*-{3,}\s*Original Message\s*-{3,}/i,
+	/^\s*Original Message\s*$/i,
 	/^\s*在\s*\d{4}[-/年].*(?:写道|说)[:：]\s*$/,
 	/^\s*On\s+.+wrote:\s*$/i,
 	/^\s*发件人[:：]\s*/,
