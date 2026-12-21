@@ -93,6 +93,7 @@ async function main() {
 		SENDER_NAME: senderName,
 		SENDER_EMAIL: senderEmail,
 		SHOW_REGION: cfg.SHOW_REGION || 'true',
+		EMOTION_CDN: cfg.EMOTION_CDN || `${siteUrl}/vendor/owo.json`,
 	});
 	await db.close();
 	console.log('Twikoo 配置与管理员密码已写入完成（同时兼容网页后台直接用明文密码登录）。');

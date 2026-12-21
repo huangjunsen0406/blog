@@ -17,12 +17,15 @@ const repos = [
 // 从 GitHub API 获取仓库信息
 async function fetchRepoData(repo: string) {
 	try {
+		const token = import.meta.env.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
+		const headers: Record<string, string> = {
+			'Accept': 'application/vnd.github.v3+json',
+		};
+		if (token) {
+			headers['Authorization'] = `Bearer ${token}`;
+		}
 		const response = await fetch(`https://api.github.com/repos/${repo}`, {
-			headers: {
-				'Accept': 'application/vnd.github.v3+json',
-				// 如果有 GitHub Token 可以添加以提高 API 限制
-				// 'Authorization': `token ${import.meta.env.GITHUB_TOKEN}`
-			},
+			headers,
 		});
 
 		if (!response.ok) {
