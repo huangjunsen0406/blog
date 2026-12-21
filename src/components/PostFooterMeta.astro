@@ -1,4 +1,6 @@
 ---
+import QRCode from 'qrcode';
+
 interface Props {
 	title: string;
 	url: string;
@@ -11,6 +13,16 @@ try {
 } catch {
 	displayUrl = url;
 }
+
+const qrSvg = await QRCode.toString(url, {
+	type: 'svg',
+	margin: 1,
+	width: 148,
+	color: {
+		dark: '#18181b',
+		light: '#ffffff',
+	},
+});
 ---
 
 <section class="post-footer-meta" aria-label="分享与版权声明">
@@ -45,23 +57,36 @@ try {
 				<span class="btn-label">复制标题与链接</span>
 			</button>
 
-			<button
-				type="button"
-				class="post-share-btn post-native-share"
-				data-share-action="native-share"
-				data-share-url={url}
-				data-share-title={title}
-				hidden
-			>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<circle cx="18" cy="5" r="3" />
-					<circle cx="6" cy="12" r="3" />
-					<circle cx="18" cy="19" r="3" />
-					<line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-					<line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-				</svg>
-				<span class="btn-label">系统分享</span>
-			</button>
+			<div class="qr-share-wrap">
+				<button
+					type="button"
+					class="post-share-btn"
+					data-share-action="toggle-qr"
+					aria-expanded="false"
+					aria-controls="post-share-qr-popover"
+				>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect width="5" height="5" x="3" y="3" rx="1" />
+						<rect width="5" height="5" x="16" y="3" rx="1" />
+						<rect width="5" height="5" x="3" y="16" rx="1" />
+						<path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+						<path d="M21 21v.01" />
+						<path d="M12 7v3a2 2 0 0 1-2 2H7" />
+						<path d="M3 12h.01" />
+						<path d="M12 3h.01" />
+						<path d="M12 16v.01" />
+						<path d="M16 12h1" />
+						<path d="M21 12v.01" />
+						<path d="M12 21v-1" />
+					</svg>
+					<span class="btn-label">微信扫码</span>
+				</button>
+
+				<div id="post-share-qr-popover" class="qr-popover" hidden>
+					<div class="qr-code-box" set:html={qrSvg} />
+					<div class="qr-caption">微信扫一扫 · 手机阅读或转发朋友圈</div>
+				</div>
+			</div>
 		</div>
 	</div>
 
@@ -127,15 +152,17 @@ try {
 			}, 1800);
 		}
 
+		function closeQr(container) {
+			var qrBtn = container && container.querySelector('[data-share-action="toggle-qr"]');
+			var qrPop = container && container.querySelector('#post-share-qr-popover');
+			if (qrPop) qrPop.hidden = true;
+			if (qrBtn) qrBtn.setAttribute('aria-expanded', 'false');
+		}
+
 		function initShareBar() {
 			var container = document.querySelector('.post-footer-meta');
 			if (!container || container.dataset.bound === '1') return;
 			container.dataset.bound = '1';
-
-			var nativeBtn = container.querySelector('[data-share-action="native-share"]');
-			if (nativeBtn && typeof navigator.share === 'function') {
-				nativeBtn.hidden = false;
-			}
 
 			container.addEventListener('click', function (e) {
 				var btn = e.target.closest('[data-share-action]');
@@ -152,8 +179,25 @@ try {
 					copyText('《' + title + '》\n' + url).then(function () {
 						flashCopied(btn, '已复制文案');
 					});
-				} else if (action === 'native-share' && typeof navigator.share === 'function') {
-					navigator.share({ title: title, url: url }).catch(function () {});
+				} else if (action === 'toggle-qr') {
+					e.stopPropagation();
+					var qrPop = container.querySelector('#post-share-qr-popover');
+					if (!qrPop) return;
+					var willOpen = qrPop.hidden;
+					qrPop.hidden = !willOpen;
+					btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+				}
+			});
+
+			document.addEventListener('click', function (e) {
+				if (!e.target.closest('.qr-share-wrap')) {
+					closeQr(container);
+				}
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') {
+					closeQr(container);
 				}
 			});
 		}
@@ -174,7 +218,6 @@ try {
 		border: 1px solid #e4e4e7;
 		border-radius: 12px;
 		background: #fafafa;
-		overflow: hidden;
 		transition: background-color 0.25s ease, border-color 0.25s ease;
 	}
 
@@ -191,6 +234,7 @@ try {
 		flex-wrap: wrap;
 		padding: 0.95rem 1.25rem;
 		border-bottom: 1px solid #e4e4e7;
+		border-radius: 11px 11px 0 0;
 		background: #ffffff;
 	}
 
@@ -267,8 +311,57 @@ try {
 		color: #34d399;
 	}
 
+	.qr-share-wrap {
+		position: relative;
+	}
+
+	.qr-popover {
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + 10px);
+		z-index: 30;
+		width: 184px;
+		padding: 12px;
+		border: 1px solid #e4e4e7;
+		border-radius: 12px;
+		background: #ffffff;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+		text-align: center;
+	}
+
+	:global(.dark) .qr-popover {
+		border-color: #3f3f46;
+		background: #18181b;
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+	}
+
+	.qr-code-box {
+		display: inline-flex;
+		padding: 6px;
+		border-radius: 8px;
+		background: #ffffff;
+	}
+
+	.qr-code-box :global(svg) {
+		display: block;
+		width: 148px;
+		height: 148px;
+	}
+
+	.qr-caption {
+		margin-top: 8px;
+		font-size: 0.72rem;
+		line-height: 1.4;
+		color: #71717a;
+	}
+
+	:global(.dark) .qr-caption {
+		color: #a1a1aa;
+	}
+
 	.post-license-box {
 		padding: 1rem 1.25rem 1.1rem;
+		border-radius: 0 0 11px 11px;
 	}
 
 	.license-header {
@@ -346,6 +439,12 @@ try {
 
 	:global(.dark) .license-link {
 		color: #60a5fa;
+	}
+
+	@media (max-width: 768px) {
+		.qr-share-wrap {
+			display: none;
+		}
 	}
 
 	@media (max-width: 640px) {
