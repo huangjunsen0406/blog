@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { Search, X } from 'lucide-vue-next';
 
 interface Post {
@@ -7,19 +7,38 @@ interface Post {
   data: {
     title: string;
     description: string;
-    pubDate: Date;
+    pubDate: string | Date;
     tags?: string[];
     categories?: string[];
   };
 }
 
 const props = defineProps<{
-  posts: Post[];
+  posts?: Post[];
 }>();
 
 const isOpen = ref(false);
 const searchQuery = ref('');
 const isMounted = ref(false);
+const postsList = ref<Post[]>(props.posts ?? []);
+const isLoading = ref(false);
+const loadError = ref(false);
+const activeIndex = ref(0);
+
+const ensurePostsLoaded = async () => {
+  if (postsList.value.length > 0 || isLoading.value) return;
+  isLoading.value = true;
+  loadError.value = false;
+  try {
+    const res = await fetch('/api/search.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    postsList.value = await res.json();
+  } catch {
+    loadError.value = true;
+  } finally {
+    isLoading.value = false;
+  }
+};
 
 const filteredPosts = computed(() => {
   if (!searchQuery.value.trim()) {
@@ -27,7 +46,7 @@ const filteredPosts = computed(() => {
   }
 
   const query = searchQuery.value.toLowerCase();
-  return props.posts
+  return postsList.value
     .filter((post) => {
       const titleMatch = post.data.title.toLowerCase().includes(query);
       const descMatch = post.data.description.toLowerCase().includes(query);
@@ -39,8 +58,14 @@ const filteredPosts = computed(() => {
     .slice(0, 10);
 });
 
+watch(searchQuery, () => {
+  activeIndex.value = 0;
+});
+
 const openSearch = () => {
   isOpen.value = true;
+  activeIndex.value = 0;
+  ensurePostsLoaded();
   setTimeout(() => {
     document.getElementById('search-input')?.focus();
   }, 100);
@@ -49,20 +74,37 @@ const openSearch = () => {
 const closeSearch = () => {
   isOpen.value = false;
   searchQuery.value = '';
+  activeIndex.value = 0;
 };
 
-// 键盘快捷键
+// 键盘快捷键与上下导航
 const handleKeydown = (e: KeyboardEvent) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     if (isOpen.value) {
       closeSearch();
     } else {
       openSearch();
     }
+    return;
   }
-  if (e.key === 'Escape' && isOpen.value) {
+  if (!isOpen.value) return;
+
+  if (e.key === 'Escape') {
     closeSearch();
+  } else if (e.key === 'ArrowDown' && filteredPosts.value.length > 0) {
+    e.preventDefault();
+    activeIndex.value = (activeIndex.value + 1) % filteredPosts.value.length;
+  } else if (e.key === 'ArrowUp' && filteredPosts.value.length > 0) {
+    e.preventDefault();
+    activeIndex.value = (activeIndex.value - 1 + filteredPosts.value.length) % filteredPosts.value.length;
+  } else if (e.key === 'Enter' && filteredPosts.value.length > 0) {
+    const target = filteredPosts.value[activeIndex.value];
+    if (target) {
+      e.preventDefault();
+      closeSearch();
+      window.location.href = `/blog/${target.id}/`;
+    }
   }
 };
 
@@ -79,7 +121,7 @@ onUnmounted(() => {
 <template>
   <div>
     <!-- 搜索按钮 -->
-    <button @click="openSearch" class="search-button" aria-label="搜索">
+    <button @click="openSearch" class="search-button" title="搜索文章 (Ctrl/⌘ + K)" aria-label="搜索">
       <Search :size="20" />
     </button>
 
@@ -94,7 +136,7 @@ onUnmounted(() => {
                 id="search-input"
                 v-model="searchQuery"
                 type="text"
-                placeholder="搜索文章..."
+                placeholder="搜索标题、简介、标签或分类..."
                 class="search-input"
               />
               <button @click="closeSearch" class="close-button" aria-label="关闭">
@@ -103,14 +145,22 @@ onUnmounted(() => {
             </div>
 
             <div class="search-results">
-              <div v-if="searchQuery && filteredPosts.length === 0" class="no-results">
+              <div v-if="isLoading" class="no-results">
+                正在加载搜索索引...
+              </div>
+              <div v-else-if="loadError" class="no-results">
+                索引加载失败，请稍后重试
+              </div>
+              <div v-else-if="searchQuery && filteredPosts.length === 0" class="no-results">
                 未找到相关文章
               </div>
               <a
-                v-for="post in filteredPosts"
+                v-for="(post, idx) in filteredPosts"
                 :key="post.id"
                 :href="`/blog/${post.id}/`"
                 class="result-item"
+                :class="{ 'is-active': idx === activeIndex }"
+                @mouseenter="activeIndex = idx"
                 @click="closeSearch"
               >
                 <div class="result-title">{{ post.data.title }}</div>
@@ -124,6 +174,8 @@ onUnmounted(() => {
             </div>
 
             <div class="search-footer">
+              <span class="hint"><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+              <span class="hint"><kbd>Enter</kbd> 打开</span>
               <span class="hint"><kbd>Esc</kbd> 关闭</span>
             </div>
           </div>
@@ -150,13 +202,6 @@ onUnmounted(() => {
 .search-button:hover {
   background: rgba(var(--gray-light), 0.3);
   border-color: rgb(var(--gray));
-}
-
-.search-hint {
-  font-size: 0.75rem;
-  padding: 0.125rem 0.375rem;
-  background: rgba(var(--gray-light), 0.5);
-  border-radius: 0.25rem;
 }
 
 .modal-overlay {
@@ -235,11 +280,12 @@ onUnmounted(() => {
   padding: 1rem;
   border-bottom: 1px solid rgb(var(--gray-light));
   text-decoration: none;
-  transition: background 0.2s ease;
+  transition: background 0.15s ease;
 }
 
-.result-item:hover {
-  background: rgba(var(--gray-light), 0.2);
+.result-item:hover,
+.result-item.is-active {
+  background: rgba(var(--gray-light), 0.25);
 }
 
 .result-title {
@@ -290,7 +336,6 @@ kbd {
   font-size: 0.75rem;
 }
 
-/* 过渡动画 */
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity 0.2s ease;
@@ -311,7 +356,6 @@ kbd {
   transform: translateY(-20px);
 }
 
-/* 滚动条 */
 .search-results::-webkit-scrollbar {
   width: 6px;
 }
@@ -330,7 +374,6 @@ kbd {
   background-color: var(--scrollbar-thumb-hover);
 }
 
-/* 移动端适配 */
 @media (max-width: 768px) {
   .modal-overlay {
     padding: 1rem;
@@ -430,10 +473,6 @@ kbd {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
-  .search-hint {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
@@ -483,7 +522,6 @@ kbd {
   }
 }
 
-/* 极小屏幕 */
 @media (max-width: 360px) {
   .modal-content {
     max-height: calc(100vh - 2rem);

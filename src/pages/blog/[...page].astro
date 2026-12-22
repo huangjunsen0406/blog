@@ -23,9 +23,12 @@ const { page } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={page.currentPage > 1 ? `博客 - 第 ${page.currentPage} 页 - ${SITE_TITLE}` : `博客 - ${SITE_TITLE}`}
+			description={SITE_DESCRIPTION}
+		/>
 		<style>
 			main {
 				width: 800px;

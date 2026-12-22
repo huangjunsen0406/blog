@@ -11,19 +11,64 @@ import ImageViewer from '../components/ImageViewer.vue';
 import MermaidZoomModal from '../components/MermaidZoomModal.vue';
 import Twikoo from '../components/Twikoo.astro';
 import PostFooterMeta from '../components/PostFooterMeta.astro';
+import { SITE_TITLE } from '../consts';
 import 'katex/dist/katex.min.css';
+
+interface AdjacentPost {
+	id: string;
+	title: string;
+}
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	headings?: MarkdownHeading[];
+	prevPost?: AdjacentPost;
+	nextPost?: AdjacentPost;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, headings = [] } = Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	tags = [],
+	headings = [],
+	prevPost,
+	nextPost,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const blogPostingJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description,
+	datePublished: pubDate.toISOString(),
+	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+	author: {
+		'@type': 'Person',
+		name: 'Junsen Huang',
+		url: Astro.site?.toString(),
+	},
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': canonicalURL,
+	},
+	...(tags.length > 0 ? { keywords: tags.join(', ') } : {}),
+};
 ---
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={`${title} - ${SITE_TITLE}`}
+			description={description}
+			image={heroImage}
+			type="article"
+			pubDate={pubDate}
+			updatedDate={updatedDate}
+			tags={tags}
+			jsonLd={blogPostingJsonLd}
+		/>
 		<style>
 			html, body {
 				width: 100%;
@@ -464,6 +509,61 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 			.prose :global(blockquote) {
 				max-width: 100%;
 			}
+			/* 上一篇 / 下一篇导航 */
+			.post-nav {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+				margin-top: 2.5rem;
+				padding-top: 1.5rem;
+				border-top: 1px solid rgb(var(--gray-light));
+			}
+			.post-nav-link {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35rem;
+				padding: 0.9rem 1rem;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 10px;
+				text-decoration: none;
+				transition: border-color 0.2s ease, transform 0.2s ease;
+				min-width: 0;
+			}
+			.post-nav-link:hover {
+				border-color: var(--title);
+				transform: translateY(-1px);
+			}
+			.post-nav-link.is-next {
+				text-align: right;
+				grid-column: 2;
+			}
+			.post-nav-label {
+				font-size: 0.78rem;
+				color: var(--ring);
+			}
+			.post-nav-title {
+				font-size: 0.92rem;
+				font-weight: 500;
+				color: rgb(var(--black));
+				line-height: 1.45;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			}
+			.post-nav-link:hover .post-nav-title {
+				color: var(--title);
+			}
+			@media (max-width: 640px) {
+				.post-nav {
+					grid-template-columns: 1fr;
+				}
+				.post-nav-link.is-next {
+					text-align: left;
+					grid-column: 1;
+				}
+			}
 		</style>
 	</head>
 
@@ -479,7 +579,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 						<div class="title">
 							<h1>{title}</h1>
 							<div class="article-meta">
-								<span class="meta-separator">•</span>
 								<span class="meta-item">
 									<FormattedDate date={pubDate} />
 								</span>
@@ -507,6 +606,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 						<div class="prose prose-zinc dark:prose-invert max-w-full">
 							<slot />
 						</div>
+						{(prevPost || nextPost) && (
+							<nav class="post-nav" aria-label="上下篇导航">
+								{prevPost && (
+									<a href={`/blog/${prevPost.id}/`} class="post-nav-link is-prev">
+										<span class="post-nav-label">← 上一篇</span>
+										<span class="post-nav-title">{prevPost.title}</span>
+									</a>
+								)}
+								{nextPost && (
+									<a href={`/blog/${nextPost.id}/`} class="post-nav-link is-next">
+										<span class="post-nav-label">下一篇 →</span>
+										<span class="post-nav-title">{nextPost.title}</span>
+									</a>
+								)}
+							</nav>
+						)}
 						<PostFooterMeta title={title} url={canonicalURL} />
 						<!-- Twikoo 评论组件 -->
 						<Twikoo />

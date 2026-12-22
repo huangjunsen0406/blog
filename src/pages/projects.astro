@@ -19,23 +19,79 @@ const repos = [
 	'samanhappy/mcphub'
 ];
 
-// 当 GitHub 仓库尚未填写 description / topics 时的兜底信息
-const repoFallbacks: Record<string, { description: string; tags?: string[] }> = {
+// 当 GitHub API 限流/离线或仓库尚未填写 description / topics 时的静态兜底信息
+const repoFallbacks: Record<string, { description: string; language?: string; tags?: string[] }> = {
+	'xinnan-tech/xiaozhi-esp32-server': {
+		description: '本项目为 xiaozhi-esp32 提供后端服务，帮助您快速搭建 ESP32 设备控制服务器。',
+		language: 'JavaScript',
+		tags: ['dify', 'esp32', 'mcp-server', 'xiaozhi-ai'],
+	},
+	'huangjunsen0406/py-xiaozhi': {
+		description: 'Open-source AI assistant ecosystem with MCP integrations, multimodal workflows, IoT support, and cross-platform voice interaction.',
+		language: 'Python',
+		tags: ['cross-platform', 'mcp', 'multi-modal', 'voice-assistant', 'iot'],
+	},
 	'huangjunsen0406/vocap': {
 		description: '桌面悬浮胶囊背单词客户端（Electron + Vue 3 + TypeScript），支持 macOS / Windows / Linux、随身听字幕与 BYOK AI 精讲。',
+		language: 'TypeScript',
 		tags: ['Electron', 'Vue 3', 'TypeScript'],
 	},
+	'huangjunsen0406/xiaozhi-mcphub': {
+		description: 'MCP bridge system optimized for Xiaozhi AI integration.',
+		language: 'TypeScript',
+		tags: ['MCP', 'TypeScript', 'Xiaozhi'],
+	},
+	'huangjunsen0406/UnifyPy': {
+		description: '自动化跨平台 Python 打包方案，可将 Python 项目打包为 Windows、macOS 与 Linux 独立可执行文件和安装程序。',
+		language: 'Python',
+		tags: ['Python', 'Packaging', 'Cross-Platform'],
+	},
+	'huangjunsen0406/EnvHub': {
+		description: '跨平台本地开发环境管理工具，支持 Windows、macOS 与 Linux 一键安装和切换多版本开发工具链。',
+		language: 'TypeScript',
+		tags: ['DevTools', 'Cross-Platform', 'TypeScript'],
+	},
 	'huangjunsen0406/f2e-spec-next': {
-		description: '面向现代前端工程的编码规范与测试脚手架工具集，内置 ESLint 9、Stylelint 17、Prettier / Oxfmt、Commitlint 与 Vitest 一键初始化（f2elint / f2etest）。',
+		description: '面向现代前端工程的编码规范与测试脚手架工具集，内置 ESLint 9 Flat Config、Stylelint 17、Prettier 3 / Oxfmt、Commitlint 与 Vitest 一键初始化（f2elint / f2etest）。',
+		language: 'TypeScript',
 		tags: ['ESLint 9', 'Vitest', '前端工程化'],
 	},
 	'huangjunsen0406/skills': {
-		description: '面向 AI 编程 Agent 的个人可复用 Skills 集合，包含极简白卡架构图 SVG 生成等工程技能。',
+		description: '面向 AI 编程 Agent 的个人可复用 Skills 集合，包含极简白卡架构图 SVG 生成（minimalist-svg-architecture）等工程技能。',
+		language: 'Shell',
 		tags: ['Agent Skills', 'SVG', 'AI'],
+	},
+	'huangjunsen0406/system-loopback': {
+		description: 'Zero-driver cross-platform system audio loopback capture (macOS Core Audio Tap, Windows WASAPI, Linux PipeWire/PulseAudio) with C ABI and Python, Node.js/Electron, Go bindings.',
+		language: 'Python',
+		tags: ['aec', 'audio', 'coreaudio', 'wasapi', 'pipewire'],
+	},
+	'huangjunsen0406/webrtc-apm': {
+		description: 'WebRTC Audio Processing (APM) shared libraries for py-xiaozhi — multi-platform CI builds of libwebrtc_apm.',
+		language: 'C++',
+		tags: ['WebRTC', 'AEC', 'C++'],
+	},
+	'samanhappy/mcphub': {
+		description: 'Self-hosted MCP gateway and control plane for connecting, controlling, and operating MCP servers.',
+		language: 'TypeScript',
+		tags: ['mcp', 'mcp-gateway', 'mcp-hub', 'mcp-server'],
 	},
 };
 
-// 从 GitHub API 获取仓库信息
+function buildFallbackRepo(repo: string) {
+	const fallback = repoFallbacks[repo];
+	const name = repo.split('/')[1] || repo;
+	return {
+		name,
+		description: fallback?.description || '暂无描述',
+		url: `https://github.com/${repo}`,
+		stars: 0,
+		tags: fallback?.tags || [],
+		language: fallback?.language || '',
+	};
+}
+
+// 从 GitHub API 获取仓库信息，失败时自动降级到静态兜底数据
 async function fetchRepoData(repo: string) {
 	try {
 		const token = import.meta.env.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
@@ -47,11 +103,12 @@ async function fetchRepoData(repo: string) {
 		}
 		const response = await fetch(`https://api.github.com/repos/${repo}`, {
 			headers,
+			signal: AbortSignal.timeout(5000),
 		});
 
 		if (!response.ok) {
-			console.error(`Failed to fetch ${repo}: ${response.status}`);
-			return null;
+			console.warn(`Failed to fetch ${repo}: ${response.status}, using static fallback`);
+			return buildFallbackRepo(repo);
 		}
 
 		const data = await response.json();
@@ -62,18 +119,17 @@ async function fetchRepoData(repo: string) {
 			description: data.description || fallback?.description || '暂无描述',
 			url: data.html_url,
 			stars: data.stargazers_count || 0,
-			tags: (Array.isArray(data.topics) && data.topics.length > 0 ? data.topics : fallback?.tags) || [], // GitHub topics 作为标签
-			language: data.language, // 主要编程语言
+			tags: (Array.isArray(data.topics) && data.topics.length > 0 ? data.topics : fallback?.tags) || [],
+			language: data.language || fallback?.language || '',
 		};
 	} catch (error) {
-		console.error(`Error fetching ${repo}:`, error);
-		return null;
+		console.warn(`Error fetching ${repo}, using static fallback:`, error);
+		return buildFallbackRepo(repo);
 	}
 }
 
 // 获取所有仓库数据
-const projectsData = await Promise.all(repos.map(repo => fetchRepoData(repo)));
-const projects = projectsData.filter((p): p is NonNullable<typeof p> => p !== null); // 过滤掉失败的请求
+const projects = await Promise.all(repos.map(repo => fetchRepoData(repo)));
 ---
 
 <!doctype html>
@@ -194,8 +250,8 @@ const projects = projectsData.filter((p): p is NonNullable<typeof p> => p !== nu
 				gap: 0.5rem;
 				margin-top: 1rem;
 				padding: 0.5rem 1rem;
-				background: rgb(var(--black));
-				color: var(--black);
+				background: var(--primary);
+				color: var(--primary-foreground);
 				text-decoration: none;
 				border-radius: 6px;
 				font-size: 0.9rem;

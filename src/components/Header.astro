@@ -1,21 +1,8 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { getCollection } from 'astro:content';
 import HeaderLink from './HeaderLink.astro';
 import ThemeToggle from './ThemeToggle.vue';
 import Search from './Search.vue';
-
-const posts = await getCollection('blog');
-const searchData = posts.map((post) => ({
-	id: post.id,
-	data: {
-		title: post.data.title,
-		description: post.data.description,
-		pubDate: post.data.pubDate,
-		tags: post.data.tags || [],
-		categories: post.data.categories || [],
-	},
-}));
 ---
 
 <!-- 遮罩层 -->
@@ -47,7 +34,7 @@ const searchData = posts.map((post) => ({
 				<HeaderLink href="/about">关于</HeaderLink>
 			</div>
 			<div class="nav-actions">
-				<Search client:load posts={searchData} />
+				<Search client:load />
 				<!-- RSS 链接 -->
 				<a href="/rss.xml" class="rss-link" title="订阅 RSS" aria-label="RSS feed" rel="noopener noreferrer">
 					<svg viewBox="0 0 24 24" class="rss-icon" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

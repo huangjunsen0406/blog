@@ -13,13 +13,14 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import mermaid from 'astro-mermaid';
 import rehypeTableWrapper from './src/lib/rehype-table-wrapper.mjs';
+import remarkCjkStrong from './src/lib/remark-cjk-strong.mjs';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://junsen.online',
   integrations: [
     mdx({
-      remarkPlugins: [remarkMath, remarkGfm],
+      remarkPlugins: [remarkMath, remarkGfm, remarkCjkStrong],
       rehypePlugins: [
         rehypeKatex,
         rehypeSlug,
@@ -62,7 +63,7 @@ export default defineConfig({
     },
   },
   markdown: {
-    remarkPlugins: [remarkMath, remarkGfm],
+    remarkPlugins: [remarkMath, remarkGfm, remarkCjkStrong],
     rehypePlugins: [
       rehypeKatex,
       rehypeSlug,

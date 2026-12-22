@@ -1,0 +1,94 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`页面未找到 - ${SITE_TITLE}`} description="你访问的页面不存在或已迁移" />
+		<style>
+			main {
+				width: 800px;
+				max-width: 100%;
+				margin: 0 auto;
+				padding: 6rem 1rem;
+				text-align: center;
+			}
+
+			.code {
+				font-size: 5rem;
+				font-weight: 700;
+				line-height: 1;
+				margin: 0 0 1rem;
+				color: var(--title);
+				letter-spacing: -0.03em;
+			}
+
+			.title {
+				font-size: 1.5rem;
+				font-weight: 600;
+				margin: 0 0 0.75rem;
+				color: rgb(var(--black));
+			}
+
+			.desc {
+				font-size: 0.95rem;
+				color: var(--ring);
+				margin: 0 0 2rem;
+				line-height: 1.7;
+			}
+
+			.actions {
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+			}
+
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				padding: 0.55rem 1.25rem;
+				border-radius: 8px;
+				font-size: 0.9rem;
+				text-decoration: none;
+				border: 1px solid rgb(var(--gray-light));
+				color: rgb(var(--black));
+				transition: all 0.2s ease;
+			}
+
+			.btn:hover {
+				border-color: var(--title);
+				color: var(--title);
+			}
+
+			.btn-primary {
+				background: var(--title);
+				border-color: var(--title);
+				color: #fff;
+			}
+
+			.btn-primary:hover {
+				opacity: 0.9;
+				color: #fff;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<p class="code">404</p>
+			<h1 class="title">页面飞走了</h1>
+			<p class="desc">你访问的链接可能已失效或地址拼写有误，可以回到首页或通过右上角搜索查找文章。</p>
+			<div class="actions">
+				<a href="/" class="btn btn-primary">返回首页</a>
+				<a href="/blog" class="btn">浏览博客</a>
+				<a href="/archive" class="btn">查看归档</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
