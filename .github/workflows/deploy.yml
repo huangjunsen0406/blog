@@ -3,6 +3,10 @@ name: Deploy Blog to BT Server
 on:
   push:
     branches: [main]
+  # 每 4 小时自动检查构建一次（北京时间 00:05/04:05/08:05/12:05/16:05/20:05），
+  # 让配置了 visibleAfter / visibleAfterDelay 的定时公开文章到点自动上线
+  schedule:
+    - cron: '5 */4 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -32,6 +36,7 @@ jobs:
 
       - name: Build site
         env:
+          TZ: Asia/Shanghai
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm build
 

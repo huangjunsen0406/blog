@@ -1,9 +1,7 @@
-import { getCollection } from 'astro:content';
+import { getVisibleBlogPosts } from '../../lib/posts';
 
 export async function GET() {
-  const posts = (await getCollection('blog')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const posts = await getVisibleBlogPosts();
 
   const searchData = posts.map((post) => ({
     id: post.id,
